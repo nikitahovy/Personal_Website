@@ -1,0 +1,168 @@
+/* ========================================
+   CREATIVE THEME (Photography)
+   ======================================== */
+.creative-theme {
+    background: #f5f0eb;
+    color: #1a1a1a;
+}
+
+.creative-theme .nav {
+    mix-blend-mode: normal;
+}
+
+.creative-theme .nav-logo {
+    color: #1a1a1a;
+}
+
+.creative-theme .nav-link {
+    color: #999;
+}
+
+.creative-theme .nav-link:hover,
+.creative-theme .nav-link.active {
+    color: #1a1a1a;
+}
+
+.creative-theme .nav-link::after {
+    background: #1a1a1a;
+}
+
+.creative-theme .nav-toggle span {
+    background: #1a1a1a;
+}
+
+/* Mobile nav overlay stays dark */
+@media (max-width: 768px) {
+    .creative-theme .nav-links {
+        background: #f5f0eb;
+    }
+}
+
+/* ========================================
+   CREATIVE HEADER
+   ======================================== */
+.creative-header {
+    text-align: center;
+    padding: 12rem 0 3rem;
+}
+
+.creative-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 10vw, 7rem);
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -0.02em;
+    color: #1a1a1a;
+}
+
+.creative-subtitle {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: #999;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 1rem;
+}
+
+/* ========================================
+   3D COLLAGE
+   ======================================== */
+.collage-section {
+    padding: 4rem 0 8rem;
+    perspective: 1200px;
+}
+
+.collage-container {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    min-height: 200vh;
+}
+
+.collage-item {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: clamp(250px, 30vw, 400px);
+    transform: rotate(var(--rotate)) translateZ(0);
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+                box-shadow 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    cursor: pointer;
+    opacity: 0;
+}
+
+.collage-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    border: 6px solid white;
+}
+
+.collage-item:hover {
+    transform: rotate(0deg) translateZ(60px) scale(1.05);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+}
+
+.collage-caption {
+    display: block;
+    text-align: center;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 0.75rem;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s, transform 0.4s;
+}
+
+.collage-item:hover .collage-caption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========================================
+   CREATIVE FOOTER
+   ======================================== */
+.creative-footer {
+    border-top-color: rgba(0, 0, 0, 0.08);
+}
+
+.creative-footer p {
+    color: #999;
+}
+
+/* ========================================
+   RESPONSIVE COLLAGE
+   ======================================== */
+@media (max-width: 768px) {
+    .collage-container {
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        padding: 0 1rem;
+    }
+
+    .collage-item {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+        transform: rotate(var(--rotate));
+    }
+
+    .collage-item:nth-child(even) {
+        align-self: flex-end;
+    }
+
+    .collage-caption {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

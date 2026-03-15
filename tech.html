@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech — Nikita Hovy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="tech-theme">
+    <nav class="nav">
+        <a href="index.html" class="nav-logo">NH</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="photography.html" class="nav-link">Photography</a>
+            <a href="tech.html" class="nav-link active">Tech</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <button class="nav-toggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1 class="page-title glitch" data-text="Projects">Projects</h1>
+                <p class="page-subtitle">Things I've built, broken, and rebuilt.</p>
+            </div>
+        </section>
+
+        <section class="section projects">
+            <div class="container">
+                <div class="projects-grid">
+                    <article class="project-card reveal magnetic">
+                        <div class="project-number">01</div>
+                        <h3 class="project-title">Generative Landscapes</h3>
+                        <p class="project-desc">An interactive web experience that generates unique procedural landscapes using WebGL and noise algorithms. Each visit creates a one-of-a-kind terrain.</p>
+                        <div class="project-tags">
+                            <span>WebGL</span>
+                            <span>Three.js</span>
+                            <span>GLSL</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-sm magnetic">View Project</a>
+                            <a href="#" class="btn btn-sm btn-outline magnetic">Source</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal magnetic">
+                        <div class="project-number">02</div>
+                        <h3 class="project-title">Motion Capture Dashboard</h3>
+                        <p class="project-desc">Real-time data visualization dashboard for motion capture systems. Streams and renders skeletal data at 120fps with sub-millisecond latency.</p>
+                        <div class="project-tags">
+                            <span>React</span>
+                            <span>WebSocket</span>
+                            <span>D3.js</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-sm magnetic">View Project</a>
+                            <a href="#" class="btn btn-sm btn-outline magnetic">Source</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal magnetic">
+                        <div class="project-number">03</div>
+                        <h3 class="project-title">CLI Photo Organizer</h3>
+                        <p class="project-desc">A command-line tool that uses EXIF data and machine learning to automatically organize, tag, and deduplicate photo libraries. Processes 10k+ images efficiently.</p>
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>TensorFlow</span>
+                            <span>CLI</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-sm magnetic">View Project</a>
+                            <a href="#" class="btn btn-sm btn-outline magnetic">Source</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal magnetic">
+                        <div class="project-number">04</div>
+                        <h3 class="project-title">Audio Reactive Visuals</h3>
+                        <p class="project-desc">A web app that creates real-time visual art driven by audio input. Uses the Web Audio API to analyze frequency data and map it to particle systems and color fields.</p>
+                        <div class="project-tags">
+                            <span>Canvas API</span>
+                            <span>Web Audio</span>
+                            <span>GSAP</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-sm magnetic">View Project</a>
+                            <a href="#" class="btn btn-sm btn-outline magnetic">Source</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section tech-stack">
+            <div class="container">
+                <h2 class="section-title reveal">Tech Stack</h2>
+                <div class="stack-marquee">
+                    <div class="stack-track">
+                        <span>JavaScript</span><span>TypeScript</span><span>Python</span><span>React</span><span>Vue</span><span>Node.js</span><span>PostgreSQL</span><span>Docker</span><span>Git</span><span>GSAP</span><span>Three.js</span><span>Figma</span>
+                        <span>JavaScript</span><span>TypeScript</span><span>Python</span><span>React</span><span>Vue</span><span>Node.js</span><span>PostgreSQL</span><span>Docker</span><span>Git</span><span>GSAP</span><span>Three.js</span><span>Figma</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Nikita Hovy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
