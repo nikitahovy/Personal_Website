@@ -11,9 +11,10 @@
     let particles = [];
     let mouseX = -1000, mouseY = -1000;
     let animationId;
+    let time = 0;
 
-    const PARTICLE_COUNT = 80;
-    const CONNECTION_DISTANCE = 150;
+    const PARTICLE_COUNT = 200;
+    const CONNECTION_DISTANCE = 180;
     const MOUSE_RADIUS = 200;
 
     function resize() {
@@ -27,8 +28,11 @@
             y: Math.random() * height,
             vx: (Math.random() - 0.5) * 0.5,
             vy: (Math.random() - 0.5) * 0.5,
-            size: Math.random() * 2 + 0.5,
-            alpha: Math.random() * 0.5 + 0.1
+            baseSize: Math.random() * 2.5 + 0.5,
+            size: 0,
+            alpha: Math.random() * 0.5 + 0.1,
+            pulseOffset: Math.random() * Math.PI * 2,
+            pulseSpeed: Math.random() * 0.02 + 0.01
         };
     }
 
@@ -41,10 +45,14 @@
     }
 
     function drawParticle(p) {
+        ctx.save();
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(0, 240, 255, ${p.alpha})`;
+        ctx.shadowColor = 'rgba(0, 240, 255, 0.6)';
+        ctx.shadowBlur = p.size * 4;
         ctx.fill();
+        ctx.restore();
     }
 
     function drawConnection(p1, p2, dist) {
@@ -58,7 +66,13 @@
     }
 
     function update() {
+        time++;
         for (const p of particles) {
+            // Pulsing size
+            p.size = p.baseSize + Math.sin(time * p.pulseSpeed + p.pulseOffset) * 0.5;
+            // Pulsing alpha
+            p.alpha = (Math.sin(time * p.pulseSpeed * 0.5 + p.pulseOffset) * 0.15 + 0.35) * (p.baseSize / 3);
+
             p.x += p.vx;
             p.y += p.vy;
 

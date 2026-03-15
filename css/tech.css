@@ -1,0 +1,136 @@
+/* ========================================
+   TECH PAGE — Terminal / Hacker Aesthetic
+   ======================================== */
+
+/* Matrix rain canvas background */
+#matrix-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.15;
+}
+
+/* Scanline overlay */
+.scanline-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.08) 2px,
+        rgba(0, 0, 0, 0.08) 4px
+    );
+}
+
+/* Animated grid background */
+.grid-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridShift 20s linear infinite;
+}
+
+@keyframes gridShift {
+    0% { background-position: 0 0; }
+    100% { background-position: 60px 60px; }
+}
+
+/* CRT vignette effect */
+.crt-vignette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9998;
+    background: radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+/* Glowing project numbers */
+.tech-page .project-number {
+    color: var(--cyan);
+    text-shadow:
+        0 0 10px rgba(0, 240, 255, 0.5),
+        0 0 20px rgba(0, 240, 255, 0.3),
+        0 0 40px rgba(0, 240, 255, 0.15);
+    opacity: 1;
+}
+
+/* Flicker on glitch text */
+.tech-page .glitch {
+    animation: textFlicker 4s infinite;
+}
+
+@keyframes textFlicker {
+    0%, 97%, 100% { opacity: 1; }
+    97.5% { opacity: 0.8; }
+    98% { opacity: 1; }
+    98.5% { opacity: 0.7; }
+    99% { opacity: 1; }
+}
+
+/* Terminal-style subtitle */
+.tech-page .page-subtitle {
+    font-family: 'Courier New', Courier, monospace;
+    color: var(--cyan);
+    border-right: 2px solid var(--cyan);
+    overflow: hidden;
+    white-space: nowrap;
+    width: 0;
+    animation: typewriter 2s steps(40) 0.5s forwards, blink 0.7s step-end infinite;
+}
+
+@keyframes typewriter {
+    from { width: 0; }
+    to { width: 22ch; }
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+/* Tech page project cards — green-tinted hover */
+.tech-page .project-card:hover {
+    border-color: var(--cyan);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.1), inset 0 0 20px rgba(0, 240, 255, 0.03);
+}
+
+/* Tags glow on hover */
+.tech-page .project-tags span {
+    transition: all 0.3s;
+}
+
+.tech-page .project-tags span:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+}
+
+/* Stack marquee glow */
+.tech-page .stack-track span {
+    transition: color 0.3s;
+}
+
+.tech-page .stack-track span:hover {
+    color: var(--cyan);
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
