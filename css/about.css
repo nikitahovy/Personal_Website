@@ -1,47 +1,24 @@
 /* ========================================
-   ABOUT PAGE — Deep Cosmos Theme
+   ABOUT PAGE — Galaxy / Deep Space Theme
    ======================================== */
 
 .about-theme {
-    background: #0a0a2e;
-    color: #e8e4f0;
+    background: #050510 !important;
+    color: #e8e4f0 !important;
 }
 
-/* Accent color override */
-.about-theme .nav-link::after,
-.about-theme .timeline-item::before,
-.about-theme .skill-icon,
-.about-theme .timeline-year {
-    background: #a78bfa;
-    color: #a78bfa;
+/* Constellation canvas */
+#constellation-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
 }
 
-.about-theme .nav-link::after {
-    background: #a78bfa;
-}
-
-.about-theme .btn {
-    border-color: #a78bfa;
-    background: #a78bfa;
-    color: #0a0a2e;
-}
-
-.about-theme .btn:hover {
-    background: transparent;
-    color: #a78bfa;
-}
-
-.about-theme .btn-outline {
-    background: transparent;
-    color: #a78bfa;
-}
-
-.about-theme .btn-outline:hover {
-    background: #a78bfa;
-    color: #0a0a2e;
-}
-
-/* Floating gradient orbs */
+/* Nebula clouds — soft and subtle behind constellations */
 .cosmos-orbs {
     position: fixed;
     top: 0;
@@ -56,92 +33,455 @@
 .cosmos-orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.3;
-    animation: orbFloat 20s ease-in-out infinite;
+    filter: blur(120px);
 }
 
 .cosmos-orb:nth-child(1) {
-    width: 400px;
-    height: 400px;
-    background: radial-gradient(circle, #a78bfa, transparent);
-    top: 10%;
-    left: -5%;
-    animation-duration: 25s;
+    width: 800px;
+    height: 800px;
+    background: rgba(120, 80, 220, 0.1);
+    top: -20%;
+    left: -15%;
+    animation: nebula1 30s ease-in-out infinite;
 }
 
 .cosmos-orb:nth-child(2) {
-    width: 350px;
-    height: 350px;
-    background: radial-gradient(circle, #6d28d9, transparent);
-    top: 60%;
-    right: -10%;
-    animation-duration: 30s;
-    animation-delay: -5s;
+    width: 650px;
+    height: 650px;
+    background: rgba(60, 20, 180, 0.08);
+    top: 35%;
+    right: -20%;
+    animation: nebula2 35s ease-in-out infinite;
 }
 
 .cosmos-orb:nth-child(3) {
-    width: 250px;
-    height: 250px;
-    background: radial-gradient(circle, #3b82f6, transparent);
-    bottom: 10%;
-    left: 30%;
-    animation-duration: 22s;
-    animation-delay: -10s;
+    width: 550px;
+    height: 550px;
+    background: rgba(30, 80, 200, 0.07);
+    bottom: -15%;
+    left: 15%;
+    animation: nebula3 28s ease-in-out infinite;
 }
 
-@keyframes orbFloat {
+@keyframes nebula1 {
     0%, 100% { transform: translate(0, 0) scale(1); }
-    25% { transform: translate(30px, -40px) scale(1.1); }
-    50% { transform: translate(-20px, 20px) scale(0.95); }
-    75% { transform: translate(15px, 30px) scale(1.05); }
+    33% { transform: translate(100px, 80px) scale(1.25); }
+    66% { transform: translate(-60px, 120px) scale(0.9); }
+}
+
+@keyframes nebula2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-80px, -60px) scale(1.2); }
+    66% { transform: translate(60px, 50px) scale(0.95); }
+}
+
+@keyframes nebula3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(70px, -80px) scale(1.15); }
+    66% { transform: translate(-50px, 40px) scale(1.05); }
+}
+
+/* Dense starfield — layer 1: small dim stars */
+.about-theme::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: transparent;
+    pointer-events: none;
+    z-index: 0;
+    box-shadow:
+        2vw 3vh 0 0px rgba(255,255,255,0.4),
+        7vw 8vh 0 0px rgba(255,255,255,0.3),
+        12vw 2vh 0 0px rgba(255,255,255,0.5),
+        18vw 15vh 0 0px rgba(255,255,255,0.3),
+        22vw 6vh 0 0px rgba(255,255,255,0.4),
+        28vw 18vh 0 0px rgba(255,255,255,0.35),
+        33vw 4vh 0 0px rgba(255,255,255,0.5),
+        38vw 12vh 0 0px rgba(255,255,255,0.3),
+        43vw 22vh 0 0px rgba(255,255,255,0.4),
+        48vw 7vh 0 0px rgba(255,255,255,0.5),
+        53vw 16vh 0 0px rgba(255,255,255,0.3),
+        58vw 3vh 0 0px rgba(255,255,255,0.45),
+        63vw 20vh 0 0px rgba(255,255,255,0.35),
+        68vw 9vh 0 0px rgba(255,255,255,0.5),
+        73vw 14vh 0 0px rgba(255,255,255,0.3),
+        78vw 1vh 0 0px rgba(255,255,255,0.4),
+        83vw 19vh 0 0px rgba(255,255,255,0.5),
+        88vw 11vh 0 0px rgba(255,255,255,0.35),
+        93vw 5vh 0 0px rgba(255,255,255,0.4),
+        97vw 17vh 0 0px rgba(255,255,255,0.3),
+        4vw 28vh 0 0px rgba(255,255,255,0.5),
+        9vw 35vh 0 0px rgba(255,255,255,0.3),
+        15vw 42vh 0 0px rgba(255,255,255,0.4),
+        20vw 31vh 0 0px rgba(255,255,255,0.35),
+        26vw 48vh 0 0px rgba(255,255,255,0.5),
+        31vw 38vh 0 0px rgba(255,255,255,0.3),
+        36vw 52vh 0 0px rgba(255,255,255,0.4),
+        41vw 33vh 0 0px rgba(255,255,255,0.5),
+        46vw 45vh 0 0px rgba(255,255,255,0.3),
+        51vw 55vh 0 0px rgba(255,255,255,0.4),
+        56vw 36vh 0 0px rgba(255,255,255,0.35),
+        61vw 49vh 0 0px rgba(255,255,255,0.5),
+        66vw 58vh 0 0px rgba(255,255,255,0.3),
+        71vw 40vh 0 0px rgba(255,255,255,0.4),
+        76vw 53vh 0 0px rgba(255,255,255,0.5),
+        81vw 34vh 0 0px rgba(255,255,255,0.35),
+        86vw 47vh 0 0px rgba(255,255,255,0.4),
+        91vw 56vh 0 0px rgba(255,255,255,0.3),
+        96vw 41vh 0 0px rgba(255,255,255,0.5),
+        3vw 62vh 0 0px rgba(255,255,255,0.4),
+        8vw 71vh 0 0px rgba(255,255,255,0.3),
+        14vw 66vh 0 0px rgba(255,255,255,0.5),
+        19vw 78vh 0 0px rgba(255,255,255,0.35),
+        24vw 85vh 0 0px rgba(255,255,255,0.4),
+        29vw 60vh 0 0px rgba(255,255,255,0.3),
+        34vw 73vh 0 0px rgba(255,255,255,0.5),
+        39vw 90vh 0 0px rgba(255,255,255,0.4),
+        44vw 64vh 0 0px rgba(255,255,255,0.35),
+        49vw 82vh 0 0px rgba(255,255,255,0.5),
+        54vw 69vh 0 0px rgba(255,255,255,0.3),
+        59vw 95vh 0 0px rgba(255,255,255,0.4),
+        64vw 76vh 0 0px rgba(255,255,255,0.5),
+        69vw 88vh 0 0px rgba(255,255,255,0.3),
+        74vw 63vh 0 0px rgba(255,255,255,0.4),
+        79vw 72vh 0 0px rgba(255,255,255,0.35),
+        84vw 92vh 0 0px rgba(255,255,255,0.5),
+        89vw 67vh 0 0px rgba(255,255,255,0.3),
+        94vw 80vh 0 0px rgba(255,255,255,0.4),
+        1vw 96vh 0 0px rgba(255,255,255,0.5);
+    animation: starTwinkle1 6s ease-in-out infinite alternate;
+}
+
+/* Starfield layer 2: bright colored stars + twinkle */
+.cosmos-orbs::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: transparent;
+    pointer-events: none;
+    z-index: 0;
+    box-shadow:
+        5vw 10vh 0 1px rgba(167,139,250,0.9),
+        16vw 25vh 0 1px rgba(255,255,255,0.9),
+        27vw 55vh 0 1px rgba(100,149,237,0.85),
+        35vw 8vh 0 1px rgba(255,255,255,0.8),
+        42vw 70vh 0 1px rgba(167,139,250,0.9),
+        55vw 30vh 0 1px rgba(255,255,255,0.85),
+        62vw 85vh 0 1px rgba(100,149,237,0.8),
+        73vw 45vh 0 1px rgba(167,139,250,0.85),
+        80vw 15vh 0 1px rgba(255,255,255,0.9),
+        88vw 62vh 0 1px rgba(100,149,237,0.9),
+        95vw 38vh 0 1px rgba(167,139,250,0.8),
+        10vw 50vh 0 1px rgba(255,255,255,0.85),
+        47vw 92vh 0 1px rgba(100,149,237,0.9),
+        68vw 5vh 0 1px rgba(255,255,255,0.8),
+        82vw 78vh 0 1px rgba(167,139,250,0.85),
+        30vw 42vh 0 1px rgba(255,200,150,0.7),
+        58vw 18vh 0 1px rgba(255,200,150,0.6),
+        91vw 88vh 0 1px rgba(255,200,150,0.7),
+        13vw 82vh 0 1px rgba(167,139,250,0.8),
+        75vw 28vh 0 1px rgba(100,149,237,0.85);
+    animation: starTwinkle2 5s ease-in-out infinite alternate;
+}
+
+/* Starfield layer 3: extra faint distant stars */
+.cosmos-orbs::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    border-radius: 50%;
+    background: transparent;
+    pointer-events: none;
+    z-index: 0;
+    box-shadow:
+        3vw 5vh 0 0px rgba(255,255,255,0.25),
+        6vw 13vh 0 0px rgba(255,255,255,0.2),
+        11vw 21vh 0 0px rgba(255,255,255,0.15),
+        17vw 9vh 0 0px rgba(255,255,255,0.25),
+        23vw 37vh 0 0px rgba(255,255,255,0.2),
+        30vw 15vh 0 0px rgba(255,255,255,0.15),
+        37vw 27vh 0 0px rgba(255,255,255,0.25),
+        44vw 43vh 0 0px rgba(255,255,255,0.2),
+        50vw 11vh 0 0px rgba(255,255,255,0.15),
+        57vw 51vh 0 0px rgba(255,255,255,0.25),
+        63vw 32vh 0 0px rgba(255,255,255,0.2),
+        70vw 57vh 0 0px rgba(255,255,255,0.15),
+        77vw 23vh 0 0px rgba(255,255,255,0.25),
+        84vw 65vh 0 0px rgba(255,255,255,0.2),
+        90vw 39vh 0 0px rgba(255,255,255,0.15),
+        5vw 73vh 0 0px rgba(255,255,255,0.2),
+        13vw 59vh 0 0px rgba(255,255,255,0.15),
+        21vw 91vh 0 0px rgba(255,255,255,0.25),
+        32vw 67vh 0 0px rgba(255,255,255,0.2),
+        40vw 83vh 0 0px rgba(255,255,255,0.15),
+        52vw 77vh 0 0px rgba(255,255,255,0.25),
+        60vw 43vh 0 0px rgba(255,255,255,0.2),
+        67vw 95vh 0 0px rgba(255,255,255,0.15),
+        76vw 81vh 0 0px rgba(255,255,255,0.25),
+        85vw 51vh 0 0px rgba(255,255,255,0.2),
+        92vw 73vh 0 0px rgba(255,255,255,0.15),
+        98vw 87vh 0 0px rgba(255,255,255,0.2),
+        2vw 47vh 0 0px rgba(255,255,255,0.15),
+        46vw 59vh 0 0px rgba(255,255,255,0.2),
+        72vw 13vh 0 0px rgba(255,255,255,0.15);
+    animation: starTwinkle3 8s ease-in-out infinite alternate;
+}
+
+@keyframes starTwinkle1 {
+    0% { opacity: 0.5; }
+    100% { opacity: 0.9; }
+}
+
+@keyframes starTwinkle2 {
+    0% { opacity: 0.7; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+@keyframes starTwinkle3 {
+    0% { opacity: 0.4; }
+    100% { opacity: 0.8; }
+}
+
+/* Milky way band — diagonal gradient streak */
+.about-theme main::before {
+    content: '';
+    position: fixed;
+    top: -20%;
+    left: -20%;
+    width: 140%;
+    height: 140%;
+    pointer-events: none;
+    z-index: 0;
+    background: linear-gradient(
+        135deg,
+        transparent 30%,
+        rgba(100, 80, 180, 0.04) 40%,
+        rgba(120, 100, 200, 0.06) 45%,
+        rgba(140, 120, 220, 0.05) 50%,
+        rgba(100, 80, 180, 0.04) 55%,
+        transparent 65%
+    );
+}
+
+/* Accent overrides */
+.about-theme .nav-link::after {
+    background: #a78bfa;
+}
+
+.about-theme .nav-link.active {
+    color: #a78bfa;
+}
+
+.about-theme .btn {
+    border-color: #a78bfa;
+    background: #a78bfa;
+    color: #050510;
+}
+
+.about-theme .btn:hover {
+    background: transparent;
+    color: #a78bfa;
+    box-shadow: 0 0 25px rgba(167, 139, 250, 0.4);
 }
 
 /* Glassmorphism skill cards */
 .about-theme .skill-card {
-    background: rgba(167, 139, 250, 0.05);
+    background: rgba(167, 139, 250, 0.06);
     border: 1px solid rgba(167, 139, 250, 0.15);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-radius: 12px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 16px;
+    transition: all 0.4s;
 }
 
 .about-theme .skill-card:hover {
-    background: rgba(167, 139, 250, 0.12);
-    border-color: rgba(167, 139, 250, 0.4);
-    box-shadow: 0 8px 32px rgba(167, 139, 250, 0.15);
+    background: rgba(167, 139, 250, 0.15);
+    border-color: rgba(167, 139, 250, 0.5);
+    box-shadow: 0 8px 40px rgba(167, 139, 250, 0.2);
+    transform: translateY(-6px);
 }
 
 .about-theme .skill-icon {
     color: #a78bfa;
+    text-shadow: 0 0 25px rgba(167, 139, 250, 0.7);
+    font-size: 2.5rem;
 }
 
-/* Featured card / borders */
-.about-theme .featured-card,
-.about-theme .project-card {
-    border-color: rgba(167, 139, 250, 0.1);
-}
-
-.about-theme .featured-card:hover,
-.about-theme .project-card:hover {
-    border-color: #a78bfa;
-    background: rgba(167, 139, 250, 0.08);
-}
-
-/* Timeline line */
+/* Timeline */
 .about-theme .timeline::before {
-    background: rgba(167, 139, 250, 0.15);
+    background: linear-gradient(to bottom, #a78bfa, rgba(167, 139, 250, 0.05));
 }
 
-/* About text */
+.about-theme .timeline-item::before {
+    background: #a78bfa;
+    box-shadow: 0 0 15px rgba(167, 139, 250, 0.8);
+}
+
+.about-theme .timeline-year {
+    color: #a78bfa;
+}
+
+/* Text */
 .about-theme .about-text h2 {
-    color: #e8e4f0;
+    background: linear-gradient(135deg, #fff, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .about-theme .about-text p,
 .about-theme .skill-card p,
 .about-theme .timeline-item p {
-    color: #9b95a8;
+    color: #8a84a0;
+}
+
+.about-theme .skill-card h3,
+.about-theme .timeline-item h3 {
+    color: #d4cfe6;
+}
+
+/* Section titles — vivid gradient */
+.about-theme .section-title {
+    background: linear-gradient(135deg, #c4b5fd, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ---- Fluorescent letter flicker ---- */
+.about-theme .page-title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.fluo-letter {
+    display: inline-block;
+    color: #e0d8f0;
+    text-shadow:
+        0 0 10px rgba(200, 180, 255, 0.8),
+        0 0 30px rgba(167, 139, 250, 0.6),
+        0 0 60px rgba(167, 139, 250, 0.3),
+        0 0 100px rgba(120, 80, 220, 0.15);
+    transition: text-shadow 0.05s;
+}
+
+/* 5 different flicker patterns so each letter feels independent */
+.fluo-flicker-1 { animation: fluo1 3s ease-in-out infinite; }
+.fluo-flicker-2 { animation: fluo2 4s ease-in-out infinite; }
+.fluo-flicker-3 { animation: fluo3 3.5s ease-in-out infinite; }
+.fluo-flicker-4 { animation: fluo4 5s ease-in-out infinite; }
+.fluo-flicker-5 { animation: fluo5 2.8s ease-in-out infinite; }
+
+@keyframes fluo1 {
+    0%, 100% { opacity: 1; text-shadow: 0 0 10px rgba(200,180,255,0.8), 0 0 30px rgba(167,139,250,0.6), 0 0 60px rgba(167,139,250,0.3); }
+    3% { opacity: 0.15; text-shadow: none; }
+    4% { opacity: 1; text-shadow: 0 0 12px rgba(200,180,255,0.9), 0 0 40px rgba(167,139,250,0.7); }
+    5% { opacity: 0.3; text-shadow: 0 0 4px rgba(167,139,250,0.2); }
+    6% { opacity: 1; }
+    40% { opacity: 1; }
+    42% { opacity: 0.1; text-shadow: none; }
+    43% { opacity: 0.8; text-shadow: 0 0 8px rgba(200,180,255,0.5); }
+    44% { opacity: 0.05; text-shadow: none; }
+    46% { opacity: 1; text-shadow: 0 0 15px rgba(200,180,255,1), 0 0 50px rgba(167,139,250,0.8); }
+}
+
+@keyframes fluo2 {
+    0%, 100% { opacity: 1; text-shadow: 0 0 10px rgba(200,180,255,0.8), 0 0 30px rgba(167,139,250,0.6), 0 0 60px rgba(167,139,250,0.3); }
+    20% { opacity: 1; }
+    22% { opacity: 0.2; text-shadow: none; }
+    23% { opacity: 0.9; }
+    24% { opacity: 0.1; text-shadow: none; }
+    25% { opacity: 0.7; text-shadow: 0 0 6px rgba(167,139,250,0.3); }
+    26% { opacity: 0.05; text-shadow: none; }
+    28% { opacity: 1; text-shadow: 0 0 14px rgba(200,180,255,1), 0 0 45px rgba(167,139,250,0.7); }
+    70% { opacity: 1; }
+    72% { opacity: 0.15; text-shadow: none; }
+    73% { opacity: 1; }
+}
+
+@keyframes fluo3 {
+    0%, 100% { opacity: 1; text-shadow: 0 0 10px rgba(200,180,255,0.8), 0 0 30px rgba(167,139,250,0.6), 0 0 60px rgba(167,139,250,0.3); }
+    10% { opacity: 0.1; text-shadow: none; }
+    11% { opacity: 0.85; }
+    12% { opacity: 0.05; text-shadow: none; }
+    14% { opacity: 1; text-shadow: 0 0 12px rgba(200,180,255,1), 0 0 40px rgba(167,139,250,0.8); }
+    55% { opacity: 1; }
+    56% { opacity: 0.2; text-shadow: none; }
+    57% { opacity: 0.7; }
+    58% { opacity: 0.1; text-shadow: none; }
+    59% { opacity: 0.4; text-shadow: 0 0 4px rgba(167,139,250,0.2); }
+    61% { opacity: 1; text-shadow: 0 0 15px rgba(200,180,255,1), 0 0 50px rgba(167,139,250,0.8); }
+}
+
+@keyframes fluo4 {
+    0%, 100% { opacity: 1; text-shadow: 0 0 10px rgba(200,180,255,0.8), 0 0 30px rgba(167,139,250,0.6), 0 0 60px rgba(167,139,250,0.3); }
+    30% { opacity: 1; }
+    32% { opacity: 0.08; text-shadow: none; }
+    33% { opacity: 0.6; }
+    34% { opacity: 0.1; text-shadow: none; }
+    35% { opacity: 0.5; text-shadow: 0 0 5px rgba(167,139,250,0.3); }
+    36% { opacity: 0.02; text-shadow: none; }
+    38% { opacity: 1; text-shadow: 0 0 18px rgba(200,180,255,1), 0 0 55px rgba(167,139,250,0.9); }
+    80% { opacity: 1; }
+    81% { opacity: 0.15; text-shadow: none; }
+    82% { opacity: 1; }
+}
+
+@keyframes fluo5 {
+    0%, 100% { opacity: 1; text-shadow: 0 0 10px rgba(200,180,255,0.8), 0 0 30px rgba(167,139,250,0.6), 0 0 60px rgba(167,139,250,0.3); }
+    7% { opacity: 0.12; text-shadow: none; }
+    8% { opacity: 0.7; }
+    9% { opacity: 0.05; text-shadow: none; }
+    10% { opacity: 0.3; text-shadow: 0 0 3px rgba(167,139,250,0.2); }
+    11% { opacity: 0.02; text-shadow: none; }
+    13% { opacity: 1; text-shadow: 0 0 16px rgba(200,180,255,1), 0 0 50px rgba(167,139,250,0.8); }
+    48% { opacity: 1; }
+    50% { opacity: 0.1; text-shadow: none; }
+    51% { opacity: 0.8; }
+    52% { opacity: 0.15; text-shadow: none; }
+    54% { opacity: 1; text-shadow: 0 0 14px rgba(200,180,255,1), 0 0 45px rgba(167,139,250,0.7); }
+}
+
+.about-theme .glitch::after {
+    color: #a78bfa;
+}
+
+/* Image treatment */
+.about-theme .about-image {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(167, 139, 250, 0.12);
+}
+
+.about-theme .about-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(120, 80, 220, 0.15), transparent 60%);
+    pointer-events: none;
+}
+
+.about-theme .about-image img {
+    filter: grayscale(15%) saturate(1.2);
+    border-radius: 16px;
+}
+
+.about-theme .about-image:hover img {
+    filter: grayscale(0) saturate(1.4);
 }
 
 /* Footer */
@@ -149,33 +489,18 @@
     border-top-color: rgba(167, 139, 250, 0.1);
 }
 
-/* Image treatment */
-.about-theme .about-image img {
-    border-radius: 12px;
-    filter: grayscale(20%) saturate(1.2);
+/* Cursor */
+.about-theme .cursor-dot {
+    background: #a78bfa;
 }
 
-.about-theme .about-image:hover img {
-    filter: grayscale(0) saturate(1.3);
-}
-
-/* Contact link overrides (if any contact-link elements exist) */
-.about-theme .contact-link:hover {
+.about-theme .cursor-outline {
     border-color: #a78bfa;
-    background: rgba(167, 139, 250, 0.08);
 }
 
-/* Section title */
-.about-theme .section-title {
-    background: linear-gradient(135deg, #a78bfa, #6d28d9);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-/* Mobile nav background */
+/* Mobile nav */
 @media (max-width: 768px) {
     .about-theme .nav-links {
-        background: #0a0a2e;
+        background: #050510;
     }
 }

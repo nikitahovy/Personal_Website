@@ -13,8 +13,8 @@
     let animationId;
     let time = 0;
 
-    const PARTICLE_COUNT = 200;
-    const CONNECTION_DISTANCE = 180;
+    const PARTICLE_COUNT = 400;
+    const CONNECTION_DISTANCE = 200;
     const MOUSE_RADIUS = 200;
 
     function resize() {
@@ -28,7 +28,7 @@
             y: Math.random() * height,
             vx: (Math.random() - 0.5) * 0.5,
             vy: (Math.random() - 0.5) * 0.5,
-            baseSize: Math.random() * 2.5 + 0.5,
+            baseSize: Math.random() * 4 + 0.8,
             size: 0,
             alpha: Math.random() * 0.5 + 0.1,
             pulseOffset: Math.random() * Math.PI * 2,

@@ -1,13 +1,13 @@
 /* ========================================
-   CONTACT PAGE — Warm Amber / Dark Theme
+   CONTACT PAGE — Warm Ember / Dark Theme
    ======================================== */
 
 .contact-theme {
-    background: #1a1a1a;
-    color: #f5f0e8;
+    background: #121010 !important;
+    color: #f5f0e8 !important;
 }
 
-/* Noise texture overlay */
+/* Noise texture */
 .noise-bg {
     position: fixed;
     top: 0;
@@ -16,23 +16,148 @@
     height: 100%;
     pointer-events: none;
     z-index: 0;
-    opacity: 0.03;
+    opacity: 0.05;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
     background-repeat: repeat;
     background-size: 256px 256px;
 }
 
-/* Warm diagonal accent */
+/* Huge warm ambient glows */
 .contact-theme::before {
+    content: '';
+    position: fixed;
+    top: -30%;
+    right: -25%;
+    width: 85%;
+    height: 85%;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.18) 0%, rgba(245, 158, 11, 0.05) 40%, transparent 65%);
+    animation: warmGlow1 10s ease-in-out infinite alternate;
+}
+
+.contact-theme::after {
+    content: '';
+    position: fixed;
+    bottom: -35%;
+    left: -25%;
+    width: 75%;
+    height: 75%;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(234, 88, 12, 0.12) 0%, rgba(217, 119, 6, 0.04) 40%, transparent 65%);
+    animation: warmGlow2 14s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes warmGlow1 {
+    0% { opacity: 0.6; transform: scale(1) translate(0, 0); }
+    100% { opacity: 1; transform: scale(1.15) translate(-20px, 20px); }
+}
+
+@keyframes warmGlow2 {
+    0% { opacity: 0.5; transform: scale(1) translate(0, 0); }
+    100% { opacity: 1; transform: scale(1.2) translate(20px, -15px); }
+}
+
+/* Center accent glow */
+.contact-theme main::before {
+    content: '';
+    position: fixed;
+    top: 20%;
+    left: 30%;
+    width: 40%;
+    height: 50%;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.06) 0%, transparent 60%);
+    animation: warmGlow1 16s ease-in-out infinite alternate;
+}
+
+/* Ember particles — layer 1 */
+.noise-bg::before {
     content: '';
     position: fixed;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: transparent;
     pointer-events: none;
-    z-index: 0;
-    background: linear-gradient(135deg, rgba(245, 158, 11, 0.03) 0%, transparent 50%, rgba(245, 158, 11, 0.02) 100%);
+    z-index: 1;
+    box-shadow:
+        15vw 12vh 0 1px rgba(245, 158, 11, 0.6),
+        60vw 8vh 0 0px rgba(245, 158, 11, 0.45),
+        82vw 30vh 0 1px rgba(234, 88, 12, 0.4),
+        25vw 50vh 0 1px rgba(245, 158, 11, 0.55),
+        45vw 72vh 0 0px rgba(217, 119, 6, 0.5),
+        72vw 55vh 0 1px rgba(245, 158, 11, 0.4),
+        92vw 78vh 0 0px rgba(234, 88, 12, 0.5),
+        8vw 88vh 0 1px rgba(245, 158, 11, 0.45),
+        55vw 35vh 0 1px rgba(217, 119, 6, 0.4),
+        35vw 82vh 0 0px rgba(245, 158, 11, 0.5),
+        88vw 18vh 0 1px rgba(234, 88, 12, 0.35),
+        5vw 42vh 0 0px rgba(245, 158, 11, 0.5),
+        50vw 90vh 0 1px rgba(217, 119, 6, 0.4),
+        75vw 45vh 0 0px rgba(245, 158, 11, 0.45),
+        18vw 68vh 0 1px rgba(234, 88, 12, 0.5),
+        65vw 20vh 0 0px rgba(245, 158, 11, 0.4);
+    animation: emberRise1 25s ease-in-out infinite alternate;
+}
+
+/* Ember particles — layer 2 */
+.noise-bg::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: transparent;
+    pointer-events: none;
+    z-index: 1;
+    box-shadow:
+        22vw 18vh 0 0px rgba(245, 158, 11, 0.35),
+        42vw 28vh 0 1px rgba(217, 119, 6, 0.4),
+        68vw 22vh 0 0px rgba(245, 158, 11, 0.3),
+        88vw 42vh 0 0px rgba(234, 88, 12, 0.35),
+        12vw 65vh 0 1px rgba(245, 158, 11, 0.4),
+        52vw 52vh 0 0px rgba(217, 119, 6, 0.3),
+        78vw 82vh 0 1px rgba(245, 158, 11, 0.4),
+        32vw 92vh 0 0px rgba(234, 88, 12, 0.35),
+        95vw 58vh 0 0px rgba(245, 158, 11, 0.3),
+        3vw 78vh 0 1px rgba(217, 119, 6, 0.4),
+        58vw 65vh 0 0px rgba(245, 158, 11, 0.35),
+        40vw 5vh 0 0px rgba(234, 88, 12, 0.3);
+    animation: emberRise2 20s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes emberRise1 {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(10px, -25px); }
+    100% { transform: translate(-8px, -15px); }
+}
+
+@keyframes emberRise2 {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(-12px, -20px); }
+    100% { transform: translate(15px, -10px); }
+}
+
+/* Horizontal warm line divider across the page */
+.contact-theme .contact-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.25), transparent);
 }
 
 /* Accent color overrides */
@@ -40,96 +165,99 @@
     background: #f59e0b;
 }
 
+.contact-theme .nav-link.active {
+    color: #f59e0b;
+}
+
 .contact-theme .btn {
     border-color: #f59e0b;
     background: #f59e0b;
-    color: #1a1a1a;
+    color: #121010;
+    font-weight: 600;
+    transition: all 0.4s;
 }
 
 .contact-theme .btn:hover {
     background: transparent;
     color: #f59e0b;
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.35), 0 0 60px rgba(245, 158, 11, 0.1);
 }
 
-.contact-theme .btn-outline {
-    background: transparent;
-    color: #f59e0b;
-}
-
-.contact-theme .btn-outline:hover {
-    background: #f59e0b;
-    color: #1a1a1a;
-}
-
-/* Glitch text color */
+/* Glitch text */
 .contact-theme .glitch::after {
     color: #f59e0b;
 }
 
-/* Contact link amber accents */
-.contact-theme .contact-link-label {
-    color: #f59e0b;
+/* Page title warm glow */
+.contact-theme .page-title {
+    text-shadow: 0 0 60px rgba(245, 158, 11, 0.25), 0 0 120px rgba(234, 88, 12, 0.1);
 }
 
-.contact-theme .contact-link {
-    border-color: rgba(245, 158, 11, 0.15);
-    border-radius: 8px;
-    transition: all 0.3s;
-}
-
-.contact-theme .contact-link:hover {
-    border-color: #f59e0b;
-    background: rgba(245, 158, 11, 0.08);
-    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.1);
-}
-
-/* Form inputs — amber focus */
-.contact-theme .form-group input,
-.contact-theme .form-group textarea {
-    border-color: rgba(245, 158, 11, 0.15);
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.03);
-    color: #f5f0e8;
-    transition: border-color 0.3s, box-shadow 0.3s;
-}
-
-.contact-theme .form-group input:focus,
-.contact-theme .form-group textarea:focus {
-    border-color: #f59e0b;
-    box-shadow: 0 0 15px rgba(245, 158, 11, 0.15), 0 0 30px rgba(245, 158, 11, 0.05);
-}
-
-.contact-theme .form-group label {
-    color: #a89880;
-}
-
-/* Info text */
+/* Contact info */
 .contact-theme .contact-info h2 {
-    color: #f5f0e8;
-}
-
-.contact-theme .contact-info p {
-    color: #a89880;
-}
-
-/* Footer */
-.contact-theme .footer {
-    border-top-color: rgba(245, 158, 11, 0.1);
-}
-
-.contact-theme .footer p {
-    color: #6b6050;
-}
-
-/* Section title gradient */
-.contact-theme .section-title {
-    background: linear-gradient(135deg, #f59e0b, #d97706);
+    background: linear-gradient(135deg, #fff, #f59e0b);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
 
-/* Cursor overrides */
+.contact-theme .contact-info p {
+    color: #9a8a72;
+}
+
+/* Contact links — warm glass cards */
+.contact-theme .contact-link-label {
+    color: #f59e0b;
+    font-weight: 500;
+}
+
+.contact-theme .contact-link {
+    border-color: rgba(245, 158, 11, 0.12);
+    border-radius: 12px;
+    background: rgba(245, 158, 11, 0.04);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.4s;
+}
+
+.contact-theme .contact-link:hover {
+    border-color: rgba(245, 158, 11, 0.6);
+    background: rgba(245, 158, 11, 0.1);
+    box-shadow: 0 4px 30px rgba(245, 158, 11, 0.18), 0 0 60px rgba(245, 158, 11, 0.05);
+    transform: translateX(8px);
+}
+
+/* Form inputs — amber focus glow */
+.contact-theme .form-group input,
+.contact-theme .form-group textarea {
+    border-color: rgba(245, 158, 11, 0.12);
+    border-radius: 8px;
+    background: rgba(245, 158, 11, 0.03);
+    color: #f5f0e8;
+    transition: all 0.4s;
+}
+
+.contact-theme .form-group input:focus,
+.contact-theme .form-group textarea:focus {
+    border-color: #f59e0b;
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.2), 0 0 80px rgba(245, 158, 11, 0.06);
+    background: rgba(245, 158, 11, 0.05);
+}
+
+.contact-theme .form-group label {
+    color: #9a8a72;
+}
+
+/* Footer */
+.contact-theme .footer {
+    border-top-color: rgba(245, 158, 11, 0.08);
+}
+
+.contact-theme .footer p {
+    color: #5a5040;
+}
+
+/* Cursor */
 .contact-theme .cursor-dot {
     background: #f59e0b;
 }
@@ -141,6 +269,6 @@
 /* Mobile nav */
 @media (max-width: 768px) {
     .contact-theme .nav-links {
-        background: #1a1a1a;
+        background: #121010;
     }
 }

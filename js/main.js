@@ -171,15 +171,19 @@ function initMagneticButtons() {
     const magnetics = document.querySelectorAll('.magnetic');
 
     magnetics.forEach(el => {
+        // Cards get a very subtle effect, buttons get a stronger one
+        const isCard = el.classList.contains('featured-card') || el.classList.contains('project-card') || el.classList.contains('skill-card');
+        const strength = isCard ? 0.05 : 0.15;
+
         el.addEventListener('mousemove', e => {
             const rect = el.getBoundingClientRect();
             const x = e.clientX - rect.left - rect.width / 2;
             const y = e.clientY - rect.top - rect.height / 2;
 
             gsap.to(el, {
-                x: x * 0.3,
-                y: y * 0.3,
-                duration: 0.3,
+                x: x * strength,
+                y: y * strength,
+                duration: 0.4,
                 ease: 'power2.out'
             });
         });
@@ -188,8 +192,8 @@ function initMagneticButtons() {
             gsap.to(el, {
                 x: 0,
                 y: 0,
-                duration: 0.5,
-                ease: 'elastic.out(1, 0.5)'
+                duration: 0.6,
+                ease: 'power2.out'
             });
         });
     });

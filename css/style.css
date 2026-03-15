@@ -50,9 +50,17 @@ ul { list-style: none; }
 /* ========================================
    TECH THEME
    ======================================== */
-.tech-theme {
+.tech-theme,
+.about-theme,
+.contact-theme {
     background: var(--black);
     color: var(--white);
+}
+
+.about-theme main,
+.contact-theme main {
+    position: relative;
+    z-index: 1;
 }
 
 /* ========================================
@@ -385,14 +393,17 @@ ul { list-style: none; }
 
 .featured-card {
     display: block;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     padding: 3rem 2rem;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     transition: border-color 0.4s, background 0.4s;
 }
 
 .featured-card:hover {
     border-color: var(--cyan);
-    background: var(--cyan-dim);
+    background: rgba(0, 240, 255, 0.15);
 }
 
 .featured-label {

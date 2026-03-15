@@ -11,21 +11,20 @@
     let columns;
     let drops = [];
 
-    const FONT_SIZE = 14;
-    const CHARS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEF';
+    const FONT_SIZE = 13;
+    const CHARS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEF{}[]<>/\\|=+-*&^%$#@!';
 
     function resize() {
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
         columns = Math.floor(width / FONT_SIZE);
-        drops = new Array(columns).fill(1).map(() => Math.random() * -100);
+        drops = new Array(columns).fill(0).map(() => Math.random() * -50);
     }
 
     function draw() {
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
         ctx.fillRect(0, 0, width, height);
 
-        ctx.fillStyle = '#00f0ff';
         ctx.font = FONT_SIZE + 'px monospace';
 
         for (let i = 0; i < drops.length; i++) {
@@ -33,13 +32,22 @@
             const x = i * FONT_SIZE;
             const y = drops[i] * FONT_SIZE;
 
-            ctx.fillStyle = `rgba(0, 240, 255, ${Math.random() * 0.5 + 0.1})`;
+            // Head of the stream is brighter
+            const brightness = Math.random();
+            if (brightness > 0.95) {
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            } else if (brightness > 0.8) {
+                ctx.fillStyle = 'rgba(0, 240, 255, 0.8)';
+            } else {
+                ctx.fillStyle = `rgba(0, 240, 255, ${Math.random() * 0.4 + 0.1})`;
+            }
+
             ctx.fillText(char, x, y);
 
-            if (y > height && Math.random() > 0.975) {
+            if (y > height && Math.random() > 0.98) {
                 drops[i] = 0;
             }
-            drops[i]++;
+            drops[i] += 0.5 + Math.random() * 0.5;
         }
     }
 
