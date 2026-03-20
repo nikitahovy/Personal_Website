@@ -110,7 +110,7 @@
 
 @keyframes typewriter {
     from { width: 0; }
-    to { width: 24ch; }
+    to { width: 40ch; }
 }
 
 @keyframes blink {
