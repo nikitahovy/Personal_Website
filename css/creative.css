@@ -61,10 +61,18 @@
 
 /* Nav overrides */
 .creative-theme .nav {
-    background: rgba(30, 80, 30, 0.35);
+    background: linear-gradient(
+        to bottom,
+        rgba(30, 80, 30, 0.4) 0%,
+        rgba(30, 80, 30, 0.25) 50%,
+        rgba(30, 80, 30, 0.05) 80%,
+        transparent 100%
+    );
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border-bottom: 2px solid rgba(94, 206, 85, 0.25);
+    mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+    border-bottom: none;
     z-index: 10;
 }
 
