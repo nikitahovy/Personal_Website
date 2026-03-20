@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Photography — Nikita Hovy</title>
+    <title>Photography — Nikita Hovyadinov</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="css/creative.css">
 </head>
 <body class="creative-theme">
+    <canvas id="mc-particles"></canvas>
+
     <nav class="nav">
         <a href="index.html" class="nav-logo">NH</a>
         <div class="nav-links">
@@ -28,66 +30,122 @@
     <main>
         <section class="page-header creative-header">
             <div class="container">
-                <h1 class="page-title creative-title">Photography</h1>
-                <p class="creative-subtitle">Moments frozen in light and shadow</p>
+                <h1 class="mc-title">Photography</h1>
+                <p class="mc-subtitle">[ Captured in Survival Mode ]</p>
             </div>
         </section>
 
-        <section class="section collage-section">
-            <div class="collage-container" id="collage">
-                <div class="collage-item" data-speed="0.3" style="--rotate: -3deg; --x: 5%; --y: 0;">
-                    <img src="https://picsum.photos/seed/photo1/600/400" alt="Photography 1">
-                    <span class="collage-caption">Urban Geometry</span>
+        <section class="section mc-gallery-section">
+            <div class="container">
+                <div class="mc-gallery">
+                    <div class="mc-item-frame">
+                        <div class="mc-frame-border">
+                            <div class="mc-frame-inner">
+                                <img src="https://picsum.photos/seed/photo1/600/400" alt="Photography 1">
+                            </div>
+                        </div>
+                        <div class="mc-tooltip">Urban Geometry</div>
+                    </div>
+                    <div class="mc-item-frame">
+                        <div class="mc-frame-border">
+                            <div class="mc-frame-inner">
+                                <img src="https://picsum.photos/seed/photo2/500/700" alt="Photography 2">
+                            </div>
+                        </div>
+                        <div class="mc-tooltip">Quiet Corners</div>
+                    </div>
+                    <div class="mc-item-frame">
+                        <div class="mc-frame-border">
+                            <div class="mc-frame-inner">
+                                <img src="https://picsum.photos/seed/photo3/700/500" alt="Photography 3">
+                            </div>
+                        </div>
+                        <div class="mc-tooltip">Golden Hour</div>
+                    </div>
+                    <div class="mc-item-frame">
+                        <div class="mc-frame-border">
+                            <div class="mc-frame-inner">
+                                <img src="https://picsum.photos/seed/photo4/500/600" alt="Photography 4">
+                            </div>
+                        </div>
+                        <div class="mc-tooltip">Portraits</div>
+                    </div>
+                    <div class="mc-item-frame">
+                        <div class="mc-frame-border">
+                            <div class="mc-frame-inner">
+                                <img src="https://picsum.photos/seed/photo5/600/500" alt="Photography 5">
+                            </div>
+                        </div>
+                        <div class="mc-tooltip">Street Life</div>
+                    </div>
+                    <div class="mc-item-frame">
+                        <div class="mc-frame-border">
+                            <div class="mc-frame-inner">
+                                <img src="https://picsum.photos/seed/photo6/550/700" alt="Photography 6">
+                            </div>
+                        </div>
+                        <div class="mc-tooltip">After Rain</div>
+                    </div>
+                    <div class="mc-item-frame">
+                        <div class="mc-frame-border">
+                            <div class="mc-frame-inner">
+                                <img src="https://picsum.photos/seed/photo7/700/450" alt="Photography 7">
+                            </div>
+                        </div>
+                        <div class="mc-tooltip">Landscapes</div>
+                    </div>
+                    <div class="mc-item-frame">
+                        <div class="mc-frame-border">
+                            <div class="mc-frame-inner">
+                                <img src="https://picsum.photos/seed/photo8/500/650" alt="Photography 8">
+                            </div>
+                        </div>
+                        <div class="mc-tooltip">Night Walks</div>
+                    </div>
+                    <div class="mc-item-frame">
+                        <div class="mc-frame-border">
+                            <div class="mc-frame-inner">
+                                <img src="https://picsum.photos/seed/photo9/650/500" alt="Photography 9">
+                            </div>
+                        </div>
+                        <div class="mc-tooltip">Reflections</div>
+                    </div>
+                    <div class="mc-item-frame">
+                        <div class="mc-frame-border">
+                            <div class="mc-frame-inner">
+                                <img src="https://picsum.photos/seed/photo10/500/500" alt="Photography 10">
+                            </div>
+                        </div>
+                        <div class="mc-tooltip">Minimalism</div>
+                    </div>
                 </div>
-                <div class="collage-item" data-speed="0.5" style="--rotate: 2deg; --x: 45%; --y: -5%;">
-                    <img src="https://picsum.photos/seed/photo2/500/700" alt="Photography 2">
-                    <span class="collage-caption">Quiet Corners</span>
-                </div>
-                <div class="collage-item" data-speed="0.2" style="--rotate: -1deg; --x: 25%; --y: 15%;">
-                    <img src="https://picsum.photos/seed/photo3/700/500" alt="Photography 3">
-                    <span class="collage-caption">Golden Hour</span>
-                </div>
-                <div class="collage-item" data-speed="0.6" style="--rotate: 4deg; --x: 60%; --y: 10%;">
-                    <img src="https://picsum.photos/seed/photo4/500/600" alt="Photography 4">
-                    <span class="collage-caption">Portraits</span>
-                </div>
-                <div class="collage-item" data-speed="0.4" style="--rotate: -2deg; --x: 10%; --y: 35%;">
-                    <img src="https://picsum.photos/seed/photo5/600/500" alt="Photography 5">
-                    <span class="collage-caption">Street Life</span>
-                </div>
-                <div class="collage-item" data-speed="0.3" style="--rotate: 3deg; --x: 50%; --y: 30%;">
-                    <img src="https://picsum.photos/seed/photo6/550/700" alt="Photography 6">
-                    <span class="collage-caption">After Rain</span>
-                </div>
-                <div class="collage-item" data-speed="0.5" style="--rotate: -4deg; --x: 30%; --y: 50%;">
-                    <img src="https://picsum.photos/seed/photo7/700/450" alt="Photography 7">
-                    <span class="collage-caption">Landscapes</span>
-                </div>
-                <div class="collage-item" data-speed="0.2" style="--rotate: 1deg; --x: 65%; --y: 45%;">
-                    <img src="https://picsum.photos/seed/photo8/500/650" alt="Photography 8">
-                    <span class="collage-caption">Night Walks</span>
-                </div>
-                <div class="collage-item" data-speed="0.4" style="--rotate: -3deg; --x: 5%; --y: 65%;">
-                    <img src="https://picsum.photos/seed/photo9/650/500" alt="Photography 9">
-                    <span class="collage-caption">Reflections</span>
-                </div>
-                <div class="collage-item" data-speed="0.6" style="--rotate: 2deg; --x: 40%; --y: 60%;">
-                    <img src="https://picsum.photos/seed/photo10/500/500" alt="Photography 10">
-                    <span class="collage-caption">Minimalism</span>
-                </div>
+            </div>
+        </section>
+
+        <section class="mc-hotbar-section">
+            <div class="mc-hotbar">
+                <div class="mc-hotbar-slot mc-hotbar-selected"><span>1</span></div>
+                <div class="mc-hotbar-slot"><span>2</span></div>
+                <div class="mc-hotbar-slot"><span>3</span></div>
+                <div class="mc-hotbar-slot"><span>4</span></div>
+                <div class="mc-hotbar-slot"><span>5</span></div>
+                <div class="mc-hotbar-slot"><span>6</span></div>
+                <div class="mc-hotbar-slot"><span>7</span></div>
+                <div class="mc-hotbar-slot"><span>8</span></div>
+                <div class="mc-hotbar-slot"><span>9</span></div>
             </div>
         </section>
     </main>
 
     <footer class="footer creative-footer">
         <div class="container">
-            <p>&copy; 2026 Nikita Hovy. All rights reserved.</p>
+            <p>&copy; 2026 Nikita Hovyadinov. All rights reserved.</p>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     <script src="js/main.js"></script>
-    <script src="js/collage.js"></script>
+    <script src="js/minecraft.js"></script>
 </body>
 </html>

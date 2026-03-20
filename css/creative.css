@@ -1,168 +1,347 @@
 /* ========================================
-   CREATIVE THEME (Photography)
+   MINECRAFT CREATIVE THEME (Photography)
    ======================================== */
-.creative-theme {
-    background: #f5f0eb;
-    color: #1a1a1a;
+
+@font-face {
+    font-family: 'Minecraft';
+    src: url('https://cdn.jsdelivr.net/gh/South-Paw/typeface-minecraft@master/fonts/minecraft.woff2') format('woff2'),
+         url('https://cdn.jsdelivr.net/gh/South-Paw/typeface-minecraft@master/fonts/minecraft.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
 }
 
+.creative-theme {
+    background: #2c2c2c;
+    color: #e0e0e0;
+    image-rendering: pixelated;
+}
+
+/* Dirt-block repeating background */
+.creative-theme::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.08;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 31px,
+            rgba(139, 90, 43, 0.4) 31px,
+            rgba(139, 90, 43, 0.4) 32px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 31px,
+            rgba(139, 90, 43, 0.4) 31px,
+            rgba(139, 90, 43, 0.4) 32px
+        );
+    pointer-events: none;
+}
+
+#mc-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.creative-theme main {
+    position: relative;
+    z-index: 1;
+}
+
+/* Nav overrides */
 .creative-theme .nav {
     mix-blend-mode: normal;
+    position: relative;
+    z-index: 10;
 }
 
 .creative-theme .nav-logo {
-    color: #1a1a1a;
+    color: #5ece55;
+    font-family: 'Minecraft', 'Courier New', monospace;
+    text-shadow: 2px 2px 0 #3a8a34;
 }
 
 .creative-theme .nav-link {
-    color: #999;
+    color: #aaa;
+    font-family: 'Minecraft', 'Courier New', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
 }
 
 .creative-theme .nav-link:hover,
 .creative-theme .nav-link.active {
-    color: #1a1a1a;
+    color: #5ece55;
 }
 
 .creative-theme .nav-link::after {
-    background: #1a1a1a;
+    background: #5ece55;
 }
 
 .creative-theme .nav-toggle span {
-    background: #1a1a1a;
+    background: #5ece55;
 }
 
-/* Mobile nav overlay stays dark */
 @media (max-width: 768px) {
     .creative-theme .nav-links {
-        background: #f5f0eb;
+        background: #1a1a1a;
     }
 }
 
 /* ========================================
-   CREATIVE HEADER
+   HEADER
    ======================================== */
 .creative-header {
     text-align: center;
     padding: 12rem 0 3rem;
-}
-
-.creative-title {
-    font-family: var(--font-display);
-    font-size: clamp(3rem, 10vw, 7rem);
-    font-weight: 400;
-    font-style: italic;
-    letter-spacing: -0.02em;
-    color: #1a1a1a;
-}
-
-.creative-subtitle {
-    font-family: var(--font-body);
-    font-size: 1rem;
-    color: #999;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    margin-top: 1rem;
-}
-
-/* ========================================
-   3D COLLAGE
-   ======================================== */
-.collage-section {
-    padding: 4rem 0 8rem;
-    perspective: 1200px;
-}
-
-.collage-container {
     position: relative;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 2rem;
-    min-height: 200vh;
 }
 
-.collage-item {
-    position: absolute;
-    left: var(--x);
-    top: var(--y);
-    width: clamp(250px, 30vw, 400px);
-    transform: rotate(var(--rotate)) translateZ(0);
-    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
-                box-shadow 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-    cursor: pointer;
-    opacity: 0;
+.mc-title {
+    font-family: 'Minecraft', 'Courier New', monospace;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: normal;
+    color: #fff;
+    text-shadow:
+        3px 3px 0 #3f3f3f,
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        1px 1px 0 #000;
+    letter-spacing: 0.05em;
+    animation: mc-title-bob 3s ease-in-out infinite;
 }
 
-.collage-item img {
-    width: 100%;
-    height: auto;
-    display: block;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-    border: 6px solid white;
+@keyframes mc-title-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
 }
 
-.collage-item:hover {
-    transform: rotate(0deg) translateZ(60px) scale(1.05);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
-    z-index: 100;
-}
-
-.collage-caption {
-    display: block;
-    text-align: center;
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 0.9rem;
-    color: #666;
-    margin-top: 0.75rem;
-    opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 0.4s, transform 0.4s;
-}
-
-.collage-item:hover .collage-caption {
-    opacity: 1;
-    transform: translateY(0);
+.mc-subtitle {
+    font-family: 'Minecraft', 'Courier New', monospace;
+    font-size: clamp(0.7rem, 2vw, 0.9rem);
+    color: #aaa;
+    margin-top: 1rem;
+    letter-spacing: 0.1em;
+    text-shadow: 1px 1px 0 #000;
 }
 
 /* ========================================
-   CREATIVE FOOTER
+   GALLERY GRID
+   ======================================== */
+.mc-gallery-section {
+    padding: 2rem 0 4rem;
+}
+
+.mc-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   ITEM FRAME — Minecraft style
+   ======================================== */
+.mc-item-frame {
+    position: relative;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: transform 0.3s;
+}
+
+.mc-item-frame:hover {
+    transform: scale(1.03);
+    z-index: 10;
+}
+
+/* Outer birch-wood frame */
+.mc-frame-border {
+    background: #8B7355;
+    padding: 8px;
+    border: 4px solid #6B5335;
+    box-shadow:
+        inset 2px 2px 0 #A89070,
+        inset -2px -2px 0 #5A4228,
+        4px 4px 0 rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(0, 0, 0, 0.3);
+    image-rendering: pixelated;
+    position: relative;
+}
+
+/* Pixel corner accents */
+.mc-frame-border::before,
+.mc-frame-border::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #A89070;
+    z-index: 2;
+}
+
+.mc-frame-border::before {
+    top: -4px;
+    left: -4px;
+    box-shadow:
+        calc(100% + 0px) 0 0 #A89070;
+}
+
+.mc-frame-border::after {
+    bottom: -4px;
+    left: -4px;
+    box-shadow:
+        calc(100% + 0px) 0 0 #A89070;
+}
+
+/* Inner dark background like item frame slot */
+.mc-frame-inner {
+    background: #1a1206;
+    padding: 6px;
+    border: 2px solid #0d0a04;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.mc-frame-inner img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+    image-rendering: auto;
+    filter: contrast(1.05) saturate(1.1);
+    transition: filter 0.3s;
+}
+
+.mc-item-frame:hover .mc-frame-inner img {
+    filter: contrast(1.1) saturate(1.2) brightness(1.05);
+}
+
+/* ========================================
+   TOOLTIP — Minecraft item tooltip style
+   ======================================== */
+.mc-tooltip {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Minecraft', 'Courier New', monospace;
+    font-size: 0.8rem;
+    color: #fff;
+    background: #100010;
+    border: 2px solid #28007a;
+    padding: 4px 10px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+    box-shadow:
+        inset 0 0 0 1px #28007a,
+        0 0 0 1px #100010;
+    z-index: 20;
+    text-shadow: 1px 1px 0 #3f3f3f;
+}
+
+.mc-item-frame:hover .mc-tooltip {
+    opacity: 1;
+}
+
+/* ========================================
+   HOTBAR — decorative bottom bar
+   ======================================== */
+.mc-hotbar-section {
+    padding: 2rem 0 4rem;
+    display: flex;
+    justify-content: center;
+}
+
+.mc-hotbar {
+    display: flex;
+    gap: 2px;
+    background: #1a1a1a;
+    padding: 4px;
+    border: 3px solid #444;
+    box-shadow:
+        inset 1px 1px 0 #555,
+        inset -1px -1px 0 #222,
+        0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.mc-hotbar-slot {
+    width: 44px;
+    height: 44px;
+    background: #555;
+    border: 2px solid #333;
+    box-shadow:
+        inset 1px 1px 0 #777,
+        inset -1px -1px 0 #2a2a2a;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 2px;
+}
+
+.mc-hotbar-slot span {
+    font-family: 'Minecraft', 'Courier New', monospace;
+    font-size: 0.55rem;
+    color: #888;
+    text-shadow: 1px 1px 0 #000;
+}
+
+.mc-hotbar-selected {
+    border-color: #e0e0e0;
+    box-shadow:
+        inset 1px 1px 0 #fff,
+        inset -1px -1px 0 #aaa,
+        0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+/* ========================================
+   FOOTER
    ======================================== */
 .creative-footer {
-    border-top-color: rgba(0, 0, 0, 0.08);
+    border-top: 2px solid #444;
+    position: relative;
+    z-index: 1;
 }
 
 .creative-footer p {
-    color: #999;
+    color: #888;
+    font-family: 'Minecraft', 'Courier New', monospace;
+    font-size: 0.7rem;
 }
 
 /* ========================================
-   RESPONSIVE COLLAGE
+   RESPONSIVE
    ======================================== */
 @media (max-width: 768px) {
-    .collage-container {
-        min-height: auto;
-        display: flex;
-        flex-direction: column;
+    .mc-gallery {
+        grid-template-columns: 1fr;
         gap: 2rem;
         padding: 0 1rem;
     }
 
-    .collage-item {
-        position: relative;
-        left: auto;
-        top: auto;
-        width: 100%;
-        max-width: 400px;
-        margin: 0 auto;
-        transform: rotate(var(--rotate));
-    }
-
-    .collage-item:nth-child(even) {
-        align-self: flex-end;
-    }
-
-    .collage-caption {
+    .mc-tooltip {
         opacity: 1;
-        transform: translateY(0);
+    }
+
+    .mc-hotbar-slot {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+@media (max-width: 480px) {
+    .mc-hotbar-slot {
+        width: 30px;
+        height: 30px;
     }
 }
