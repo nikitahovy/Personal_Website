@@ -12,54 +12,111 @@
 }
 
 .creative-theme {
-    background: #6eb5ff;
-    color: #fff;
-    image-rendering: pixelated;
+    background: #f0f4ff;
+    color: #1a1a2e;
     min-height: 100vh;
+    overflow-x: hidden;
 }
 
-/* Scrolling cloud layer */
-.creative-theme::before {
-    content: '';
+/* ========================================
+   FLOATING AURORA BLOBS (CSS)
+   ======================================== */
+.aurora-blobs {
     position: fixed;
-    top: 5%;
-    left: 0;
-    width: 300%;
-    height: 120px;
+    inset: 0;
     z-index: 0;
-    opacity: 0.6;
-    background:
-        radial-gradient(ellipse 120px 50px at 10% 50%, #fff 60%, transparent 61%),
-        radial-gradient(ellipse 90px 40px at 12% 70%, #fff 60%, transparent 61%),
-        radial-gradient(ellipse 150px 55px at 35% 40%, #fff 60%, transparent 61%),
-        radial-gradient(ellipse 100px 45px at 37% 65%, #fff 60%, transparent 61%),
-        radial-gradient(ellipse 130px 50px at 60% 50%, #fff 60%, transparent 61%),
-        radial-gradient(ellipse 80px 35px at 58% 75%, #fff 60%, transparent 61%),
-        radial-gradient(ellipse 140px 50px at 85% 45%, #fff 60%, transparent 61%),
-        radial-gradient(ellipse 95px 40px at 87% 70%, #fff 60%, transparent 61%);
-    animation: cloud-drift 60s linear infinite;
-    pointer-events: none;
+    overflow: hidden;
+    filter: blur(80px);
+    opacity: 0.5;
 }
 
-@keyframes cloud-drift {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-33.33%); }
+.aurora-blob {
+    position: absolute;
+    border-radius: 50%;
 }
 
-/* Grass strip at the bottom */
-.creative-theme::after {
-    content: '';
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 80px;
-    z-index: 0;
-    background:
-        linear-gradient(to bottom, #5ea832 0%, #5ea832 30%, #8B6B3E 30%, #6B4B2E 100%);
-    pointer-events: none;
+.aurora-blob:nth-child(1) {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, #a78bfa 0%, transparent 70%);
+    top: -10%;
+    left: -5%;
+    animation: blob-float-1 18s ease-in-out infinite;
 }
 
+.aurora-blob:nth-child(2) {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #67e8f9 0%, transparent 70%);
+    top: 20%;
+    right: -10%;
+    animation: blob-float-2 22s ease-in-out infinite;
+}
+
+.aurora-blob:nth-child(3) {
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, #fbbf24 0%, transparent 70%);
+    bottom: -15%;
+    left: 30%;
+    animation: blob-float-3 20s ease-in-out infinite;
+}
+
+.aurora-blob:nth-child(4) {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #f472b6 0%, transparent 70%);
+    top: 50%;
+    left: 10%;
+    animation: blob-float-4 25s ease-in-out infinite;
+}
+
+.aurora-blob:nth-child(5) {
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle, #34d399 0%, transparent 70%);
+    top: 10%;
+    left: 50%;
+    animation: blob-float-5 19s ease-in-out infinite;
+}
+
+@keyframes blob-float-1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(120px, 80px) scale(1.15); }
+    50% { transform: translate(40px, 160px) scale(0.9); }
+    75% { transform: translate(-60px, 60px) scale(1.1); }
+}
+
+@keyframes blob-float-2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(-100px, 60px) scale(1.1); }
+    50% { transform: translate(-60px, -80px) scale(0.95); }
+    75% { transform: translate(40px, -40px) scale(1.2); }
+}
+
+@keyframes blob-float-3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-80px, -100px) scale(1.1); }
+    66% { transform: translate(100px, -60px) scale(0.9); }
+}
+
+@keyframes blob-float-4 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    20% { transform: translate(100px, -80px) scale(1.2); }
+    40% { transform: translate(180px, 20px) scale(0.85); }
+    60% { transform: translate(80px, 100px) scale(1.1); }
+    80% { transform: translate(-40px, 50px) scale(0.95); }
+}
+
+@keyframes blob-float-5 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    30% { transform: translate(-120px, 80px) scale(1.15); }
+    60% { transform: translate(60px, 140px) scale(0.9); }
+}
+
+/* ========================================
+   CANVAS (fireflies + mesh lines)
+   ======================================== */
 #mc-particles {
     position: fixed;
     top: 0;
@@ -79,13 +136,13 @@
 .creative-theme .nav {
     background: linear-gradient(
         to bottom,
-        rgba(30, 80, 30, 0.4) 0%,
-        rgba(30, 80, 30, 0.25) 50%,
-        rgba(30, 80, 30, 0.05) 80%,
+        rgba(240, 244, 255, 0.5) 0%,
+        rgba(240, 244, 255, 0.3) 50%,
+        rgba(240, 244, 255, 0.05) 80%,
         transparent 100%
     );
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
     -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
     border-bottom: none;
@@ -93,37 +150,40 @@
 }
 
 .creative-theme .nav-logo {
-    color: #5ece55;
+    color: #6d28d9;
     font-family: 'Minecraft', 'Courier New', monospace;
-    text-shadow: 2px 2px 0 #3a8a34;
+    text-shadow: 2px 2px 0 rgba(109, 40, 217, 0.3);
 }
 
 .creative-theme .nav-link {
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(30, 30, 60, 0.7);
     font-family: 'Minecraft', 'Courier New', monospace;
     font-size: 0.75rem;
     letter-spacing: 0.05em;
-    text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
 }
 
 .creative-theme .nav-link:hover,
 .creative-theme .nav-link.active {
-    color: #5ece55;
+    color: #6d28d9;
 }
 
 .creative-theme .nav-link::after {
-    background: #5ece55;
+    background: #6d28d9;
 }
 
 .creative-theme .nav-toggle span {
-    background: #5ece55;
+    background: #6d28d9;
 }
 
 @media (max-width: 768px) {
     .creative-theme .nav-links {
-        background: rgba(20, 50, 20, 0.9);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        background: rgba(240, 244, 255, 0.92);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+    }
+
+    .creative-theme .nav-link {
+        color: #1a1a2e;
     }
 }
 
@@ -140,13 +200,12 @@
     font-family: 'Minecraft', 'Courier New', monospace;
     font-size: clamp(2.5rem, 8vw, 5rem);
     font-weight: normal;
-    color: #fff;
+    color: #1a1a2e;
     text-shadow:
-        4px 4px 0 #3f3f3f,
-        -2px -2px 0 #000,
-        2px -2px 0 #000,
-        -2px 2px 0 #000,
-        2px 2px 0 #000;
+        4px 4px 0 rgba(109, 40, 217, 0.15),
+        -1px -1px 0 rgba(255,255,255,0.8),
+        1px -1px 0 rgba(255,255,255,0.8),
+        -1px 1px 0 rgba(255,255,255,0.8);
     letter-spacing: 0.05em;
     animation: mc-title-bob 3s ease-in-out infinite;
 }
@@ -159,10 +218,10 @@
 .mc-subtitle {
     font-family: 'Minecraft', 'Courier New', monospace;
     font-size: clamp(0.7rem, 2vw, 0.9rem);
-    color: #ffe566;
+    color: #6d28d9;
     margin-top: 1rem;
     letter-spacing: 0.1em;
-    text-shadow: 1px 1px 0 #5a4000, 2px 2px 0 rgba(0,0,0,0.3);
+    text-shadow: 1px 1px 0 rgba(109, 40, 217, 0.2);
 }
 
 /* ========================================
@@ -204,8 +263,8 @@
     box-shadow:
         inset 4px 4px 0 #A89070,
         inset -4px -4px 0 #5A4228,
-        8px 8px 0 rgba(0, 0, 0, 0.4),
-        0 0 30px rgba(0, 0, 0, 0.2);
+        8px 8px 0 rgba(0, 0, 0, 0.15),
+        0 0 40px rgba(109, 40, 217, 0.1);
     image-rendering: pixelated;
     position: relative;
 }
@@ -307,7 +366,7 @@
     box-shadow:
         inset 2px 2px 0 #555,
         inset -2px -2px 0 #222,
-        0 6px 20px rgba(0, 0, 0, 0.5);
+        0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
 .mc-hotbar-slot {
@@ -343,16 +402,16 @@
    FOOTER
    ======================================== */
 .creative-footer {
-    border-top: 2px solid rgba(0, 0, 0, 0.2);
+    border-top: none;
     position: relative;
     z-index: 1;
-    background: rgba(30, 20, 10, 0.6);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(240, 244, 255, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 .creative-footer p {
-    color: #ccc;
+    color: #666;
     font-family: 'Minecraft', 'Courier New', monospace;
     font-size: 0.7rem;
 }
@@ -393,6 +452,11 @@
     .mc-hotbar-slot {
         width: 40px;
         height: 40px;
+    }
+
+    .aurora-blobs {
+        filter: blur(60px);
+        opacity: 0.4;
     }
 }
 
