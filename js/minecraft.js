@@ -20,13 +20,13 @@ function initMinecraftParticles() {
     const blocks = [];
     const blockColors = [
         '#5ece55', // grass green
-        '#8B5A2B', // dirt brown
-        '#6B8E23', // leaf green
-        '#808080', // stone gray
-        '#C0C0C0', // iron
-        '#3CB371', // emerald
+        '#7ed957', // bright leaf
+        '#ffe566', // gold/sunlight
         '#87CEEB', // diamond blue
-        '#DAA520', // gold
+        '#fff',    // cloud white
+        '#f5f5dc', // sand
+        '#3CB371', // emerald
+        '#ff9966', // sunset orange
     ];
 
     function resize() {
