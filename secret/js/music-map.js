@@ -338,8 +338,13 @@
                 await expandArtist(node);
             } else if (kind === 'album' || node.kind === 'album') {
                 await expandAlbum(node);
+            } else if (node.kind === 'genre') {
+                await expandGenre(node);
+            } else if (node.kind === 'track') {
+                await expandTrack(node);
+            } else if (node.kind === 'label') {
+                await expandLabel(node);
             }
-            // genre / track / label are terminal
         } catch (e) {
             console.warn('expand failed', e);
         } finally {
@@ -482,11 +487,13 @@
                 const media = relData.media || [];
                 const tracks = media.flatMap(m => m.tracks || []).slice(0, 12);
                 tracks.forEach(t => {
-                    const tid = `track:${t.id || t.title}`;
+                    const recId = t.recording?.id;
+                    const tid = recId ? `recording:${recId}` : `track:${t.id || t.title}`;
                     const tn = addNode({
                         id: tid,
                         name: t.title,
                         kind: 'track',
+                        mbid: recId,
                         radius: 8,
                         details: { length: msToTime(t.length), position: t.number },
                     });
@@ -503,6 +510,98 @@
         if (/performer|vocal|instrument|featured/.test(t))       return 'artist';
         // default covers: producer, engineer, mix, mastering, recording, programming, etc.
         return 'producer';
+    }
+
+    // ---------- Genre / Track / Label expansion ----------
+    async function expandGenre(node) {
+        // Top artists tagged with this genre.
+        const tag = node.name;
+        const q = `tag:"${tag.replace(/"/g, '')}"`;
+        const data = await mbFetch(`/artist/?query=${encodeURIComponent(q)}&limit=6`);
+        (data.artists || []).forEach(a => {
+            const n = addNode({
+                id: a.id,
+                name: a.name,
+                kind: 'related',
+                originalKind: 'artist',
+                mbid: a.id,
+                radius: 12,
+                details: { country: a.country, disambiguation: a.disambiguation },
+            });
+            addLink(node.id, n.id, 'plays');
+        });
+    }
+
+    async function expandTrack(node) {
+        if (!node.mbid) return; // no recording id, nothing to fetch
+        const data = await mbFetch(
+            `/recording/${node.mbid}?inc=artist-rels+work-rels+artist-credits`
+        );
+        node.details = { ...node.details, ...data };
+
+        // Performers / producers / engineers specifically on this recording
+        const rels = (data.relations || []).filter(r => r['target-type'] === 'artist' && r.artist);
+        const seen = new Set();
+        rels.slice(0, 10).forEach(r => {
+            const key = r.artist.id + ':' + r.type;
+            if (seen.has(key)) return;
+            seen.add(key);
+            const kind = categorizeReleaseRel(r.type);
+            const n = addNode({
+                id: r.artist.id,
+                name: r.artist.name,
+                kind,
+                originalKind: 'artist',
+                mbid: r.artist.id,
+                radius: 10,
+                details: { role: r.type, disambiguation: r.artist.disambiguation },
+            });
+            addLink(node.id, n.id, r.type);
+        });
+
+        // Works → writers typically hang off of these. Pull work-level relations.
+        const works = (data.relations || [])
+            .filter(r => r['target-type'] === 'work' && r.work)
+            .slice(0, 3);
+        for (const w of works) {
+            try {
+                const workData = await mbFetch(`/work/${w.work.id}?inc=artist-rels`);
+                (workData.relations || [])
+                    .filter(r => r['target-type'] === 'artist' && r.artist)
+                    .slice(0, 6)
+                    .forEach(r => {
+                        const key = r.artist.id + ':' + r.type;
+                        if (seen.has(key)) return;
+                        seen.add(key);
+                        const n = addNode({
+                            id: r.artist.id,
+                            name: r.artist.name,
+                            kind: 'writer',
+                            originalKind: 'artist',
+                            mbid: r.artist.id,
+                            radius: 10,
+                            details: { role: r.type },
+                        });
+                        addLink(node.id, n.id, r.type);
+                    });
+            } catch (e) { /* skip individual work failures */ }
+        }
+    }
+
+    async function expandLabel(node) {
+        if (!node.mbid) return;
+        const data = await mbFetch(`/release-group?label=${node.mbid}&limit=8`);
+        (data['release-groups'] || []).forEach(rg => {
+            const n = addNode({
+                id: rg.id,
+                name: rg.title,
+                kind: 'album',
+                mbid: rg.id,
+                radius: 13,
+                details: { year: (rg['first-release-date'] || '').slice(0, 4) },
+            });
+            addLink(node.id, n.id, 'released');
+        });
     }
 
     // ---------- Graph ops ----------
@@ -563,8 +662,11 @@
         });
 
         nodeEnter.on('dblclick', (e, d) => {
+            e.stopPropagation();
+            // Release pin if present, then trigger expansion.
             d.fx = null; d.fy = null;
             simulation.alpha(0.3).restart();
+            expandNode(d);
         });
 
         const nodeAll = nodeEnter.merge(nodeSel);
