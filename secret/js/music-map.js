@@ -253,7 +253,9 @@
             const q = `"${query.replace(/"/g, '')}"`;
             const path = `/${type}/?query=${encodeURIComponent(q)}&limit=8`;
             const data = await mbFetch(path);
-            const items = type === 'artist' ? (data.artists || []) : (data['release-groups'] || []);
+            const items = type === 'artist'        ? (data.artists || [])
+                        : type === 'release-group' ? (data['release-groups'] || [])
+                        :                            (data.recordings || []);
             if (!items.length) {
                 showResults(`<div class="result-empty">No results for "${esc(query)}"</div>`);
                 return;
@@ -265,12 +267,20 @@
                         <span class="result-name">${esc(item.name)}</span>
                         <span class="result-meta">${esc(meta || 'artist')}</span>
                     </div>`;
-                } else {
+                } else if (type === 'release-group') {
                     const primary = item['primary-type'] || 'release';
                     const by = (item['artist-credit'] || []).map(a => a.name).join(', ');
                     return `<div class="result-item" data-id="${item.id}" data-kind="album" data-name="${esc(item.title)}" data-artist="${esc(by)}">
                         <span class="result-name">${esc(item.title)} <span style="color:rgba(255,255,255,0.4)">— ${esc(by)}</span></span>
                         <span class="result-meta">${esc(primary)}</span>
+                    </div>`;
+                } else {
+                    // recording (song)
+                    const by = (item['artist-credit'] || []).map(a => a.name).join(', ');
+                    const len = msToTime(item.length) || '';
+                    return `<div class="result-item" data-id="${item.id}" data-kind="song" data-name="${esc(item.title)}" data-artist="${esc(by)}">
+                        <span class="result-name">${esc(item.title)} <span style="color:rgba(255,255,255,0.4)">— ${esc(by)}</span></span>
+                        <span class="result-meta">${esc(len || 'song')}</span>
                     </div>`;
                 }
             }).join('');
@@ -311,11 +321,14 @@
         DOM.emptyState.classList.add('hidden');
         DOM.panel.hidden = true;
 
+        // Map the result kind to the internal kind the expander uses.
+        // 'song' results are MB recordings → expand as track.
+        const internalKind = data.kind === 'song' ? 'track' : data.kind;
         const rootNode = addNode({
             id: data.id,
             name: data.name,
             kind: 'root',
-            originalKind: data.kind,
+            originalKind: internalKind,
             mbid: data.id,
             radius: 26,
         });
@@ -332,17 +345,19 @@
         showLoading(true, `Expanding ${node.name}…`);
 
         try {
+            // Use originalKind when present (root + promoted nodes) so we always
+            // dispatch to the correct expander regardless of the visual kind.
             const kind = node.originalKind || node.kind;
             const artistKinds = ['artist', 'member', 'related', 'producer', 'writer'];
-            if (kind === 'artist' || artistKinds.includes(node.kind)) {
+            if (artistKinds.includes(kind)) {
                 await expandArtist(node);
-            } else if (kind === 'album' || node.kind === 'album') {
+            } else if (kind === 'album') {
                 await expandAlbum(node);
-            } else if (node.kind === 'genre') {
+            } else if (kind === 'genre') {
                 await expandGenre(node);
-            } else if (node.kind === 'track') {
+            } else if (kind === 'track') {
                 await expandTrack(node);
-            } else if (node.kind === 'label') {
+            } else if (kind === 'label') {
                 await expandLabel(node);
             }
         } catch (e) {
@@ -535,9 +550,43 @@
     async function expandTrack(node) {
         if (!node.mbid) return; // no recording id, nothing to fetch
         const data = await mbFetch(
-            `/recording/${node.mbid}?inc=artist-rels+work-rels+artist-credits`
+            `/recording/${node.mbid}?inc=artist-rels+work-rels+artist-credits+releases`
         );
         node.details = { ...node.details, ...data };
+
+        // Main performer(s) — artist credit on the recording
+        (data['artist-credit'] || []).forEach(ac => {
+            const a = ac.artist;
+            if (!a) return;
+            const n = addNode({
+                id: a.id,
+                name: a.name,
+                kind: 'artist',
+                originalKind: 'artist',
+                mbid: a.id,
+                radius: 14,
+                details: { disambiguation: a.disambiguation },
+            });
+            addLink(n.id, node.id, 'by');
+        });
+
+        // Albums this recording appears on (dedupe by release-group when available)
+        const seenAlbum = new Set();
+        (data.releases || []).slice(0, 10).forEach(r => {
+            const rg = r['release-group'];
+            const aid = rg?.id || r.id;
+            if (seenAlbum.has(aid)) return;
+            seenAlbum.add(aid);
+            const n = addNode({
+                id: aid,
+                name: rg?.title || r.title,
+                kind: 'album',
+                mbid: rg?.id || r.id,
+                radius: 13,
+                details: { year: (r.date || '').slice(0, 4) },
+            });
+            addLink(node.id, n.id, 'on');
+        });
 
         // Performers / producers / engineers specifically on this recording
         const rels = (data.relations || []).filter(r => r['target-type'] === 'artist' && r.artist);
@@ -745,10 +794,11 @@
             DOM.panelBody.innerHTML = `<em style="color:rgba(255,255,255,0.4)">Click the node in the graph to expand.</em>`;
         }
 
-        const linkableKinds = ['artist', 'album', 'member', 'related', 'root', 'producer', 'writer', 'label'];
+        const linkableKinds = ['artist', 'album', 'track', 'member', 'related', 'root', 'producer', 'writer', 'label'];
         if (node.mbid && linkableKinds.includes(node.kind)) {
             let entity = 'artist';
             if (node.kind === 'label') entity = 'label';
+            else if (node.originalKind === 'track' || node.kind === 'track') entity = 'recording';
             else if (node.originalKind === 'album' || node.kind === 'album') entity = 'release-group';
             DOM.panelLink.href = `${MB_LINK}/${entity}/${node.mbid}`;
             DOM.panelLink.hidden = false;
