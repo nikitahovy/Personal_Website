@@ -50,13 +50,16 @@
 
         // Read colors AFTER CSS has parsed
         state.nodeColors = {
-            root:    getCSS('--node-root')    || '#ff6b6b',
-            artist:  getCSS('--node-artist')  || '#00f0ff',
-            album:   getCSS('--node-album')   || '#ff00c8',
-            track:   getCSS('--node-track')   || '#ffffff',
-            genre:   getCSS('--node-genre')   || '#ffc93c',
-            member:  getCSS('--node-member')  || '#9d4edd',
-            related: getCSS('--node-related') || '#3aff8c',
+            root:     getCSS('--node-root')     || '#ff6b6b',
+            artist:   getCSS('--node-artist')   || '#00f0ff',
+            album:    getCSS('--node-album')    || '#ff00c8',
+            track:    getCSS('--node-track')    || '#ffffff',
+            genre:    getCSS('--node-genre')    || '#ffc93c',
+            member:   getCSS('--node-member')   || '#9d4edd',
+            related:  getCSS('--node-related')  || '#3aff8c',
+            producer: getCSS('--node-producer') || '#ff9f40',
+            writer:   getCSS('--node-writer')   || '#4cc9f0',
+            label:    getCSS('--node-label')    || '#e0aaff',
         };
 
         if (typeof d3 === 'undefined') {
@@ -330,12 +333,13 @@
 
         try {
             const kind = node.originalKind || node.kind;
-            if (kind === 'artist' || node.kind === 'artist' || node.kind === 'member' || node.kind === 'related') {
+            const artistKinds = ['artist', 'member', 'related', 'producer', 'writer'];
+            if (kind === 'artist' || artistKinds.includes(node.kind)) {
                 await expandArtist(node);
             } else if (kind === 'album' || node.kind === 'album') {
                 await expandAlbum(node);
             }
-            // genre / track are terminal
+            // genre / track / label are terminal
         } catch (e) {
             console.warn('expand failed', e);
         } finally {
@@ -432,7 +436,49 @@
         const firstRelease = (rgData.releases || [])[0];
         if (firstRelease) {
             try {
-                const relData = await mbFetch(`/release/${firstRelease.id}?inc=recordings`);
+                const relData = await mbFetch(
+                    `/release/${firstRelease.id}?inc=recordings+artist-rels+labels`
+                );
+
+                // Production / songwriting credits from release-level artist rels
+                const artistRels = (relData.relations || [])
+                    .filter(r => r['target-type'] === 'artist' && r.artist);
+                const seenCredits = new Set();
+                artistRels.slice(0, 20).forEach(r => {
+                    if (seenCredits.has(r.artist.id + ':' + r.type)) return;
+                    seenCredits.add(r.artist.id + ':' + r.type);
+                    const kind = categorizeReleaseRel(r.type);
+                    const cn = addNode({
+                        id: r.artist.id,
+                        name: r.artist.name,
+                        kind,
+                        originalKind: 'artist',
+                        mbid: r.artist.id,
+                        radius: 11,
+                        details: { role: r.type, disambiguation: r.artist.disambiguation },
+                    });
+                    addLink(node.id, cn.id, r.type);
+                });
+
+                // Record labels
+                (relData['label-info'] || []).forEach(li => {
+                    const label = li.label;
+                    if (!label) return;
+                    const ln = addNode({
+                        id: `label:${label.id}`,
+                        name: label.name,
+                        kind: 'label',
+                        mbid: label.id,
+                        radius: 11,
+                        details: {
+                            catalog: li['catalog-number'] || undefined,
+                            disambiguation: label.disambiguation,
+                        },
+                    });
+                    addLink(node.id, ln.id, 'label');
+                });
+
+                // Tracks
                 const media = relData.media || [];
                 const tracks = media.flatMap(m => m.tracks || []).slice(0, 12);
                 tracks.forEach(t => {
@@ -446,8 +492,17 @@
                     });
                     addLink(node.id, tn.id, 'track');
                 });
-            } catch (e) { console.warn('tracks failed', e); }
+            } catch (e) { console.warn('release details failed', e); }
         }
+    }
+
+    function categorizeReleaseRel(type) {
+        if (!type) return 'producer';
+        const t = type.toLowerCase();
+        if (/compose|lyric|writ|librett|translat|arrange/.test(t)) return 'writer';
+        if (/performer|vocal|instrument|featured/.test(t))       return 'artist';
+        // default covers: producer, engineer, mix, mastering, recording, programming, etc.
+        return 'producer';
     }
 
     // ---------- Graph ops ----------
@@ -588,8 +643,11 @@
             DOM.panelBody.innerHTML = `<em style="color:rgba(255,255,255,0.4)">Click the node in the graph to expand.</em>`;
         }
 
-        if (node.mbid && ['artist', 'album', 'member', 'related', 'root'].includes(node.kind)) {
-            const entity = (node.originalKind === 'album' || node.kind === 'album') ? 'release-group' : 'artist';
+        const linkableKinds = ['artist', 'album', 'member', 'related', 'root', 'producer', 'writer', 'label'];
+        if (node.mbid && linkableKinds.includes(node.kind)) {
+            let entity = 'artist';
+            if (node.kind === 'label') entity = 'label';
+            else if (node.originalKind === 'album' || node.kind === 'album') entity = 'release-group';
             DOM.panelLink.href = `${MB_LINK}/${entity}/${node.mbid}`;
             DOM.panelLink.hidden = false;
         } else {
