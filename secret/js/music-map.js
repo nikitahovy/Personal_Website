@@ -29,13 +29,6 @@
     // DOM refs — filled in on DOMContentLoaded
     const DOM = {};
 
-    // ---------- Init ----------
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-    } else {
-        init();
-    }
-
     function init() {
         // Query all DOM refs AFTER parse
         DOM.searchBar = $('#search-bar');
@@ -610,4 +603,12 @@
     }
 
     function linkId(ref) { return typeof ref === 'object' ? ref.id : ref; }
+
+    // ---------- Kick off ----------
+    // Run init LAST so every const/function above is initialized before use.
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
 })();
