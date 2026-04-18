@@ -1,33 +1,118 @@
 /* ========================================
    MUSIC NODE MAP
    Data source: MusicBrainz WS/2 (CORS-enabled, no key)
-   Rate limit: 1 req/sec for anon clients — throttled below.
    ======================================== */
 
 (() => {
     const MB_BASE = 'https://musicbrainz.org/ws/2';
     const MB_LINK = 'https://musicbrainz.org';
+    const MB_DELAY = 650; // ms between MB requests (polite + snappy)
 
-    const nodeColors = {
-        root: getCSS('--node-root'),
-        artist: getCSS('--node-artist'),
-        album: getCSS('--node-album'),
-        track: getCSS('--node-track'),
-        genre: getCSS('--node-genre'),
-        member: getCSS('--node-member'),
-        related: getCSS('--node-related'),
+    // ---------- State ----------
+    const state = {
+        nodes: [],
+        links: [],
+        nodeById: new Map(),
+        expanded: new Set(),
+        searchType: 'artist',
+        nodeColors: {},
     };
 
-    function getCSS(name) {
-        return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#fff';
-    }
-
-    // ---------- MusicBrainz throttled fetch ----------
-    // Queue requests and space them ~1.1s apart so we stay polite.
+    // MusicBrainz throttled queue
     const mbQueue = [];
     let mbBusy = false;
-    const MB_DELAY = 1100;
 
+    // D3 refs
+    let simulation, svg, gZoom, gLinks, gNodes, gLabels, zoom;
+    let width = 0, height = 0;
+
+    // DOM refs — filled in on DOMContentLoaded
+    const DOM = {};
+
+    // ---------- Init ----------
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+    function init() {
+        // Query all DOM refs AFTER parse
+        DOM.searchBar = $('#search-bar');
+        DOM.searchInput = $('#search-input');
+        DOM.searchResults = $('#search-results');
+        DOM.typeBtns = document.querySelectorAll('.type-btn');
+        DOM.emptyState = $('#graph-empty');
+        DOM.loading = $('#graph-loading');
+        DOM.loadingLabel = $('#loading-label');
+        DOM.panel = $('#node-panel');
+        DOM.panelType = $('#panel-type');
+        DOM.panelTitle = $('#panel-title');
+        DOM.panelBody = $('#panel-body');
+        DOM.panelLink = $('#panel-link');
+        DOM.panelClose = $('#panel-close');
+        DOM.reset = $('#reset-btn');
+        DOM.nodeCount = $('#node-count');
+        DOM.edgeCount = $('#edge-count');
+
+        // Read colors AFTER CSS has parsed
+        state.nodeColors = {
+            root:    getCSS('--node-root')    || '#ff6b6b',
+            artist:  getCSS('--node-artist')  || '#00f0ff',
+            album:   getCSS('--node-album')   || '#ff00c8',
+            track:   getCSS('--node-track')   || '#ffffff',
+            genre:   getCSS('--node-genre')   || '#ffc93c',
+            member:  getCSS('--node-member')  || '#9d4edd',
+            related: getCSS('--node-related') || '#3aff8c',
+        };
+
+        if (typeof d3 === 'undefined') {
+            showGlobalError('D3 failed to load. Check your network and refresh.');
+            return;
+        }
+
+        initSVG();
+        bindSearch();
+        bindTypeToggle();
+        bindPanel();
+        bindReset();
+        window.addEventListener('resize', onResize);
+    }
+
+    function showGlobalError(msg) {
+        const el = document.createElement('div');
+        el.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#300;border:1px solid #f66;color:#fee;padding:0.75rem 1.25rem;font-family:monospace;font-size:0.85rem;z-index:9999;';
+        el.textContent = msg;
+        document.body.appendChild(el);
+    }
+
+    // ---------- Helpers ----------
+    const $ = (sel) => document.querySelector(sel);
+    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+    function getCSS(name) {
+        const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return v || '';
+    }
+
+    function esc(str) {
+        return String(str ?? '').replace(/[&<>"']/g, s => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[s]));
+    }
+
+    function truncate(str, n) {
+        if (!str) return '';
+        return str.length > n ? str.slice(0, n - 1) + '…' : str;
+    }
+
+    function msToTime(ms) {
+        if (!ms) return null;
+        const s = Math.round(ms / 1000);
+        return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    // ---------- MusicBrainz fetch queue ----------
     function mbFetch(path) {
         return new Promise((resolve, reject) => {
             mbQueue.push({ path, resolve, reject });
@@ -42,81 +127,37 @@
             const { path, resolve, reject } = mbQueue.shift();
             try {
                 const url = `${MB_BASE}${path}${path.includes('?') ? '&' : '?'}fmt=json`;
-                const res = await fetch(url, {
-                    headers: { 'Accept': 'application/json' }
-                });
+                const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
                 if (!res.ok) throw new Error(`MB ${res.status}`);
                 resolve(await res.json());
             } catch (e) {
                 reject(e);
             }
-            await sleep(MB_DELAY);
+            if (mbQueue.length) await sleep(MB_DELAY);
         }
         mbBusy = false;
     }
 
-    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-
-    // ---------- Graph state ----------
-    const state = {
-        nodes: [],
-        links: [],
-        nodeById: new Map(),
-        expanded: new Set(),
-        searchType: 'artist',
-    };
-
-    let simulation, svg, gZoom, gLinks, gNodes, gLabels, zoom;
-    let width = 0, height = 0;
-
-    // ---------- DOM ----------
-    const $ = (sel) => document.querySelector(sel);
-    const searchInput = $('#search-input');
-    const searchResults = $('#search-results');
-    const typeBtns = document.querySelectorAll('.type-btn');
-    const emptyState = $('#graph-empty');
-    const loadingEl = $('#graph-loading');
-    const nodePanel = $('#node-panel');
-    const panelType = $('#panel-type');
-    const panelTitle = $('#panel-title');
-    const panelBody = $('#panel-body');
-    const panelLink = $('#panel-link');
-    const panelClose = $('#panel-close');
-    const resetBtn = $('#reset-btn');
-    const nodeCountEl = $('#node-count');
-    const edgeCountEl = $('#edge-count');
-
-    // ---------- Init ----------
-    document.addEventListener('DOMContentLoaded', () => {
-        initSVG();
-        bindSearch();
-        bindTypeToggle();
-        bindPanel();
-        bindReset();
-        window.addEventListener('resize', onResize);
-    });
-
+    // ---------- SVG / D3 ----------
     function initSVG() {
         const svgEl = $('#graph');
         const rect = svgEl.getBoundingClientRect();
-        width = rect.width;
-        height = rect.height;
+        width = rect.width || 800;
+        height = rect.height || 500;
 
         svg = d3.select(svgEl);
         svg.selectAll('*').remove();
 
-        // Defs: glow filter
         const defs = svg.append('defs');
         const filter = defs.append('filter')
-            .attr('id', 'glow')
-            .attr('x', '-50%').attr('y', '-50%')
-            .attr('width', '200%').attr('height', '200%');
+            .attr('id', 'mm-glow')
+            .attr('x', '-60%').attr('y', '-60%')
+            .attr('width', '220%').attr('height', '220%');
         filter.append('feGaussianBlur').attr('stdDeviation', '2.5').attr('result', 'blur');
         const merge = filter.append('feMerge');
         merge.append('feMergeNode').attr('in', 'blur');
         merge.append('feMergeNode').attr('in', 'SourceGraphic');
 
-        // Zoom + pan
         gZoom = svg.append('g').attr('class', 'zoom-layer');
         gLinks = gZoom.append('g').attr('class', 'links');
         gNodes = gZoom.append('g').attr('class', 'nodes');
@@ -128,14 +169,15 @@
         svg.call(zoom);
 
         simulation = d3.forceSimulation()
-            .force('link', d3.forceLink().id(d => d.id).distance(d => d.distance || 90).strength(0.6))
-            .force('charge', d3.forceManyBody().strength(-320))
+            .force('link', d3.forceLink().id(d => d.id).distance(d => d.distance || 90).strength(0.5))
+            .force('charge', d3.forceManyBody().strength(-340))
             .force('center', d3.forceCenter(width / 2, height / 2))
-            .force('collide', d3.forceCollide().radius(d => (d.radius || 18) + 6))
+            .force('collide', d3.forceCollide().radius(d => (d.radius || 18) + 8))
             .on('tick', onTick);
     }
 
     function onResize() {
+        if (!simulation) return;
         const rect = $('#graph').getBoundingClientRect();
         width = rect.width;
         height = rect.height;
@@ -146,61 +188,78 @@
     // ---------- Search ----------
     function bindSearch() {
         let debounceT;
-        searchInput.addEventListener('input', (e) => {
+        DOM.searchInput.addEventListener('input', (e) => {
             const q = e.target.value.trim();
             clearTimeout(debounceT);
             if (!q) {
                 hideResults();
                 return;
             }
-            debounceT = setTimeout(() => runSearch(q), 320);
+            // immediate feedback
+            showResults(`<div class="result-status">Searching…</div>`);
+            setSearchLoading(true);
+            debounceT = setTimeout(() => runSearch(q), 280);
         });
 
-        // Clicks outside close dropdown
+        DOM.searchInput.addEventListener('focus', () => {
+            if (DOM.searchResults.innerHTML.trim()) {
+                DOM.searchResults.classList.add('active');
+            }
+        });
+
         document.addEventListener('click', (e) => {
             if (!e.target.closest('.search-shell')) hideResults();
+        });
+
+        // Enter key → click first result
+        DOM.searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const first = DOM.searchResults.querySelector('.result-item');
+                if (first) first.click();
+            } else if (e.key === 'Escape') {
+                hideResults();
+            }
         });
     }
 
     function bindTypeToggle() {
-        typeBtns.forEach(btn => {
+        DOM.typeBtns.forEach(btn => {
             btn.addEventListener('click', () => {
-                typeBtns.forEach(b => b.classList.remove('active'));
+                DOM.typeBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 state.searchType = btn.dataset.type;
-                const q = searchInput.value.trim();
+                const q = DOM.searchInput.value.trim();
                 if (q) runSearch(q);
             });
         });
     }
 
     function bindPanel() {
-        panelClose.addEventListener('click', () => nodePanel.hidden = true);
+        DOM.panelClose.addEventListener('click', () => DOM.panel.hidden = true);
     }
 
     function bindReset() {
-        resetBtn.addEventListener('click', () => {
+        DOM.reset.addEventListener('click', () => {
             state.nodes = [];
             state.links = [];
             state.nodeById.clear();
             state.expanded.clear();
             render();
-            emptyState.classList.remove('hidden');
-            nodePanel.hidden = true;
+            DOM.emptyState.classList.remove('hidden');
+            DOM.panel.hidden = true;
         });
     }
 
     async function runSearch(query) {
-        showResults(`<div class="result-status">Searching…</div>`);
+        setSearchLoading(true);
         try {
             const type = state.searchType;
-            // Wrap in quotes so multi-word queries parse as a phrase.
             const q = `"${query.replace(/"/g, '')}"`;
             const path = `/${type}/?query=${encodeURIComponent(q)}&limit=8`;
             const data = await mbFetch(path);
             const items = type === 'artist' ? (data.artists || []) : (data['release-groups'] || []);
             if (!items.length) {
-                showResults(`<div class="result-empty">No results.</div>`);
+                showResults(`<div class="result-empty">No results for "${esc(query)}"</div>`);
                 return;
             }
             const html = items.map(item => {
@@ -220,46 +279,48 @@
                 }
             }).join('');
             showResults(html);
-            searchResults.querySelectorAll('.result-item').forEach(el => {
+            DOM.searchResults.querySelectorAll('.result-item').forEach(el => {
                 el.addEventListener('click', () => {
                     hideResults();
-                    searchInput.value = el.dataset.name;
+                    DOM.searchInput.value = el.dataset.name;
                     seedGraph(el.dataset);
                 });
             });
         } catch (err) {
             showResults(`<div class="result-empty">Search failed: ${esc(err.message)}</div>`);
+        } finally {
+            setSearchLoading(false);
         }
     }
 
     function showResults(html) {
-        searchResults.innerHTML = html;
-        searchResults.classList.add('active');
+        DOM.searchResults.innerHTML = html;
+        DOM.searchResults.classList.add('active');
     }
 
     function hideResults() {
-        searchResults.classList.remove('active');
+        DOM.searchResults.classList.remove('active');
     }
 
-    // ---------- Graph building ----------
+    function setSearchLoading(on) {
+        DOM.searchBar.classList.toggle('is-loading', on);
+    }
+
+    // ---------- Graph seeding & expansion ----------
     async function seedGraph(data) {
         state.nodes = [];
         state.links = [];
         state.nodeById.clear();
         state.expanded.clear();
-        emptyState.classList.add('hidden');
-        nodePanel.hidden = true;
-
-        const rootId = data.id;
-        const kind = data.kind;
-        const name = data.name;
+        DOM.emptyState.classList.add('hidden');
+        DOM.panel.hidden = true;
 
         const rootNode = addNode({
-            id: rootId,
-            name,
+            id: data.id,
+            name: data.name,
             kind: 'root',
-            originalKind: kind,
-            mbid: rootId,
+            originalKind: data.kind,
+            mbid: data.id,
             radius: 26,
         });
         render();
@@ -272,7 +333,7 @@
             return;
         }
         state.expanded.add(node.id);
-        showLoading(true);
+        showLoading(true, `Expanding ${node.name}…`);
 
         try {
             const kind = node.originalKind || node.kind;
@@ -280,11 +341,8 @@
                 await expandArtist(node);
             } else if (kind === 'album' || node.kind === 'album') {
                 await expandAlbum(node);
-            } else if (node.kind === 'genre') {
-                // Genres don't expand further (MB tag has no followups available here).
-            } else if (node.kind === 'track') {
-                // Tracks are terminal.
             }
+            // genre / track are terminal
         } catch (e) {
             console.warn('expand failed', e);
         } finally {
@@ -299,7 +357,6 @@
         const data = await mbFetch(`/artist/${node.mbid}?inc=${inc}`);
         node.details = data;
 
-        // Albums — filter to "Album" primary type, cap at 10 by date
         const rgs = (data['release-groups'] || [])
             .filter(rg => rg['primary-type'] === 'Album')
             .sort((a, b) => (a['first-release-date'] || '').localeCompare(b['first-release-date'] || ''))
@@ -316,16 +373,13 @@
             addLink(node.id, albumNode.id, 'released');
         });
 
-        // Related artists via artist-rels
         const rels = (data.relations || []).filter(r => r['target-type'] === 'artist');
-        const seenRels = new Set();
+        const seen = new Set();
         rels.slice(0, 12).forEach(r => {
             const other = r.artist;
-            if (!other || seenRels.has(other.id)) return;
-            seenRels.add(other.id);
-            const relKind = r.type === 'member of band' || r.type === 'member'
-                ? 'member'
-                : 'related';
+            if (!other || seen.has(other.id)) return;
+            seen.add(other.id);
+            const relKind = /member/i.test(r.type) ? 'member' : 'related';
             const relNode = addNode({
                 id: other.id,
                 name: other.name,
@@ -335,21 +389,16 @@
                 radius: 12,
                 details: { role: r.type, disambiguation: other.disambiguation },
             });
-            addLink(node.id, relNode.id, humanizeRel(r.type));
+            addLink(node.id, relNode.id, r.type);
         });
 
-        // Tags → genres
         (data.tags || [])
-            .filter(t => t.count >= 1)
             .sort((a, b) => b.count - a.count)
             .slice(0, 5)
             .forEach(t => {
                 const id = `genre:${t.name}`;
                 const g = addNode({
-                    id,
-                    name: t.name,
-                    kind: 'genre',
-                    radius: 10,
+                    id, name: t.name, kind: 'genre', radius: 10,
                     details: { weight: t.count },
                 });
                 addLink(node.id, g.id, 'tagged');
@@ -360,7 +409,6 @@
         const rgData = await mbFetch(`/release-group/${node.mbid}?inc=artists+tags+releases`);
         node.details = rgData;
 
-        // Artist(s)
         (rgData['artist-credit'] || []).forEach(ac => {
             const artist = ac.artist;
             if (!artist) return;
@@ -376,7 +424,6 @@
             addLink(a.id, node.id, 'by');
         });
 
-        // Genre tags
         (rgData.tags || [])
             .sort((a, b) => b.count - a.count)
             .slice(0, 5)
@@ -389,7 +436,6 @@
                 addLink(node.id, g.id, 'tagged');
             });
 
-        // Tracks: fetch the first release's recordings
         const firstRelease = (rgData.releases || [])[0];
         if (firstRelease) {
             try {
@@ -403,34 +449,17 @@
                         name: t.title,
                         kind: 'track',
                         radius: 8,
-                        details: {
-                            length: msToTime(t.length),
-                            position: t.number,
-                        },
+                        details: { length: msToTime(t.length), position: t.number },
                     });
                     addLink(node.id, tn.id, 'track');
                 });
-            } catch (e) {
-                console.warn('tracks failed', e);
-            }
+            } catch (e) { console.warn('tracks failed', e); }
         }
-    }
-
-    function humanizeRel(type) {
-        if (!type) return 'related';
-        const t = type.toLowerCase();
-        if (t.includes('member')) return 'member';
-        if (t.includes('collab')) return 'collab';
-        if (t.includes('parent')) return 'parent';
-        if (t.includes('subgroup')) return 'subgroup';
-        if (t.includes('tribute')) return 'tribute';
-        return t.length > 14 ? t.slice(0, 14) + '…' : t;
     }
 
     // ---------- Graph ops ----------
     function addNode(node) {
         if (state.nodeById.has(node.id)) {
-            // Upgrade kind if root takes precedence
             const existing = state.nodeById.get(node.id);
             if (node.kind === 'root') {
                 existing.kind = 'root';
@@ -446,7 +475,6 @@
 
     function addLink(sourceId, targetId, label) {
         if (sourceId === targetId) return;
-        // Avoid duplicate edges
         const exists = state.links.some(l =>
             (l.source === sourceId || l.source.id === sourceId) &&
             (l.target === targetId || l.target.id === targetId));
@@ -456,16 +484,15 @@
 
     // ---------- Render ----------
     function render() {
-        // Links
-        const linkSel = gLinks.selectAll('line.link').data(state.links, d => `${linkId(d.source)}->${linkId(d.target)}`);
+        const linkSel = gLinks.selectAll('line.link').data(state.links,
+            d => `${linkId(d.source)}->${linkId(d.target)}`);
         linkSel.exit().remove();
         const linkEnter = linkSel.enter()
             .append('line')
             .attr('class', 'link')
             .attr('stroke-linecap', 'round');
-        const linkAll = linkEnter.merge(linkSel);
+        linkEnter.merge(linkSel);
 
-        // Nodes
         const nodeSel = gNodes.selectAll('g.node-group').data(state.nodes, d => d.id);
         nodeSel.exit().remove();
         const nodeEnter = nodeSel.enter()
@@ -479,8 +506,8 @@
         nodeEnter.append('circle')
             .attr('class', 'node-circle')
             .attr('r', d => d.radius)
-            .attr('fill', d => nodeColors[d.kind] || '#fff')
-            .style('filter', 'url(#glow)');
+            .attr('fill', d => state.nodeColors[d.kind] || '#fff')
+            .style('filter', 'url(#mm-glow)');
 
         nodeEnter.on('click', (e, d) => {
             e.stopPropagation();
@@ -495,7 +522,6 @@
         const nodeAll = nodeEnter.merge(nodeSel);
         nodeAll.select('circle').attr('r', d => d.radius);
 
-        // Labels
         const labelSel = gLabels.selectAll('text.node-label').data(state.nodes, d => d.id);
         labelSel.exit().remove();
         const labelEnter = labelSel.enter()
@@ -503,30 +529,26 @@
             .attr('class', d => `node-label${d.kind === 'root' ? ' root' : ''}`)
             .attr('dy', d => (d.radius || 12) + 14)
             .text(d => truncate(d.name, 26));
-        const labelAll = labelEnter.merge(labelSel);
-        labelAll.attr('dy', d => (d.radius || 12) + 14);
+        labelEnter.merge(labelSel)
+            .attr('dy', d => (d.radius || 12) + 14)
+            .text(d => truncate(d.name, 26));
 
-        // Update simulation
         simulation.nodes(state.nodes);
         simulation.force('link').links(state.links);
         simulation.alpha(0.9).restart();
 
-        // Meta counts
-        nodeCountEl.textContent = `${state.nodes.length} node${state.nodes.length === 1 ? '' : 's'}`;
-        edgeCountEl.textContent = `${state.links.length} edge${state.links.length === 1 ? '' : 's'}`;
+        DOM.nodeCount.textContent = `${state.nodes.length} node${state.nodes.length === 1 ? '' : 's'}`;
+        DOM.edgeCount.textContent = `${state.links.length} edge${state.links.length === 1 ? '' : 's'}`;
     }
 
     function onTick() {
         gLinks.selectAll('line.link')
-            .attr('x1', d => d.source.x)
-            .attr('y1', d => d.source.y)
-            .attr('x2', d => d.target.x)
-            .attr('y2', d => d.target.y);
+            .attr('x1', d => d.source.x).attr('y1', d => d.source.y)
+            .attr('x2', d => d.target.x).attr('y2', d => d.target.y);
         gNodes.selectAll('g.node-group')
             .attr('transform', d => `translate(${d.x},${d.y})`);
         gLabels.selectAll('text.node-label')
-            .attr('x', d => d.x)
-            .attr('y', d => d.y);
+            .attr('x', d => d.x).attr('y', d => d.y);
     }
 
     function dragStart(e, d) {
@@ -534,20 +556,17 @@
         d.fx = d.x; d.fy = d.y;
     }
     function dragged(e, d) { d.fx = e.x; d.fy = e.y; }
-    function dragEnd(e, d) {
-        if (!e.active) simulation.alphaTarget(0);
-        // Keep pinned until dblclick releases
-    }
+    function dragEnd(e) { if (!e.active) simulation.alphaTarget(0); }
 
-    // ---------- Node selection / panel ----------
+    // ---------- Selection / panel ----------
     function selectNode(node) {
         gNodes.selectAll('g.node-group').classed('selected', d => d.id === node.id);
         gLinks.selectAll('line.link').classed('highlighted', d =>
             (d.source.id || d.source) === node.id || (d.target.id || d.target) === node.id);
 
-        nodePanel.hidden = false;
-        panelType.textContent = node.kind;
-        panelTitle.textContent = node.name;
+        DOM.panel.hidden = false;
+        DOM.panelType.textContent = node.kind;
+        DOM.panelTitle.textContent = node.name;
 
         const rows = [];
         const d = node.details || {};
@@ -559,7 +578,6 @@
         if (d.position) rows.push(['track', '#' + d.position]);
         if (d.weight) rows.push(['weight', d.weight]);
 
-        // From fetched MB details
         if (node.details) {
             if (node.details.country && !d.country) rows.push(['country', node.details.country]);
             if (node.details['life-span']) {
@@ -571,44 +589,25 @@
         }
 
         if (rows.length) {
-            panelBody.innerHTML = `<dl>${rows.map(([k, v]) =>
+            DOM.panelBody.innerHTML = `<dl>${rows.map(([k, v]) =>
                 `<dt>${esc(k)}</dt><dd>${esc(String(v))}</dd>`).join('')}</dl>`;
         } else {
-            panelBody.innerHTML = `<em style="color:rgba(255,255,255,0.4)">Click to expand in graph.</em>`;
+            DOM.panelBody.innerHTML = `<em style="color:rgba(255,255,255,0.4)">Click the node in the graph to expand.</em>`;
         }
 
-        if (node.mbid && (node.kind === 'artist' || node.kind === 'album' || node.kind === 'member' || node.kind === 'related' || node.kind === 'root')) {
-            const entity = node.originalKind === 'album' || node.kind === 'album' ? 'release-group' : 'artist';
-            panelLink.href = `${MB_LINK}/${entity}/${node.mbid}`;
-            panelLink.hidden = false;
+        if (node.mbid && ['artist', 'album', 'member', 'related', 'root'].includes(node.kind)) {
+            const entity = (node.originalKind === 'album' || node.kind === 'album') ? 'release-group' : 'artist';
+            DOM.panelLink.href = `${MB_LINK}/${entity}/${node.mbid}`;
+            DOM.panelLink.hidden = false;
         } else {
-            panelLink.hidden = true;
+            DOM.panelLink.hidden = true;
         }
     }
 
-    function showLoading(on) {
-        loadingEl.hidden = !on;
+    function showLoading(on, label) {
+        DOM.loading.hidden = !on;
+        if (label && DOM.loadingLabel) DOM.loadingLabel.textContent = label;
     }
 
-    // ---------- Helpers ----------
-    function linkId(ref) {
-        return typeof ref === 'object' ? ref.id : ref;
-    }
-
-    function esc(str) {
-        return String(str ?? '').replace(/[&<>"']/g, s => ({
-            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        }[s]));
-    }
-
-    function truncate(str, n) {
-        if (!str) return '';
-        return str.length > n ? str.slice(0, n - 1) + '…' : str;
-    }
-
-    function msToTime(ms) {
-        if (!ms) return null;
-        const s = Math.round(ms / 1000);
-        return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-    }
+    function linkId(ref) { return typeof ref === 'object' ? ref.id : ref; }
 })();
