@@ -4,389 +4,86 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nikita Hovyadinov</title>
-    <meta name="description" content="Nikita Hovyadinov — CS student at Purdue, developer, AI/ML enthusiast. Projects, photography, and contact.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/retro-os.css">
-    <link rel="stylesheet" href="/css/world.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="os-theme booting">
-
-<div class="world" id="world">
-
-  <!-- The whole scene lives on one stage. The camera is a single transform
-       on .stage: scaled down for the wide vista, scale(1) when you walk up. -->
-  <div class="stage" id="stage">
-
-    <div class="sky" aria-hidden="true"><div class="sun"></div></div>
-
-    <svg class="clouds" id="clouds" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"></svg>
-
-    <svg class="ridge ridge-1" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200 L0.0 91.5 L11.1 93.6 L22.2 95.4 L33.3 97.1 L44.4 99.0 L55.6 101.2 L66.7 103.9 L77.8 107.0 L88.9 110.3 L100.0 113.7 L111.1 116.9 L122.2 119.6 L133.3 121.4 L144.4 122.2 L155.6 121.8 L166.7 120.3 L177.8 117.8 L188.9 114.6 L200.0 111.0 L211.1 107.4 L222.2 104.3 L233.3 102.1 L244.4 100.9 L255.6 101.0 L266.7 102.3 L277.8 104.7 L288.9 108.0 L300.0 111.8 L311.1 115.7 L322.2 119.3 L333.3 122.2 L344.4 124.3 L355.6 125.2 L366.7 125.1 L377.8 124.0 L388.9 122.1 L400.0 119.6 L411.1 117.0 L422.2 114.3 L433.3 111.9 L444.4 109.9 L455.6 108.3 L466.7 106.9 L477.8 105.6 L488.9 104.1 L500.0 102.2 L511.1 99.6 L522.2 96.2 L533.3 91.7 L544.4 86.4 L555.6 80.4 L566.7 73.9 L577.8 67.3 L588.9 61.1 L600.0 55.6 L611.1 51.3 L622.2 48.4 L633.3 47.1 L644.4 47.3 L655.6 49.0 L666.7 51.8 L677.8 55.4 L688.9 59.4 L700.0 63.3 L711.1 66.9 L722.2 69.9 L733.3 72.0 L744.4 73.3 L755.6 73.9 L766.7 74.0 L777.8 73.8 L788.9 73.6 L800.0 73.7 L811.1 74.2 L822.2 75.4 L833.3 77.1 L844.4 79.3 L855.6 81.8 L866.7 84.3 L877.8 86.4 L888.9 88.0 L900.0 88.8 L911.1 88.8 L922.2 88.0 L933.3 86.4 L944.4 84.4 L955.6 82.4 L966.7 80.6 L977.8 79.6 L988.9 79.6 L1000.0 80.8 L1000 200 Z"/></svg>
-    <svg class="ridge ridge-2" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200 L0.0 108.6 L11.1 99.8 L22.2 90.4 L33.3 81.0 L44.4 72.2 L55.6 64.6 L66.7 58.4 L77.8 53.9 L88.9 51.1 L100.0 49.9 L111.1 49.9 L122.2 50.7 L133.3 51.9 L144.4 53.2 L155.6 54.0 L166.7 54.3 L177.8 53.9 L188.9 52.8 L200.0 51.4 L211.1 49.8 L222.2 48.4 L233.3 47.5 L244.4 47.4 L255.6 48.2 L266.7 50.0 L277.8 52.6 L288.9 55.7 L300.0 59.0 L311.1 62.0 L322.2 64.3 L333.3 65.5 L344.4 65.4 L355.6 63.9 L366.7 61.0 L377.8 57.0 L388.9 52.4 L400.0 47.6 L411.1 43.1 L422.2 39.6 L433.3 37.4 L444.4 36.9 L455.6 38.3 L466.7 41.5 L477.8 46.3 L488.9 52.3 L500.0 59.2 L511.1 66.4 L522.2 73.5 L533.3 80.0 L544.4 85.7 L555.6 90.5 L566.7 94.4 L577.8 97.6 L588.9 100.3 L600.0 102.9 L611.1 105.6 L622.2 108.7 L633.3 112.4 L644.4 116.6 L655.6 121.1 L666.7 125.8 L677.8 130.2 L688.9 133.9 L700.0 136.4 L711.1 137.5 L722.2 136.8 L733.3 134.4 L744.4 130.3 L755.6 124.7 L766.7 118.1 L777.8 111.1 L788.9 104.1 L800.0 97.8 L811.1 92.5 L822.2 88.7 L833.3 86.4 L844.4 85.7 L855.6 86.4 L866.7 88.1 L877.8 90.3 L888.9 92.6 L900.0 94.6 L911.1 95.9 L922.2 96.2 L933.3 95.5 L944.4 93.8 L955.6 91.3 L966.7 88.4 L977.8 85.3 L988.9 82.5 L1000.0 80.1 L1000 200 Z"/></svg>
-    <svg class="ridge ridge-3" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200 L0.0 96.5 L11.1 97.0 L22.2 96.6 L33.3 95.5 L44.4 93.6 L55.6 91.2 L66.7 88.6 L77.8 86.1 L88.9 84.2 L100.0 83.1 L111.1 83.1 L122.2 84.4 L133.3 86.8 L144.4 90.2 L155.6 94.2 L166.7 98.4 L177.8 102.3 L188.9 105.5 L200.0 107.6 L211.1 108.1 L222.2 107.1 L233.3 104.4 L244.4 100.3 L255.6 95.0 L266.7 89.0 L277.8 82.6 L288.9 76.4 L300.0 70.7 L311.1 65.7 L322.2 61.7 L333.3 58.5 L344.4 56.0 L355.6 54.0 L366.7 52.3 L377.8 50.5 L388.9 48.5 L400.0 46.0 L411.1 42.9 L422.2 39.5 L433.3 35.9 L444.4 32.5 L455.6 29.5 L466.7 27.4 L477.8 26.4 L488.9 26.9 L500.0 28.9 L511.1 32.3 L522.2 36.9 L533.3 42.4 L544.4 48.4 L555.6 54.3 L566.7 59.7 L577.8 64.1 L588.9 67.3 L600.0 69.1 L611.1 69.5 L622.2 68.6 L633.3 66.8 L644.4 64.4 L655.6 61.9 L666.7 59.7 L677.8 58.2 L688.9 57.5 L700.0 57.8 L711.1 59.0 L722.2 61.0 L733.3 63.6 L744.4 66.3 L755.6 69.0 L766.7 71.3 L777.8 73.0 L788.9 74.1 L800.0 74.6 L811.1 74.8 L822.2 74.8 L833.3 75.1 L844.4 76.0 L855.6 77.7 L866.7 80.5 L877.8 84.5 L888.9 89.5 L900.0 95.3 L911.1 101.6 L922.2 108.0 L933.3 113.8 L944.4 118.8 L955.6 122.3 L966.7 124.3 L977.8 124.5 L988.9 122.9 L1000.0 119.8 L1000 200 Z"/></svg>
-
-    <!-- the meadow we stand on -->
-    <div class="meadow" aria-hidden="true"></div>
-
-    <!-- ==================== THE LONE TREE ==================== -->
-    <!-- viewBox is wider than the trunk: the canopy leans right, off-centre -->
-    <svg class="tree" viewBox="0 0 400 580" aria-hidden="true">
-        <!-- Trunk and limbs sit under the canopy so branch tips read through it -->
-        <g class="tree-trunk">
-            <!-- root flare -->
-            <path d="M112 560 C 132 546 146 524 150 496 L 164 500 C 160 528 146 548 132 560 Z"/>
-            <path d="M228 560 C 210 548 196 528 190 500 L 204 494 C 210 522 224 544 244 560 Z"/>
-            <!-- main trunk, leaning slightly with the wind -->
-            <path d="M150 560 C 154 486 146 424 152 372 C 156 342 154 314 149 286 L 166 272 L 184 290 C 181 320 185 350 191 384 C 201 440 194 496 197 560 Z"/>
-            <!-- limbs taper to points; blunt ends read as sticks, not branches -->
-            <path d="M150 306 C 126 288 100 272 66 258 C 100 250 136 268 162 296 Z"/>
-            <path d="M96 276 C 86 250 70 226 44 206 C 74 216 96 240 110 270 Z"/>
-            <path d="M184 296 C 210 272 244 254 280 246 C 250 262 220 280 198 314 Z"/>
-            <path d="M248 258 C 260 232 280 210 306 196 C 286 216 270 240 262 268 Z"/>
-            <path d="M160 276 C 158 242 150 210 134 180 C 158 208 174 244 178 276 Z"/>
-            <path d="M178 250 C 192 226 214 206 240 194 C 216 212 198 232 190 258 Z"/>
-        </g>
-        <g class="tree-canopy">
-            <defs>
-                <clipPath id="canopy-clip"><path d="M377.95 156.2 Q377.9 162.0 363.9 167.0 Q349.9 172.0 349.5 177.1 Q349.2 182.1 340.6 185.7 Q332.1 189.3 332.6 194.4 Q333.2 199.4 328.3 203.1 Q323.4 206.8 326.6 213.4 Q329.9 219.9 323.9 223.0 Q317.9 226.1 316.2 231.2 Q314.6 236.4 306.8 237.9 Q299.0 239.5 296.6 244.3 Q294.1 249.2 287.1 250.4 Q280.1 251.7 277.5 256.9 Q274.8 262.1 266.2 260.7 Q257.6 259.3 257.7 269.5 Q257.8 279.7 251.5 281.7 Q245.2 283.7 242.1 293.2 Q239.0 302.7 231.8 304.5 Q224.6 306.4 218.7 314.6 Q212.8 322.9 204.3 320.8 Q195.8 318.6 187.9 326.9 Q180.0 335.2 172.1 326.8 Q164.2 318.4 155.8 320.6 Q147.5 322.8 141.8 313.9 Q136.2 305.0 128.9 304.0 Q121.7 303.0 117.4 296.1 Q113.1 289.1 105.3 289.3 Q97.6 289.5 93.8 283.8 Q90.1 278.0 82.2 277.6 Q74.2 277.2 72.1 270.8 Q70.0 264.3 62.5 262.9 Q55.0 261.4 55.7 253.8 Q56.4 246.2 52.0 242.6 Q47.6 238.9 52.7 230.6 Q57.7 222.3 52.4 219.4 Q47.0 216.6 51.8 210.1 Q56.6 203.5 52.4 200.2 Q48.1 196.8 50.0 191.9 Q52.0 187.1 44.4 183.8 Q36.8 180.5 35.8 175.9 Q34.9 171.4 23.4 166.7 Q11.8 162.0 13.0 156.7 Q14.2 151.3 1.8 144.3 Q-10.5 137.3 -3.5 132.2 Q3.5 127.1 -2.8 119.2 Q-9.1 111.4 2.7 108.2 Q14.4 104.9 11.1 96.9 Q7.8 88.9 18.8 86.7 Q29.8 84.4 33.0 78.8 Q36.2 73.3 44.4 70.8 Q52.5 68.2 50.0 58.0 Q47.4 47.9 58.0 47.7 Q68.7 47.5 69.3 37.9 Q69.9 28.3 82.3 31.5 Q94.7 34.6 100.8 30.8 Q106.9 26.9 117.0 30.1 Q127.1 33.4 133.8 31.5 Q140.5 29.7 150.5 38.5 Q160.5 47.3 166.6 47.5 Q172.7 47.6 179.1 52.5 Q185.4 57.3 190.7 52.8 Q196.0 48.4 201.4 51.4 Q206.8 54.4 213.0 50.8 Q219.2 47.1 224.9 48.0 Q230.6 48.8 238.8 43.8 Q246.9 38.8 252.1 42.0 Q257.4 45.3 267.8 40.1 Q278.1 34.9 280.4 42.6 Q282.6 50.3 292.1 48.6 Q301.6 47.0 303.2 53.9 Q304.8 60.8 313.2 61.5 Q321.7 62.1 325.6 66.6 Q329.6 71.1 339.0 72.4 Q348.3 73.8 353.0 78.3 Q357.6 82.9 368.0 85.3 Q378.3 87.8 379.8 94.2 Q381.2 100.5 389.9 104.9 Q398.5 109.3 393.1 117.2 Q387.6 125.0 395.0 130.3 Q402.3 135.7 390.1 143.1 Q378.0 150.4 377.9 156.2 Z"/></clipPath>
-            </defs>
-            <!-- Soft lobed leaf mass: low-frequency wobble smoothed through
-                 midpoints, so the edge reads as foliage not as saw teeth. -->
-            <path class="canopy-base" d="M377.95 156.2 Q377.9 162.0 363.9 167.0 Q349.9 172.0 349.5 177.1 Q349.2 182.1 340.6 185.7 Q332.1 189.3 332.6 194.4 Q333.2 199.4 328.3 203.1 Q323.4 206.8 326.6 213.4 Q329.9 219.9 323.9 223.0 Q317.9 226.1 316.2 231.2 Q314.6 236.4 306.8 237.9 Q299.0 239.5 296.6 244.3 Q294.1 249.2 287.1 250.4 Q280.1 251.7 277.5 256.9 Q274.8 262.1 266.2 260.7 Q257.6 259.3 257.7 269.5 Q257.8 279.7 251.5 281.7 Q245.2 283.7 242.1 293.2 Q239.0 302.7 231.8 304.5 Q224.6 306.4 218.7 314.6 Q212.8 322.9 204.3 320.8 Q195.8 318.6 187.9 326.9 Q180.0 335.2 172.1 326.8 Q164.2 318.4 155.8 320.6 Q147.5 322.8 141.8 313.9 Q136.2 305.0 128.9 304.0 Q121.7 303.0 117.4 296.1 Q113.1 289.1 105.3 289.3 Q97.6 289.5 93.8 283.8 Q90.1 278.0 82.2 277.6 Q74.2 277.2 72.1 270.8 Q70.0 264.3 62.5 262.9 Q55.0 261.4 55.7 253.8 Q56.4 246.2 52.0 242.6 Q47.6 238.9 52.7 230.6 Q57.7 222.3 52.4 219.4 Q47.0 216.6 51.8 210.1 Q56.6 203.5 52.4 200.2 Q48.1 196.8 50.0 191.9 Q52.0 187.1 44.4 183.8 Q36.8 180.5 35.8 175.9 Q34.9 171.4 23.4 166.7 Q11.8 162.0 13.0 156.7 Q14.2 151.3 1.8 144.3 Q-10.5 137.3 -3.5 132.2 Q3.5 127.1 -2.8 119.2 Q-9.1 111.4 2.7 108.2 Q14.4 104.9 11.1 96.9 Q7.8 88.9 18.8 86.7 Q29.8 84.4 33.0 78.8 Q36.2 73.3 44.4 70.8 Q52.5 68.2 50.0 58.0 Q47.4 47.9 58.0 47.7 Q68.7 47.5 69.3 37.9 Q69.9 28.3 82.3 31.5 Q94.7 34.6 100.8 30.8 Q106.9 26.9 117.0 30.1 Q127.1 33.4 133.8 31.5 Q140.5 29.7 150.5 38.5 Q160.5 47.3 166.6 47.5 Q172.7 47.6 179.1 52.5 Q185.4 57.3 190.7 52.8 Q196.0 48.4 201.4 51.4 Q206.8 54.4 213.0 50.8 Q219.2 47.1 224.9 48.0 Q230.6 48.8 238.8 43.8 Q246.9 38.8 252.1 42.0 Q257.4 45.3 267.8 40.1 Q278.1 34.9 280.4 42.6 Q282.6 50.3 292.1 48.6 Q301.6 47.0 303.2 53.9 Q304.8 60.8 313.2 61.5 Q321.7 62.1 325.6 66.6 Q329.6 71.1 339.0 72.4 Q348.3 73.8 353.0 78.3 Q357.6 82.9 368.0 85.3 Q378.3 87.8 379.8 94.2 Q381.2 100.5 389.9 104.9 Q398.5 109.3 393.1 117.2 Q387.6 125.0 395.0 130.3 Q402.3 135.7 390.1 143.1 Q378.0 150.4 377.9 156.2 Z"/>
-            <g clip-path="url(#canopy-clip)">
-                <path class="canopy-dark" d="M167.5 192.65 Q173.5 196.0 175.1 200.2 Q176.6 204.4 182.1 210.1 Q187.6 215.7 184.1 219.8 Q180.6 224.0 179.0 228.8 Q177.4 233.6 170.8 235.3 Q164.1 237.1 162.0 241.8 Q159.9 246.4 155.2 249.0 Q150.6 251.6 146.7 255.4 Q142.8 259.1 136.2 257.9 Q129.6 256.6 123.8 255.0 Q118.1 253.3 113.0 248.8 Q107.9 244.3 104.0 244.6 Q100.0 244.8 96.2 244.0 Q92.4 243.2 86.8 246.6 Q81.3 249.9 76.2 249.8 Q71.0 249.6 65.3 249.2 Q59.6 248.9 57.3 244.6 Q55.0 240.2 48.9 239.1 Q42.7 238.0 40.0 234.1 Q37.2 230.2 29.7 228.1 Q22.2 225.9 20.2 221.1 Q18.2 216.2 14.6 211.5 Q10.9 206.8 17.9 201.4 Q24.9 196.0 27.7 191.8 Q30.5 187.5 37.5 184.7 Q44.4 181.9 44.8 178.2 Q45.3 174.5 47.5 171.3 Q49.8 168.2 50.4 163.9 Q51.0 159.7 55.6 158.1 Q60.3 156.6 62.9 153.4 Q65.6 150.2 70.1 149.2 Q74.6 148.3 77.3 143.7 Q80.0 139.1 84.2 136.0 Q88.4 132.9 93.1 126.2 Q97.8 119.6 103.9 120.7 Q110.0 121.8 116.2 121.8 Q122.3 121.8 126.4 127.4 Q130.5 133.1 135.3 135.1 Q140.2 137.2 142.2 142.6 Q144.2 148.0 149.1 149.4 Q154.0 150.9 155.8 155.1 Q157.5 159.3 160.0 162.7 Q162.5 166.0 160.6 171.0 Q158.7 176.0 159.8 179.3 Q160.8 182.6 161.2 185.9 Q161.5 189.3 167.5 192.7 Z"/>
-                <path class="canopy-dark" d="M307.3 206.8 Q314.0 210.0 315.2 214.2 Q316.4 218.3 315.8 222.5 Q315.1 226.7 309.9 229.3 Q304.7 232.0 303.0 235.7 Q301.3 239.3 298.2 242.3 Q295.2 245.3 292.8 249.0 Q290.3 252.7 285.2 253.8 Q280.1 254.8 275.0 254.8 Q269.8 254.8 264.1 251.0 Q258.5 247.2 255.0 247.6 Q251.5 248.1 247.9 248.6 Q244.4 249.1 239.7 252.6 Q235.0 256.0 230.1 256.4 Q225.2 256.9 220.8 255.5 Q216.4 254.2 214.0 250.6 Q211.6 246.9 205.8 246.4 Q199.9 246.0 196.9 242.9 Q193.8 239.8 187.9 237.8 Q181.9 235.7 181.5 231.1 Q181.1 226.6 181.6 222.3 Q182.0 218.0 187.0 214.0 Q192.0 210.0 194.8 206.9 Q197.5 203.9 199.3 201.1 Q201.1 198.3 199.1 194.2 Q197.0 190.2 199.4 187.4 Q201.9 184.6 203.6 181.3 Q205.2 178.0 210.1 177.2 Q214.9 176.5 217.2 173.4 Q219.6 170.3 222.7 167.4 Q225.8 164.5 228.6 157.9 Q231.4 151.4 236.9 150.7 Q242.4 150.0 247.9 151.4 Q253.3 152.9 257.6 156.8 Q261.9 160.7 266.1 162.4 Q270.3 164.2 273.4 167.2 Q276.4 170.3 280.9 171.2 Q285.5 172.1 287.9 175.2 Q290.3 178.4 292.0 181.7 Q293.7 184.9 291.7 189.4 Q289.7 193.8 292.8 195.9 Q295.8 198.1 298.2 200.8 Q300.6 203.6 307.3 206.8 Z"/>
-                <path class="canopy-lit" d="M342.65 91.8 Q343.2 96.0 337.3 99.6 Q331.4 103.2 329.5 106.5 Q327.6 109.8 323.7 112.2 Q319.8 114.6 319.1 118.0 Q318.4 121.5 315.4 123.8 Q312.3 126.2 309.3 128.5 Q306.3 130.8 301.4 130.9 Q296.5 130.9 293.8 133.3 Q291.0 135.7 287.8 138.1 Q284.6 140.4 281.1 144.9 Q277.7 149.4 272.9 151.1 Q268.0 152.8 262.4 155.4 Q256.7 158.1 252.1 154.6 Q247.5 151.1 243.0 149.0 Q238.5 146.9 235.9 142.7 Q233.4 138.4 228.2 137.7 Q223.1 136.9 221.0 133.2 Q218.9 129.5 215.1 127.2 Q211.2 124.8 214.3 119.5 Q217.4 114.2 216.9 111.1 Q216.5 107.9 217.4 104.8 Q218.3 101.6 214.7 98.8 Q211.1 96.0 209.4 92.6 Q207.7 89.2 203.8 84.8 Q200.0 80.3 203.4 77.2 Q206.8 74.0 207.2 69.7 Q207.6 65.4 212.1 63.2 Q216.6 60.9 219.2 57.5 Q221.8 54.0 225.7 51.5 Q229.6 48.9 233.1 45.4 Q236.7 41.9 242.8 43.4 Q249.0 44.9 253.9 45.6 Q258.9 46.4 263.4 50.4 Q268.0 54.4 271.9 54.0 Q275.7 53.6 279.6 54.0 Q283.5 54.5 288.8 52.9 Q294.0 51.2 297.6 53.2 Q301.3 55.2 305.1 57.0 Q309.0 58.8 311.4 61.8 Q313.9 64.7 319.0 66.1 Q324.2 67.5 327.4 70.5 Q330.6 73.5 337.1 76.0 Q343.5 78.5 342.8 83.0 Q342.1 87.6 342.6 91.8 Z"/>
-                <path class="canopy-lit" d="M335.15 169.55 Q335.6 172.0 335.6 174.5 Q335.5 177.0 336.6 180.0 Q337.6 183.0 334.9 184.8 Q332.1 186.7 331.1 189.1 Q330.0 191.6 328.2 193.8 Q326.4 195.9 326.2 200.6 Q326.1 205.2 323.1 207.1 Q320.1 209.1 317.0 211.5 Q313.8 213.9 309.7 212.4 Q305.6 211.0 302.1 209.8 Q298.6 208.7 295.8 206.3 Q293.0 203.9 289.5 204.4 Q286.0 204.8 284.2 201.8 Q282.5 198.8 280.7 196.7 Q278.9 194.6 278.8 191.5 Q278.6 188.4 276.1 187.2 Q273.5 185.9 270.6 184.2 Q267.8 182.6 262.9 180.6 Q258.0 178.6 257.9 175.3 Q257.7 172.0 258.0 168.8 Q258.4 165.5 260.6 162.7 Q262.9 159.9 262.6 156.3 Q262.4 152.7 265.8 150.8 Q269.1 148.9 271.3 146.6 Q273.5 144.2 278.4 145.2 Q283.3 146.3 286.2 146.1 Q289.2 145.8 292.0 146.1 Q294.8 146.3 297.0 143.4 Q299.1 140.4 302.1 139.6 Q305.1 138.7 308.6 137.2 Q312.2 135.7 314.9 137.8 Q317.7 139.8 321.2 140.2 Q324.8 140.5 328.4 141.7 Q331.9 142.8 335.9 144.1 Q339.9 145.4 340.5 149.2 Q341.1 153.0 341.5 156.3 Q341.9 159.7 338.3 163.4 Q334.7 167.1 335.1 169.6 Z"/>
-            </g>
-        </g>
-    </svg>
-
-    <!-- ==================== THE MACHINE ==================== -->
-    <div class="machine">
-        <div class="machine-shadow" aria-hidden="true"></div>
-        <div class="machine-top">
-            <div class="screen-well">
-                <div class="screen" id="screen">
-
-    <!-- ==================== BOOT ==================== -->
-    <div class="boot" id="boot" role="status" aria-live="polite" aria-label="Starting up">
-        <div class="boot-inner">
-            <div class="boot-line" id="boot-text"></div>
-            <div class="boot-skip">Click or press any key to skip</div>
+<body class="tech-theme home-theme">
+    <nav class="nav">
+        <a href="index.html" class="nav-logo">NH</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link active">Home</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="photography.html" class="nav-link">Photography</a>
+            <a href="tech.html" class="nav-link">Tech</a>
+            <a href="contact.html" class="nav-link">Contact</a>
         </div>
-    </div>
+        <button class="nav-toggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
 
-    <!-- ==================== MENU BAR ==================== -->
-    <div class="menubar" role="menubar" aria-label="System menu">
-        <button class="menubar-logo" id="menu-nh" role="menuitem" aria-haspopup="true" aria-expanded="false">NH</button>
-        <button class="menubar-item" id="menu-view" role="menuitem" aria-haspopup="true" aria-expanded="false">View</button>
-        <button class="menubar-item" id="menu-special" role="menuitem" aria-haspopup="true" aria-expanded="false">Special</button>
-        <span class="menubar-spacer"></span>
-        <span class="menubar-clock" id="clock" aria-live="off">--:--</span>
-    </div>
+    <canvas id="particle-canvas"></canvas>
 
-    <div class="menu-dropdown" id="drop-nh" role="menu" aria-labelledby="menu-nh">
-        <button class="menu-option" role="menuitem" data-open="about-machine">About This Machine…</button>
-        <div class="menu-sep"></div>
-        <button class="menu-option" role="menuitem" data-open="readme">README.txt</button>
-        <button class="menu-option" role="menuitem" data-open="contact">Contact…</button>
-        <div class="menu-sep"></div>
-        <button class="menu-option" role="menuitem" data-action="restart">Restart</button>
-    </div>
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title glitch" data-text="Nikita Hovyadinov">Nikita Hovyadinov</h1>
+                <p class="hero-subtitle split-text">CS Student &mdash; Developer &mdash; AI/ML Enthusiast</p>
+                <div class="hero-cta">
+                    <a href="tech.html" class="btn magnetic">View Projects</a>
+                    <a href="about.html" class="btn btn-outline magnetic">About Me</a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span>Scroll</span>
+                <div class="scroll-line"></div>
+            </div>
+        </section>
 
-    <div class="menu-dropdown" id="drop-view" role="menu" aria-labelledby="menu-view">
-        <button class="menu-option" role="menuitem" data-action="toggle-crt" id="crt-toggle-label">CRT effect: On</button>
-        <button class="menu-option" role="menuitem" data-action="cleanup">Clean Up Desktop</button>
-        <div class="menu-sep"></div>
-        <button class="menu-option" role="menuitem" data-action="close-all">Close All Windows</button>
-    </div>
-
-    <div class="menu-dropdown" id="drop-special" role="menu" aria-labelledby="menu-special">
-        <button class="menu-option" role="menuitem" data-action="empty-trash">Empty Trash</button>
-        <div class="menu-sep"></div>
-        <button class="menu-option" role="menuitem" data-action="shutdown">Shut Down</button>
-    </div>
-
-    <!-- ==================== DESKTOP ==================== -->
-    <main class="desktop" id="desktop">
-        <div class="icon-layer" id="icon-layer">
-
-            <button class="dicon" data-win="readme" style="left:8px; top:6px">
-                <svg class="dicon-art" viewBox="0 0 16 16" aria-hidden="true"><path fill="#FBFAF4" stroke="#14120E" d="M2.5.5h8l3 3v12h-11z"/><path fill="#D9D5C8" stroke="#14120E" d="M10.5.5v3h3z"/><path stroke="#14120E" d="M4 6h8M4 8h8M4 10h8M4 12h5"/></svg>
-                <span class="dicon-label">README.txt</span>
-            </button>
-
-            <button class="dicon" data-win="about" style="left:8px; top:80px">
-                <svg class="dicon-art" viewBox="0 0 16 16" aria-hidden="true"><path fill="#FBFAF4" stroke="#14120E" d="M2.5.5h8l3 3v12h-11z"/><path fill="#D9D5C8" stroke="#14120E" d="M10.5.5v3h3z"/><path stroke="#14120E" d="M4 6h8M4 8h8M4 10h8M4 12h5"/></svg>
-                <span class="dicon-label">about.txt</span>
-            </button>
-
-            <button class="dicon" data-win="resume" style="left:8px; top:154px">
-                <svg class="dicon-art" viewBox="0 0 16 16" aria-hidden="true"><path fill="#FBFAF4" stroke="#14120E" d="M2.5.5h8l3 3v12h-11z"/><path fill="#D9D5C8" stroke="#14120E" d="M10.5.5v3h3z"/><path stroke="#14120E" d="M4 6h8M4 8h8M4 10h8M4 12h5"/></svg>
-                <span class="dicon-label">resume.txt</span>
-            </button>
-
-            <button class="dicon" data-win="projects" style="left:8px; top:228px">
-                <svg class="dicon-art" viewBox="0 0 16 16" aria-hidden="true"><path fill="#C89A4E" stroke="#14120E" d="M.5 3.5h6l1.5 2h7.5v9H.5z"/><path fill="#E8C489" stroke="#14120E" d="M.5 6.5h15v8H.5z"/></svg>
-                <span class="dicon-label">projects</span>
-            </button>
-
-            <button class="dicon" data-win="photos" style="left:96px; top:6px">
-                <svg class="dicon-art" viewBox="0 0 16 16" aria-hidden="true"><path fill="#C89A4E" stroke="#14120E" d="M.5 3.5h6l1.5 2h7.5v9H.5z"/><path fill="#E8C489" stroke="#14120E" d="M.5 6.5h15v8H.5z"/></svg>
-                <span class="dicon-label">photos</span>
-            </button>
-
-            <button class="dicon" data-win="contact" style="left:96px; top:80px">
-                <svg class="dicon-art" viewBox="0 0 16 16" aria-hidden="true"><path fill="#FBFAF4" stroke="#14120E" d="M.5 3.5h15v9H.5z"/><path fill="#4A76A8" d="M1 12h14v.9H1z"/><path fill="#B4432B" d="M1 3.1h14V4H1z"/><path fill="none" stroke="#14120E" d="M.5 3.5L8 9l7.5-5.5"/></svg>
-                <span class="dicon-label">contact</span>
-            </button>
-
-            <button class="dicon" data-win="terminal" style="left:96px; top:154px">
-                <svg class="dicon-art" viewBox="0 0 16 16" aria-hidden="true"><path fill="#D9D5C8" stroke="#14120E" d="M.5.5h15v13H.5z"/><path fill="#1C1A14" d="M2 2h12v10H2z"/><path stroke="#8FBF6A" d="M3.5 4.5l2 2-2 2M7 9h4"/></svg>
-                <span class="dicon-label">Terminal</span>
-            </button>
-
-            <button class="dicon" data-win="hd" style="right:8px; top:6px">
-                <svg class="dicon-art" viewBox="0 0 16 16" aria-hidden="true"><path fill="#D9D5C8" stroke="#14120E" d="M.5 4.5h15v8H.5z"/><path fill="#F2EFE4" stroke="#14120E" d="M2.5 6.5h7v4h-7z"/><circle cx="13" cy="8.5" r="1" fill="#B4432B"/></svg>
-                <span class="dicon-label">Hovy HD</span>
-            </button>
-
-            <button class="dicon" data-win="trash" style="right:8px; top:80px">
-                <svg class="dicon-art" viewBox="0 0 16 16" aria-hidden="true"><path fill="#D9D5C8" stroke="#14120E" d="M3.5 3.5h9l-1 12h-7z"/><path fill="#D9D5C8" stroke="#14120E" d="M2.5 1.5h11v2h-11z"/><path stroke="#14120E" d="M6 6v7M8 6v7M10 6v7"/></svg>
-                <span class="dicon-label">Trash</span>
-            </button>
-
-            <button class="dicon dicon-hidden" data-win="secret" style="right:8px; bottom:4px" aria-label="Unlisted: Music Node Map">
-                <svg class="dicon-art" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#D9D5C8" stroke="#14120E"/><circle cx="8" cy="8" r="2" fill="#14120E"/><circle cx="3.5" cy="5" r="1.2" fill="#B4432B"/><circle cx="12.5" cy="11" r="1.2" fill="#B4432B"/><path stroke="#14120E" d="M4.4 5.6L7 7.4M11.6 10.4L9 8.6"/></svg>
-                <span class="dicon-label">?</span>
-            </button>
-
-        </div>
+        <section class="section featured">
+            <div class="container">
+                <h2 class="section-title reveal">Featured Work</h2>
+                <div class="featured-grid">
+                    <a href="tech.html" class="featured-card reveal magnetic">
+                        <div class="featured-card-inner">
+                            <span class="featured-label">Tech</span>
+                            <h3>Projects & Code</h3>
+                            <p>AI-powered platforms, agentic pipelines, and full-stack applications.</p>
+                        </div>
+                    </a>
+                    <a href="photography.html" class="featured-card reveal magnetic">
+                        <div class="featured-card-inner">
+                            <span class="featured-label">Creative</span>
+                            <h3>Photography</h3>
+                            <p>A visual journey through moments captured in time.</p>
+                        </div>
+                    </a>
+                    <a href="about.html" class="featured-card reveal magnetic">
+                        <div class="featured-card-inner">
+                            <span class="featured-label">Personal</span>
+                            <h3>About Me</h3>
+                            <p>CS student at Purdue, building at the intersection of AI and software.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- ==================== TASKBAR ==================== -->
-    <div class="taskbar" id="taskbar" role="toolbar" aria-label="Open windows">
-        <span class="taskbar-empty" id="taskbar-empty">No windows open</span>
-    </div>
-
-    <!-- ==================== CRT ==================== -->
-    <div class="os-vignette" aria-hidden="true"></div>
-    <div class="crt" aria-hidden="true"></div>
-
-    <!-- ==================== SHUT DOWN ==================== -->
-    <div class="shutdown" id="shutdown" hidden>
-        <div class="shutdown-inner">
-            <p>It is now safe to turn off<br>your computer.</p>
-            <button class="os-btn" data-action="restart">Restart</button>
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Nikita Hovyadinov. All rights reserved.</p>
         </div>
-    </div>
+    </footer>
 
-                </div><!-- /.screen -->
-                <div class="screen-glass" aria-hidden="true"></div>
-            </div><!-- /.screen-well -->
-            <div class="machine-brand" aria-hidden="true">
-                <span class="machine-led"></span>
-                <span class="machine-name">HOVY&#8209;2000</span>
-                <span class="machine-vents"></span>
-            </div>
-        </div><!-- /.machine-top -->
-        <div class="machine-keyboard" id="keyboard" aria-hidden="true"></div>
-        <div class="machine-foot" aria-hidden="true"></div>
-    </div><!-- /.machine -->
-    <div class="bushes" id="bushes" aria-hidden="true"></div>
-    <div class="grass grass-mid" id="grass-mid" aria-hidden="true"></div>
-    <div class="grass grass-near" id="grass-near" aria-hidden="true"></div>
-    <div class="grass grass-fore" id="grass-fore" aria-hidden="true"></div>
-    <div class="flowers" id="flowers" aria-hidden="true"></div>
-    <div class="seeds" id="seeds" aria-hidden="true"></div>
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
 
-    <!-- Windows dragged off the screen land here, out in the world -->
-    <div class="reality" id="reality"></div>
-
-  </div><!-- /.stage -->
-
-  <div class="grain" aria-hidden="true"></div>
-
-  <button class="camera-btn zoom-in" id="zoom-in">
-    <span class="camera-btn-label">Approach the computer</span>
-  </button>
-  <button class="camera-btn zoom-out" id="zoom-out" hidden>&lt;- Step back</button>
-
-</div><!-- /.world -->
-
-    <noscript>
-        <div style="position:fixed;inset:auto 0 40px 0;z-index:10001;background:#FBFAF4;border-top:2px solid #14120E;padding:16px;text-align:center;font-family:'VT323',monospace;font-size:20px">
-            This desktop needs JavaScript. Go straight to
-            <a href="/about">About</a> · <a href="/tech">Tech</a> ·
-            <a href="/photography">Photography</a> · <a href="/contact">Contact</a>
-        </div>
-    </noscript>
-
-    <!-- ==================================================================
-         WINDOW CONTENT — real copy, kept in the document so it stays
-         indexable. desktop.js clones these into windows on open.
-         ================================================================== -->
-    <div class="window-sources" id="window-sources" hidden>
-
-        <div data-src="readme" data-title="README.txt" data-link="/about" data-link-label="About Me ->">
-            <h3>Nikita Hovyadinov</h3>
-            <p>CS Student &mdash; Developer &mdash; AI/ML Enthusiast</p>
-            <hr>
-            <p>Hello. You've reached my desk.</p>
-            <p>I'm a Computer Science student at Purdue building at the intersection of AI and software &mdash; analytics platforms, autonomous agent pipelines, and computer vision.</p>
-            <p class="dim">Double-click the icons to open things. Drag windows by their title bars. Everything here is real; the operating system is not.</p>
-        </div>
-
-        <div data-src="about" data-title="about_me.txt" data-link="/about" data-link-label="Open full page ->">
-            <h3>Hello, I'm Nikita</h3>
-            <p>I'm a Computer Science student at Purdue University with a concentration in Machine Intelligence and a minor in Mathematics. I'm passionate about building intelligent systems &mdash; from AI-powered analytics platforms to autonomous agent pipelines.</p>
-            <p>I've interned at LegalText AI where I built LLM pipelines for semantic search and RAG over millions of legal documents, and I've served as a CS Bridge Program TA mentoring 60+ incoming students at Purdue.</p>
-            <p>When I'm not coding, you'll find me swimming with the Purdue Swim Club, exploring new ideas in machine learning, or working on my next side project.</p>
-            <h4>What I Work With</h4>
-            <p><strong>Languages</strong><br><span class="dim">Python, Java, JavaScript, SQL, C/C++, R</span></p>
-            <p><strong>AI / ML</strong><br><span class="dim">Scikit-learn, XGBoost, Computer Vision, Google Gemini, Google ADK</span></p>
-            <p><strong>Frameworks &amp; Tools</strong><br><span class="dim">Flask, PostgreSQL, MongoDB, REST APIs, Git, Pydantic</span></p>
-            <p><strong>Interests</strong><br><span class="dim">Machine Intelligence, Data Analytics, Computer Vision, UX Design</span></p>
-        </div>
-
-        <div data-src="resume" data-title="resume.txt" data-link="/about" data-link-label="Open full page ->">
-            <h3>Journey</h3>
-            <p><strong>2025 &mdash; LegalText AI, Data Analytics Intern</strong><br>
-            <span class="dim">Built LLM pipelines for semantic search &amp; RAG over millions of legal documents. Engineered database architecture and a high-performance Flask API.</span></p>
-            <hr>
-            <p><strong>2025 &mdash; Purdue CS Bridge Program TA</strong><br>
-            <span class="dim">Mentored 60+ incoming students through an intensive introductory CS curriculum, leading lab sessions and one-on-one assistance.</span></p>
-            <hr>
-            <p><strong>2024 &mdash; Started at Purdue University</strong><br>
-            <span class="dim">Began pursuing B.S. in Computer Science with a concentration in Machine Intelligence and a minor in Mathematics.</span></p>
-            <hr>
-            <p><strong>Ongoing &mdash; Building &amp; Learning</strong><br>
-            <span class="dim">Continuously shipping projects &mdash; from AI sports analytics to agentic research pipelines and computer vision applications.</span></p>
-        </div>
-
-        <div data-src="projects" data-title="projects" data-link="/tech" data-link-label="Open full page ->" data-wide="1">
-            <table class="filelist">
-                <thead><tr><th>Name</th><th>Stack</th></tr></thead>
-                <tbody>
-                    <tr><td>NeuralStat</td><td class="col-meta">Python · Flask · Gemini · XGBoost · PostgreSQL</td></tr>
-                    <tr><td>SecondBrain</td><td class="col-meta">Python · FastAPI · LanceDB · Knowledge Graphs · Local LLMs</td></tr>
-                    <tr><td>Hand Tracking Particle Cube</td><td class="col-meta">Next.js · TypeScript · MediaPipe · Canvas API</td></tr>
-                    <tr><td>Agentic Legal Research Pipeline</td><td class="col-meta">Python · Google ADK · Gemini · REST APIs</td></tr>
-                    <tr><td>AI Fitness Coach</td><td class="col-meta">Python · Computer Vision · MediaPipe · AI/ML</td></tr>
-                    <tr><td>Team-Sync Messenger</td><td class="col-meta">Java · Networking · Software Engineering</td></tr>
-                    <tr><td>PolyFollow</td><td class="col-meta">Python · FastAPI · Next.js · Claude · Perplexity</td></tr>
-                    <tr><td>Game Engine</td><td class="col-meta">C++17 · SDL2 · OpenGL · Rust · Bevy</td></tr>
-                    <tr><td>Fridge Fitness</td><td class="col-meta">Next.js · TypeScript · Kotlin · Supabase · Google GenAI</td></tr>
-                    <tr><td>Physics Damage Game</td><td class="col-meta">Python · raylib · Physics Simulation · 3D Math</td></tr>
-                    <tr><td>EdgeAgent</td><td class="col-meta">Python · FastAPI · Claude · Next.js · SQLAlchemy</td></tr>
-                </tbody>
-            </table>
-            <p class="dim" style="margin-top:1em">11 items</p>
-        </div>
-
-        <div data-src="photos" data-title="photos" data-link="/photography" data-link-label="Open full page ->" data-wide="1">
-            <table class="filelist">
-                <thead><tr><th>Name</th><th>Kind</th><th>Date</th></tr></thead>
-                <tbody>
-                    <tr><td>Florence</td><td class="col-meta">JPEG image</td><td class="col-meta">Apr 2 2024</td></tr>
-                    <tr><td>Venice</td><td class="col-meta">JPEG image</td><td class="col-meta">Apr 5 2024</td></tr>
-                    <tr><td>Mossy Cliffs</td><td class="col-meta">JPEG image</td><td class="col-meta">May 21 2024</td></tr>
-                    <tr><td>Dune Overlook</td><td class="col-meta">JPEG image</td><td class="col-meta">Jun 22 2024</td></tr>
-                    <tr><td>Forest Canopy</td><td class="col-meta">JPEG image</td><td class="col-meta">Jun 22 2024</td></tr>
-                    <tr><td>Boardwalk Trail</td><td class="col-meta">JPEG image</td><td class="col-meta">Jun 22 2024</td></tr>
-                    <tr><td>Bridge Over Trail</td><td class="col-meta">JPEG image</td><td class="col-meta">May 18 2025</td></tr>
-                    <tr><td>Golden Hour</td><td class="col-meta">JPEG image</td><td class="col-meta">Sep 9 2025</td></tr>
-                    <tr><td>Summer Field</td><td class="col-meta">JPEG image</td><td class="col-meta">Jul 19 2025</td></tr>
-                    <tr><td>Purple Sunset</td><td class="col-meta">JPEG image</td><td class="col-meta">Jul 20 2025</td></tr>
-                    <tr><td>Tennis Courts at Dusk</td><td class="col-meta">JPEG image</td><td class="col-meta">Jul 20 2025</td></tr>
-                    <tr><td>Burning Sky</td><td class="col-meta">JPEG image</td><td class="col-meta">Jul 23 2025</td></tr>
-                    <tr><td>Through the Fence</td><td class="col-meta">JPEG image</td><td class="col-meta">Jul 27 2025</td></tr>
-                    <tr><td>Field Lights</td><td class="col-meta">JPEG image</td><td class="col-meta">Jul 27 2025</td></tr>
-                    <tr><td>Steeple Through Leaves</td><td class="col-meta">JPEG image</td><td class="col-meta">Aug 4 2025</td></tr>
-                    <tr><td>Campus Bikes</td><td class="col-meta">JPEG image</td><td class="col-meta">Aug 4 2025</td></tr>
-                    <tr><td>Purdue Hall</td><td class="col-meta">JPEG image</td><td class="col-meta">Aug 5 2025</td></tr>
-                    <tr><td>Sunflower</td><td class="col-meta">JPEG image</td><td class="col-meta">Aug 5 2025</td></tr>
-                    <tr><td>Main Street Blooms</td><td class="col-meta">JPEG image</td><td class="col-meta">Aug 8 2025</td></tr>
-                    <tr><td>Rainy Night</td><td class="col-meta">JPEG image</td><td class="col-meta">Aug 12 2025</td></tr>
-                    <tr><td>3rd &amp; West</td><td class="col-meta">JPEG image</td><td class="col-meta">Aug 23 2025</td></tr>
-                    <tr><td>Clock Tower</td><td class="col-meta">JPEG image</td><td class="col-meta">Aug 31 2025</td></tr>
-                    <tr><td>Campus Walk</td><td class="col-meta">JPEG image</td><td class="col-meta">Aug 31 2025</td></tr>
-                    <tr><td>Grand Hall</td><td class="col-meta">JPEG image</td><td class="col-meta">Sep 15 2025</td></tr>
-                    <tr><td>Elliott Hall</td><td class="col-meta">JPEG image</td><td class="col-meta">Dec 23 2025</td></tr>
-                    <tr><td>Snowfall</td><td class="col-meta">JPEG image</td><td class="col-meta">Jan 24 2026</td></tr>
-                    <tr><td>Morning Fog</td><td class="col-meta">JPEG image</td><td class="col-meta">Feb 16 2026</td></tr>
-                    <tr><td>Bell Tower at Night</td><td class="col-meta">JPEG image</td><td class="col-meta">Feb 27 2026</td></tr>
-                    <tr><td>Rainy Campus</td><td class="col-meta">JPEG image</td><td class="col-meta">Mar 4 2026</td></tr>
-                </tbody>
-            </table>
-            <p class="dim" style="margin-top:1em">29 items</p>
-        </div>
-
-        <div data-src="contact" data-title="contact" data-link="/contact" data-link-label="Open full page ->">
-            <h3>Let's talk.</h3>
-            <p>Whether you have a project in mind, want to collaborate, or just want to say hello &mdash; I'd love to hear from you.</p>
-            <hr>
-            <p><span class="dim">Email</span><br><a href="mailto:nhovyadinov@gmail.com">nhovyadinov@gmail.com</a></p>
-            <p><span class="dim">LinkedIn</span><br><a href="https://linkedin.com/in/nikitahovyadinov" target="_blank" rel="noopener">linkedin.com/in/nikitahovyadinov</a></p>
-            <p><span class="dim">GitHub</span><br><a href="https://github.com/nikitahovy" target="_blank" rel="noopener">github.com/nikitahovy</a></p>
-        </div>
-
-        <div data-src="terminal" data-title="Terminal" data-terminal="1">
-            <div class="term-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="term-line" id="term-out"></div>
-        </div>
-
-        <div data-src="hd" data-title="Hovy HD" data-wide="1">
-            <table class="filelist">
-                <thead><tr><th>Name</th><th>Kind</th><th>Size</th></tr></thead>
-                <tbody>
-                    <tr><td>README.txt</td><td class="col-meta">Text document</td><td class="col-meta">2 KB</td></tr>
-                    <tr><td>about_me.txt</td><td class="col-meta">Text document</td><td class="col-meta">4 KB</td></tr>
-                    <tr><td>resume.txt</td><td class="col-meta">Text document</td><td class="col-meta">3 KB</td></tr>
-                    <tr><td>projects</td><td class="col-meta">Folder</td><td class="col-meta">11 items</td></tr>
-                    <tr><td>photos</td><td class="col-meta">Folder</td><td class="col-meta">29 items</td></tr>
-                    <tr><td>contact</td><td class="col-meta">Address book</td><td class="col-meta">1 KB</td></tr>
-                    <tr><td>Terminal</td><td class="col-meta">Application</td><td class="col-meta">312 KB</td></tr>
-                    <tr><td>System Folder</td><td class="col-meta">Folder</td><td class="col-meta">locked</td></tr>
-                </tbody>
-            </table>
-            <p class="dim" style="margin-top:1em">8 items &mdash; 41.2 MB available</p>
-        </div>
-
-        <div data-src="trash" data-title="Trash">
-            <p>The Trash is empty.</p>
-            <p class="dim">Nothing has been thrown away. Every project on this machine shipped, eventually.</p>
-        </div>
-
-        <div data-src="about-machine" data-title="About This Machine">
-            <h3>Hovy OS 7.1</h3>
-            <p><strong>Nikita Hovyadinov</strong><br>
-            <span class="dim">CS Student &mdash; Developer &mdash; AI/ML Enthusiast</span></p>
-            <hr>
-            <p><span class="dim">Institution</span><br>Purdue University</p>
-            <p><span class="dim">Concentration</span><br>Machine Intelligence, minor in Mathematics</p>
-            <p><span class="dim">Built with</span><br>HTML, CSS, and vanilla JavaScript. No frameworks.</p>
-            <p><span class="dim">Total Memory</span><br>4,096 K &mdash; more than enough</p>
-        </div>
-
-        <div data-src="secret" data-title="???" data-link="/secret" data-link-label="Open Music Node Map ->">
-            <h3>Music Node Map</h3>
-            <p>An unlisted lab page. Search an artist, album, or song and watch the relations unfold as an interactive graph &mdash; members, producers, writers, labels, genres.</p>
-            <p class="dim">Nothing else on this site links here. You found it.</p>
-        </div>
-
-        <div data-src="alert-trash" data-title="Empty Trash">
-            <p>Are you sure you want to permanently remove the items in the Trash?</p>
-            <p class="dim">There are no items in the Trash. This dialog exists purely for the atmosphere.</p>
-        </div>
-
-    </div>
-
-    <script src="/js/world.js"></script>
-    <script src="/js/desktop.js"></script>
-    <script src="/js/boot.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>

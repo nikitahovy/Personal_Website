@@ -129,6 +129,13 @@ function initHeroAnimations() {
     const letters = heroTitle.querySelectorAll('.hero-letter');
     gsap.set(letters, { opacity: 0, y: 60, rotateX: -90 });
 
+    // Starlight flicker — desynced per-letter shimmer (gold, subtle)
+    letters.forEach((el) => {
+        el.classList.add('star-flicker');
+        el.style.setProperty('--flicker-duration', (2.8 + Math.random() * 2.4).toFixed(2) + 's');
+        el.style.setProperty('--flicker-delay', (-Math.random() * 10).toFixed(2) + 's');
+    });
+
     tl.to(letters, {
         opacity: 1,
         y: 0,

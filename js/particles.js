@@ -12,6 +12,7 @@
     let mouseX = -1000, mouseY = -1000;
     let animationId;
     let time = 0;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const PARTICLE_COUNT = 400;
     const CONNECTION_DISTANCE = 200;
@@ -48,8 +49,8 @@
         ctx.save();
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(0, 240, 255, ${p.alpha})`;
-        ctx.shadowColor = 'rgba(0, 240, 255, 0.6)';
+        ctx.fillStyle = `rgba(242, 239, 232, ${p.alpha})`;
+        ctx.shadowColor = 'rgba(230, 200, 122, 0.5)';
         ctx.shadowBlur = p.size * 4;
         ctx.fill();
         ctx.restore();
@@ -60,7 +61,7 @@
         ctx.beginPath();
         ctx.moveTo(p1.x, p1.y);
         ctx.lineTo(p2.x, p2.y);
-        ctx.strokeStyle = `rgba(0, 240, 255, ${alpha})`;
+        ctx.strokeStyle = `rgba(230, 200, 122, ${alpha})`;
         ctx.lineWidth = 0.5;
         ctx.stroke();
     }
@@ -122,7 +123,7 @@
     function animate() {
         update();
         draw();
-        animationId = requestAnimationFrame(animate);
+        if (!reducedMotion) animationId = requestAnimationFrame(animate);
     }
 
     // Events

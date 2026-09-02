@@ -12,10 +12,16 @@
     --white: #fff;
     --cyan: #00f0ff;
     --cyan-dim: rgba(0, 240, 255, 0.15);
-    --gray: #888;
+    --gray: #a4abb8;
     --dark-gray: #111;
     --font-body: 'Space Grotesk', sans-serif;
     --font-display: 'Playfair Display', serif;
+}
+
+/* Home page — Star Atlas accent (matches the About page) */
+.home-theme {
+    --cyan: #e6c87a;
+    --cyan-dim: rgba(230, 200, 122, 0.12);
 }
 
 html {
@@ -229,9 +235,9 @@ ul { list-style: none; }
 
 .hero-subtitle {
     font-size: clamp(1rem, 2vw, 1.25rem);
-    color: var(--gray);
-    font-weight: 300;
-    letter-spacing: 0.2em;
+    color: #c9cfda;
+    font-weight: 400;
+    letter-spacing: 0.15em;
     text-transform: uppercase;
     margin-bottom: 3rem;
 }
@@ -258,7 +264,7 @@ ul { list-style: none; }
     font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 0.2em;
-    color: var(--gray);
+    color: #b9c0cc;
 }
 
 .scroll-line {
@@ -271,6 +277,56 @@ ul { list-style: none; }
 @keyframes scrollPulse {
     0%, 100% { opacity: 1; transform: scaleY(1); }
     50% { opacity: 0.3; transform: scaleY(0.5); }
+}
+
+/* Starlight flicker — hero name letters shimmer like distant stars */
+.hero-letter.star-flicker {
+    animation: starFlicker var(--flicker-duration, 3.6s) ease-in-out infinite;
+    animation-delay: var(--flicker-delay, 0s);
+    will-change: filter, text-shadow;
+}
+
+@keyframes starFlicker {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(230, 200, 122, 0.35), 0 0 30px rgba(230, 200, 122, 0.15);
+        filter: brightness(1);
+    }
+    20% {
+        text-shadow: 0 0 14px rgba(230, 200, 122, 0.55), 0 0 44px rgba(230, 200, 122, 0.25);
+        filter: brightness(1.04);
+    }
+    22% {
+        text-shadow: 0 0 10px rgba(230, 200, 122, 0.3);
+        filter: brightness(0.92);
+    }
+    23% {
+        text-shadow: 0 0 16px rgba(230, 200, 122, 0.6);
+        filter: brightness(1.07);
+    }
+    24% { text-shadow: none; filter: brightness(0.55); }
+    25% { text-shadow: 0 0 8px rgba(230, 200, 122, 0.4); filter: brightness(1); }
+    26% { text-shadow: none; filter: brightness(0.4); }
+    28% {
+        text-shadow: 0 0 16px rgba(230, 200, 122, 0.65);
+        filter: brightness(1.1);
+    }
+    32% {
+        text-shadow: 0 0 10px rgba(230, 200, 122, 0.35);
+        filter: brightness(1);
+    }
+    60% {
+        text-shadow: 0 0 10px rgba(230, 200, 122, 0.35), 0 0 30px rgba(230, 200, 122, 0.15);
+        filter: brightness(1);
+    }
+    62% { text-shadow: none; filter: brightness(0.7); }
+    63% {
+        text-shadow: 0 0 12px rgba(230, 200, 122, 0.5);
+        filter: brightness(1.05);
+    }
+    64% {
+        text-shadow: 0 0 10px rgba(230, 200, 122, 0.35);
+        filter: brightness(1);
+    }
 }
 
 /* ========================================
@@ -292,7 +348,7 @@ ul { list-style: none; }
 }
 
 .glitch::before {
-    color: #ff00ff;
+    color: rgba(242, 239, 232, 0.85);
     z-index: -1;
     animation: glitch1 3s infinite linear alternate-reverse;
 }
@@ -413,7 +469,7 @@ ul { list-style: none; }
 
 .featured-card:hover {
     border-color: var(--cyan);
-    background: rgba(0, 240, 255, 0.15);
+    background: rgba(230, 200, 122, 0.08);
 }
 
 .featured-label {
@@ -431,7 +487,7 @@ ul { list-style: none; }
 }
 
 .featured-card p {
-    color: var(--gray);
+    color: #c9cfda;
     font-size: 0.9rem;
     line-height: 1.6;
 }
@@ -811,4 +867,18 @@ ul { list-style: none; }
 
     .section { padding: 5rem 0; }
     .page-header { padding: 8rem 0 3rem; }
+}
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    html { scroll-behavior: auto; }
+
+    .reveal { opacity: 1; transform: none; }
 }
