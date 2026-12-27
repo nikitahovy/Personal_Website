@@ -1,10 +1,10 @@
 /* Two inks on coloured paper. The six colours are set per palette in index.html and fade when they change. */
-@property --p1{syntax:"<color>";inherits:true;initial-value:#0d0b14}
-@property --i1{syntax:"<color>";inherits:true;initial-value:#f3efe6}
-@property --s1{syntax:"<color>";inherits:true;initial-value:#5a3cff}
-@property --p2{syntax:"<color>";inherits:true;initial-value:#5a3cff}
-@property --i2{syntax:"<color>";inherits:true;initial-value:#f7f3ea}
-@property --s2{syntax:"<color>";inherits:true;initial-value:#17103f}
+@property --p1{syntax:"<color>";inherits:true;initial-value:#f0eee8}
+@property --i1{syntax:"<color>";inherits:true;initial-value:#0c0c0d}
+@property --s1{syntax:"<color>";inherits:true;initial-value:#c4bfb2}
+@property --p2{syntax:"<color>";inherits:true;initial-value:#0c0c0d}
+@property --i2{syntax:"<color>";inherits:true;initial-value:#f0eee8}
+@property --s2{syntax:"<color>";inherits:true;initial-value:#47454a}
 :root{--gut:clamp(18px,3.4vw,56px);--top:60px;--face:"Anybody";--wdth:62.5%;--wt:900;--paper:var(--p1);--ink:var(--i1);--second:var(--s1);transition:--p1 .6s,--i1 .6s,--s1 .6s,--p2 .6s,--i2 .6s,--s2 .6s}
 .neg{--paper:var(--p2);--ink:var(--i2);--second:var(--s2)}
 *{box-sizing:border-box;margin:0}

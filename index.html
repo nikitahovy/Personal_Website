@@ -6,10 +6,10 @@
 <title>Nikita Hovyadinov</title>
 <meta name="description" content="Nikita Hovyadinov, computer science student at Purdue. Incoming software engineer intern at JPMorgan, summer 2027.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://nikita-hovyadinov.vercel.app/">
+<meta property="og:url" content="https://nikitah.dev/">
 <meta property="og:title" content="Nikita Hovyadinov">
 <meta property="og:description" content="Computer science at Purdue. Joining JPMorgan as a software engineer intern in summer 2027.">
-<meta property="og:image" content="https://nikita-hovyadinov.vercel.app/link-preview.jpg">
+<meta property="og:image" content="https://nikitah.dev/link-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The name Nikita Hovyadinov with a large dotted hand reaching up to touch it">
@@ -25,9 +25,10 @@
     cobalt: ['#2238e0', '#fff1d2', '#ff4f8b', '#ffa3c4', '#151d6e', '#fff1d2'],
     mono: ['#f0eee8', '#0c0c0d', '#c4bfb2', '#0c0c0d', '#f0eee8', '#47454a'],
   };
+  const START = 'mono';
   const rootEl = document.documentElement, ask = new URLSearchParams(location.search);
   const setInk = k => { rootEl.dataset.ink = k; ['p1', 'i1', 's1', 'p2', 'i2', 's2'].forEach((v, n) => rootEl.style.setProperty('--' + v, INKS[k][n])); };
-  setInk(INKS[ask.get('ink')] ? ask.get('ink') : 'violet');
+  setInk(INKS[ask.get('ink')] ? ask.get('ink') : START);
 </script>
 </head>
 <body>
@@ -70,7 +71,7 @@
 </main>
 <script>
   const mark = () => { document.querySelectorAll('[data-dye]').forEach(b => b.setAttribute('aria-pressed', b.dataset.dye === rootEl.dataset.ink));
-    history.replaceState(null, '', `?ink=${rootEl.dataset.ink}${location.hash}`); };
+    history.replaceState(null, '', location.pathname + (rootEl.dataset.ink === START ? '' : `?ink=${rootEl.dataset.ink}`) + location.hash); };
   const dye = k => { setInk(k); mark(); };
   document.querySelector('.inks').append(...Object.entries(INKS).map(([k, c]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.dye = k; b.title = b.ariaLabel = k[0].toUpperCase() + k.slice(1); b.innerHTML = `<i style="background:linear-gradient(90deg,${c[0]} 50%,${c[2]} 50%);border-color:${c[1]}"></i>`; b.onclick = () => dye(k); return b; }));
   mark();

@@ -32,6 +32,13 @@ test('the link preview image is a 1200 x 630 JPEG at the address the page gives'
   assert.deepEqual([b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)], [1200, 630]);
 });
 
+test('the page starts in mono and shares as nikitah.dev', () => {
+  assert.match(html, /const START = 'mono';/);
+  assert.match(html, /^\s*mono: \[/m);
+  assert.match(html, /og:url" content="https:\/\/nikitah\.dev\/"/);
+  assert.match(html, /og:image" content="https:\/\/nikitah\.dev\//);
+});
+
 test('the public resume has no phone number', () => {
   const b = readFileSync(root + local.find(r => r.endsWith('.pdf'))), raw = b.toString('latin1');
   let text = '', pages = 0;
