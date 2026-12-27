@@ -1,89 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nikita Hovyadinov</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikita Hovyadinov</title>
+<meta name="description" content="Nikita Hovyadinov, computer science student at Purdue. Incoming software engineer intern at JPMorgan, summer 2027.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nikita-hovyadinov.vercel.app/">
+<meta property="og:title" content="Nikita Hovyadinov">
+<meta property="og:description" content="Computer science at Purdue. Joining JPMorgan as a software engineer intern in summer 2027.">
+<meta property="og:image" content="https://nikita-hovyadinov.vercel.app/link-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The name Nikita Hovyadinov with a large dotted hand reaching up to touch it">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=JetBrains+Mono:wght@800&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/home.css">
+<script>
+  /* each colour set: hero paper, ink, second ink, then the same three for the contact scene */
+  const INKS = {
+    violet: ['#0d0b14', '#f3efe6', '#5a3cff', '#5a3cff', '#f7f3ea', '#17103f'],
+    cobalt: ['#2238e0', '#fff1d2', '#ff4f8b', '#ffa3c4', '#151d6e', '#fff1d2'],
+    mono: ['#f0eee8', '#0c0c0d', '#c4bfb2', '#0c0c0d', '#f0eee8', '#47454a'],
+  };
+  const rootEl = document.documentElement, ask = new URLSearchParams(location.search);
+  const setInk = k => { rootEl.dataset.ink = k; ['p1', 'i1', 's1', 'p2', 'i2', 's2'].forEach((v, n) => rootEl.style.setProperty('--' + v, INKS[k][n])); };
+  setInk(INKS[ask.get('ink')] ? ask.get('ink') : 'violet');
+</script>
 </head>
-<body class="tech-theme home-theme">
-    <nav class="nav">
-        <a href="index.html" class="nav-logo">NH</a>
-        <div class="nav-links">
-            <a href="index.html" class="nav-link active">Home</a>
-            <a href="about.html" class="nav-link">About</a>
-            <a href="photography.html" class="nav-link">Photography</a>
-            <a href="tech.html" class="nav-link">Tech</a>
-            <a href="contact.html" class="nav-link">Contact</a>
-        </div>
-        <button class="nav-toggle" aria-label="Toggle menu">
-            <span></span><span></span><span></span>
-        </button>
-    </nav>
+<body>
+<a class="skip" href="#touch">Skip to contact</a>
+<header class="bar">
+  <a class="mark" href="#top">Nikita Hovyadinov</a>
+  <div class="inks" role="group" aria-label="Page colours"></div>
+  <nav aria-label="Main"><a href="about.html">About</a><a href="tech.html">Tech</a><a href="photography.html">Photos</a><a href="#touch">Contact</a></nav>
+</header>
 
-    <canvas id="particle-canvas"></canvas>
+<main>
+<section id="top" aria-label="Introduction">
+  <div class="pin">
+    <div class="lede">
+      <p>Computer science at Purdue. Joining JPMorgan as a software engineer intern in summer 2027.</p>
+      <ul class="work">
+        <li><a href="tech.html"><b>Game engine</b> <span>C++ and Rust, with a breakable 3D world</span></a></li>
+        <li><a href="tech.html"><b>PolyFollow</b> <span>Tracks top traders live, every 8 seconds</span></a></li>
+        <li><a href="tech.html"><b>NeuralStat</b> <span>Answers from 2.3 million NFL records</span></a></li>
+      </ul>
+      <p class="go"><a class="btn" href="tech.html">See the work</a><a class="btn line" href="Nikita-Hovyadinov-Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="btn line" href="#touch">Get in touch</a></p>
+    </div>
+    <h1 data-fit data-max=".4" class="one"><span class="ln">Nikita Hovyadinov</span></h1>
+    <h1 data-fit data-max=".34" class="two"><span class="ln">Nikita</span> <span class="ln">Hovyadinov</span></h1>
+  </div>
+</section>
 
-    <main>
-        <section class="hero">
-            <div class="hero-content">
-                <h1 class="hero-title glitch" data-text="Nikita Hovyadinov">Nikita Hovyadinov</h1>
-                <p class="hero-subtitle split-text">CS Student &mdash; Developer &mdash; AI/ML Enthusiast</p>
-                <div class="hero-cta">
-                    <a href="tech.html" class="btn magnetic">View Projects</a>
-                    <a href="about.html" class="btn btn-outline magnetic">About Me</a>
-                </div>
-            </div>
-            <div class="scroll-indicator">
-                <span>Scroll</span>
-                <div class="scroll-line"></div>
-            </div>
-        </section>
-
-        <section class="section featured">
-            <div class="container">
-                <h2 class="section-title reveal">Featured Work</h2>
-                <div class="featured-grid">
-                    <a href="tech.html" class="featured-card reveal magnetic">
-                        <div class="featured-card-inner">
-                            <span class="featured-label">Tech</span>
-                            <h3>Projects & Code</h3>
-                            <p>AI-powered platforms, agentic pipelines, and full-stack applications.</p>
-                        </div>
-                    </a>
-                    <a href="photography.html" class="featured-card reveal magnetic">
-                        <div class="featured-card-inner">
-                            <span class="featured-label">Creative</span>
-                            <h3>Photography</h3>
-                            <p>A visual journey through moments captured in time.</p>
-                        </div>
-                    </a>
-                    <a href="about.html" class="featured-card reveal magnetic">
-                        <div class="featured-card-inner">
-                            <span class="featured-label">Personal</span>
-                            <h3>About Me</h3>
-                            <p>CS student at Purdue, building at the intersection of AI and software.</p>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Nikita Hovyadinov. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <div class="cursor-dot"></div>
-    <div class="cursor-outline"></div>
-
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <script src="js/particles.js"></script>
-    <script src="js/main.js"></script>
+<section id="contact" class="neg" aria-label="Contact">
+  <div class="pin">
+    <h2 class="touch one" data-fit data-max=".42"><span class="ln">Get in touch</span></h2>
+    <h2 class="touch two" data-fit data-max=".19"><span class="ln">Get in</span> <span class="ln">touch</span></h2>
+    <div class="reach">
+      <a class="mail" href="mailto:nhovyadinov@gmail.com?subject=Hello%20from%20your%20website">nhovyadinov@gmail.com</a>
+      <p><a href="https://linkedin.com/in/nikitahovyadinov" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/nikitahovy" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+      <small>&copy; 2026 Nikita Hovyadinov, West Lafayette, Indiana</small>
+    </div>
+  </div>
+  <span id="touch"></span>
+</section>
+</main>
+<script>
+  const mark = () => { document.querySelectorAll('[data-dye]').forEach(b => b.setAttribute('aria-pressed', b.dataset.dye === rootEl.dataset.ink));
+    history.replaceState(null, '', `?ink=${rootEl.dataset.ink}${location.hash}`); };
+  const dye = k => { setInk(k); mark(); };
+  document.querySelector('.inks').append(...Object.entries(INKS).map(([k, c]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.dye = k; b.title = b.ariaLabel = k[0].toUpperCase() + k.slice(1); b.innerHTML = `<i style="background:linear-gradient(90deg,${c[0]} 50%,${c[2]} 50%);border-color:${c[1]}"></i>`; b.onclick = () => dye(k); return b; }));
+  mark();
+</script>
+<script src="js/home/hands.js"></script>
+<script src="js/home/props.js"></script>
+<script src="js/home/engine.js"></script>
 </body>
 </html>
