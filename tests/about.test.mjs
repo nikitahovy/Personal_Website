@@ -34,3 +34,10 @@ test('every picture has a description, and no photo carries location data', () =
     for (let i = 12; i < b.length - 8;) { const n = b.readUInt32LE(i + 4), id = b.toString('latin1', i, i + 4); assert.ok(id !== 'EXIF' && id !== 'XMP ', `${f} has ${id} data`); i += 8 + n + (n & 1); }
   }
 });
+
+test('the pool draws every fish and lane rope it moves', () => {
+  const js = readFileSync(root + 'js/about/energy.js', 'utf8');
+  const fish = js.match(/const KOI = \[(.*?)\];/s)[1].split('{').length - 1, ropes = js.match(/dents = \[([^\]]*)\]/)[1].split(',').length;
+  assert.equal(Number(js.match(/uFish\[(\d+)\];/)[1]), fish); assert.match(js, new RegExp(`uFish: \\{ value: Array\\.from\\(\\{ length: ${fish} \\}`)); assert.ok(js.includes(`i<${fish};i++){ vec4 f=uFish[i]`));
+  assert.equal(Number(js.match(/uRope\[(\d+)\],/)[1]), ropes); assert.equal(js.split(`for(int i=0;i<${ropes};i++)`).length - 1, 2);
+});

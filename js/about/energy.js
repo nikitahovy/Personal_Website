@@ -89,7 +89,7 @@ const three = [pots, ...scene.children.filter(o => o !== pots)];
 /* ---------- energy ---------- */
 const U = { uRes: { value: new THREE.Vector2() }, uDpr: { value: 1 }, uT: { value: 0 }, uBox: { value: new THREE.Vector4(-9999, -9999, 1, 1) }, uPow: { value: 0 }, uBig: { value: 1 }, uS: { value: 1 }, uMouse: { value: new THREE.Vector3(-9999, -9999, 0) },
   uPot: { value: new THREE.Vector4() }, uEdge: { value: Array.from({ length: 28 }, () => new THREE.Vector2()) }, uAmax: { value: 0 }, uFall: { value: new THREE.Vector4() }, uFallX: { value: new THREE.Vector4() }, uDepth: { value: 0 }, uBack: { value: 0 }, uBar: { value: 0 },
-  uWater: { value: 0 }, uShore: { value: 0 }, uFire: { value: new THREE.Vector4() }, uDuck: { value: new THREE.Vector4(-9999, 0, 0, 1) }, uWake: { value: 0 }, uLane: { value: new THREE.Vector4(-9999, 0, 0, 1) }, uFish: { value: [0, 1].map(() => new THREE.Vector4(-9999, 0, 0, 1)) }, uPan: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(-9999, 0, 1, 1)) }, uCut: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uHot: { value: [0, 0, 0, 0] }, uCalm: { value: new THREE.Vector4(-9999, -9999, 1, 1) } };
+  uWater: { value: 0 }, uShore: { value: 0 }, uFire: { value: new THREE.Vector4() }, uDuck: { value: new THREE.Vector4(-9999, 0, 0, 1) }, uWake: { value: 0 }, uRope: { value: [0, 1, 2].map(() => new THREE.Vector4(-9999, 0, 0, 0)) }, uBob: { value: 50 }, uFish: { value: Array.from({ length: 9 }, () => new THREE.Vector4(-9999, 0, 0, 1)) }, uPan: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(-9999, 0, 1, 1)) }, uCut: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uHot: { value: [0, 0, 0, 0] }, uCalm: { value: new THREE.Vector4(-9999, -9999, 1, 1) } };
 const quad = new THREE.PlaneGeometry(2, 2);
 const HEAD = `precision highp float; uniform vec2 uRes; uniform float uDpr,uT; ${NOISE} vec4 over(vec4 a,vec4 b){ return a+b*(1.-a.a); } vec4 pm(vec3 c,float a){ return vec4(c*a,a); }`;
 /* fire, shared by the kiln and the experience blocks */
@@ -150,9 +150,9 @@ void main(){ vec2 p=vec2(gl_FragCoord.x,uRes.y*uDpr-gl_FragCoord.y)/uDpr; float 
   gl_FragDepth=0.; gl_FragColor=col; }` }));
 energy.frustumCulled = false; energy.renderOrder = 5; scene.add(energy);
 
-const CELL = `vec2 cell(vec2 p){ vec2 i=floor(p), f=fract(p); float a=9., b=9.; for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ vec2 g=vec2(x,y), o=vec2(h21(i+g),h21(i+g+57.)); o=.5+.42*sin(uT*.9+6.2831*o); float d=length(g+o-f); if(d<a){ b=a; a=d; } else if(d<b) b=d; } return vec2(a,b); }`;
+const CELL = `vec2 cell(vec2 p){ vec2 i=floor(p), f=fract(p); float a=9., b=9.; for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ vec2 g=vec2(x,y), o=vec2(h21(i+g),h21(i+g+57.)); o=.5+.42*sin(uT*.9+6.2831*o); g+=o-f; float d=dot(g,g); if(d<a){ b=a; a=d; } else if(d<b) b=d; } return sqrt(vec2(a,b)); }`;
 /* things in the pool, all seen from above and facing +x; each returns colour + coverage */
-const TOYS = `
+const TOYS = `uniform float uBob;
 float ell(vec2 p,vec2 r){ float k=length(p/r); return k*(k-1.)/max(length(p/(r*r)),1e-4); }
 vec2 turn(vec2 p,float a){ float c=cos(a), s=sin(a); return vec2(c*p.x+s*p.y,-s*p.x+c*p.y); }
 float px(float d,float s){ return smoothstep(.7,-.7,d*s); }
@@ -168,30 +168,38 @@ vec4 duck(vec2 w,float s,float a){ vec2 p=turn(w,a)/s, L=turn(vec2(-.62,-.78),a)
 vec4 fish(vec2 w,float s,float a,float id){ vec2 p=turn(w,a)/s; float lw=2.4/s; p.y+=.17*sin(p.x*2.7+uT*6.5+id*2.)*smoothstep(.9,-1.4,p.x); float x=clamp((p.x+.95)/1.95,0.,1.);
   float bw=.30*sqrt(max(1.-pow(abs(x-.62)/(x>.62?.38:.62),2.),0.))+.035*(1.-x); float bd=max(abs(p.y)-bw,abs(p.x-.02)-.98)*.8; vec2 t=p+vec2(.92,0.); float tail=max(max(t.x-.05,-t.x-.52+.9*abs(abs(t.y)-.22)),abs(t.y)-(-t.x*.62+.05));
   vec2 f=vec2(p.x-.30,abs(p.y)-.30); f=turn(f,2.35); float fin=ell(f-vec2(.12,0.),vec2(.21,.085)); float d=min(bd,min(tail,fin)); vec4 c=vec4(INKC,1.)*px(d-lw,s);
-  vec3 cream=vec3(1.,.95,.84), koi=vec3(.98,.40,.12); c.rgb=mix(c.rgb,mix(cream,koi,.35),px(min(tail,fin),s)); vec3 b=mix(cream,koi,step(.50-id*.10,vn(vec2(p.x*2.4+id*9.,p.y*2.2+4.)))); b=mix(b,b*vec3(.74,.62,.60),px(.10-p.y,s)*.8); c.rgb=mix(c.rgb,b,px(bd,s));
+  vec3 cream=vec3(1.,.95,.84), koi=vec3(.98,.40,.12); c.rgb=mix(c.rgb,mix(cream,koi,.35),px(min(tail,fin),s)); if(mod(id,3.)>1.5) koi=vec3(1.,.70,.18); vec3 b=mix(cream,koi,step(.36+.20*fract(id*.37+.7),vn(vec2(p.x*2.4+id*9.,p.y*2.2+4.)))); if(mod(id,4.)>2.5) b=mix(b,vec3(.10,.12,.11),step(.62,vn(vec2(p.x*3.+id*5.,p.y*2.6+9.)))); b=mix(b,b*vec3(.74,.62,.60),px(.10-p.y,s)*.8); c.rgb=mix(c.rgb,b,px(bd,s));
   c.rgb=mix(c.rgb,INKC,px(max(abs(p.y)-lw*.35,abs(p.x-.02)-.30),s)*.55); c.rgb=mix(c.rgb,INKC,px(length(vec2(p.x-.74,abs(p.y)-.13))-.045,s)); return c; }
-vec4 lane(vec2 w,float s,float a){ vec2 p=turn(w,a)/s, L=turn(vec2(-.62,-.78),a); float lw=2.8/s; p.y+=.22*sin(p.x*.62+uT*.8); float n=7., cw=.62; float i=clamp(floor(p.x/cw+n*.5),0.,n-1.); vec2 q=vec2(p.x-(i-n*.5+.5)*cw,p.y);
-  float over_=max(abs(p.x)-n*cw*.5,0.); float cable=max(abs(p.y+.16*sin(p.x*3.6+uT*1.2)*min(over_,1.))-.045,abs(p.x)-n*cw*.5-.95-.25*sin(a+sign(p.x))); 
-  vec2 b=abs(q)-vec2(.255,.40)+.11; float bd=length(max(b,0.))+min(max(b.x,b.y),0.)-.11; vec4 c=vec4(INKC,1.)*px(min(bd,cable)-lw,s); c.rgb=mix(c.rgb,vec3(.86,.90,.80),px(cable,s));
-  float m=mod(i,4.); vec3 k=m<2.?vec3(.90,.20,.13):vec3(1.,.95,.84); vec3 f=mix(k*vec3(.66,.58,.60),k,px(-(q.y*L.y+.10)*sign(L.y)*sign(L.y),s)); f=mix(f,mix(k,vec3(1.),.65),px(max(abs(q.y-L.y*.20)-.045,abs(q.x)-.16),s)); f=mix(f,INKC,px(abs(abs(q.x)-.10)-lw*.22,s)*.45); c.rgb=mix(c.rgb,f,px(bd,s)); return c; }
+/* a lane rope: r = height on screen, phase, where the cursor dents it, how far. uBob is the size of a float */
+/* bend: the rope at x as height, slope, change of slope, and length along it, so the floats keep their spacing through the bends */
+vec4 bend(float x,vec4 r){ const float a=.3515, b=.3189; float k=.370/uBob, l=.938/uBob; vec2 w=vec2(x*k+uT*.55+r.y,x*l-uT*.8+r.y*1.7), S=sin(w), C=cos(w); float z=x-r.z, e=r.w*exp(-z*z/9000.);
+  return vec4(r.x+uBob*(.95*S.x+.34*S.y)+e, a*C.x+b*C.y-e*z/4500., -a*k*S.x-b*l*S.y+e*(z*z/4500.-1.)/4500., x*(1.+(a*a+b*b)*.25)+a*a*S.x*C.x/(4.*k)+b*b*S.y*C.y/(4.*l)+a*b*.5*((S.x*C.y+C.x*S.y)/(k+l)+(S.y*C.x-C.y*S.x)/(l-k))); }
+/* nearest float: q = place inside it, its direction, cable distance, float number. False when the rope is not here */
+bool ropeAt(vec2 p,vec4 r,out vec2 q,out vec2 dir,out float cable,out float i){ float s=uBob; if(abs(p.y-r.x)>s*2.1+abs(r.w)) return false; vec4 g=bend(p.x,r); float d=p.y-g.x; if(abs(d)>s*.9) return false;
+  float k=1.+g.y*g.y, xf=p.x+g.y*d/k, cw=.62*s; cable=abs(d)/sqrt(k)/s-.05; g=bend(xf,r); i=floor(g.w/cw); float dx=((i+.5)*cw-g.w)/sqrt(1.+g.y*g.y); dir=normalize(vec2(1.,g.y+g.z*dx)); vec2 w=p-vec2(xf+dx,g.x+dx*(g.y+.5*g.z*dx)); q=vec2(dot(dir,w),dir.x*w.y-dir.y*w.x)/s; return true; }
+float floatD(vec2 q){ vec2 b=abs(q)-vec2(.255,.40)+.11; return length(max(b,0.))+min(max(b.x,b.y),0.)-.11; }
+float ropeShade(vec2 p,vec4 r){ vec2 q,dir; float cable,i; return ropeAt(p,r,q,dir,cable,i)?px(min(floatD(q),cable)-2.8/uBob,uBob):0.; }
+vec4 rope(vec2 p,vec4 r,float id){ vec2 q,dir; float cable,i,s=uBob,lw=2.8/s; if(!ropeAt(p,r,q,dir,cable,i)) return vec4(0.); float bd=floatD(q); if(min(bd,cable)>lw*1.6) return vec4(0.);
+  const vec2 sun=vec2(-.62,-.78); float up=dir.x*sun.y-dir.y*sun.x; vec4 c=vec4(INKC,1.)*px(min(bd,cable)-lw,s); c.rgb=mix(c.rgb,vec3(.86,.90,.80),px(cable,s));
+  float n=mod(i,id==1.?6.:4.); vec3 f0=id==1.?(n<3.?vec3(1.,.74,.16):vec3(.17,.18,.16)):(n<2.?vec3(.90,.20,.13):vec3(1.,.95,.84)); vec3 f=mix(f0*vec3(.66,.58,.60),f0,px(-(q.y*up+.10),s)); f=mix(f,mix(f0,vec3(1.),.65),px(max(abs(q.y-up*.20)-.045,abs(q.x)-.16),s)); f=mix(f,INKC,px(abs(abs(q.x)-.10)-lw*.22,s)*.45); c.rgb=mix(c.rgb,f,px(bd,s)); return c; }
 `;
 /* water you dive into */
 const over = new THREE.Scene(), flatCam = new THREE.Camera();
 const wet = new THREE.Mesh(quad, new THREE.ShaderMaterial({ uniforms: U, transparent: true, premultipliedAlpha: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, depthTest: false, depthWrite: false,
   vertexShader: 'void main(){ gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: `${HEAD} ${FIRE}
-uniform float uWater,uShore,uWake; uniform vec4 uCalm,uBox,uFire,uDuck,uLane,uFish[2]; ${TOYS}
+uniform float uWater,uShore,uWake; uniform vec4 uCalm,uBox,uFire,uDuck,uRope[3],uFish[9]; ${TOYS}
 ${CELL}
 void main(){ vec2 p=vec2(gl_FragCoord.x,uRes.y*uDpr-gl_FragCoord.y)/uDpr; vec4 col=vec4(0.);
   if(uWater>.001){ float shore=uShore+sin(p.x/170.+uT*.9)*16.+sin(p.x/67.-uT*1.4)*6.+(vn(vec2(p.x/40.,uT))-.5)*14.; float d=shore-p.y;
     if(d>-5.){ vec2 cq=max(abs(p-uCalm.xy)-uCalm.zw,0.); float loud=smoothstep(10.,190.,length(cq)); vec2 q=vec2(p.x,p.y-uShore)/(235.*clamp(uRes.x/900.,.62,1.)); q+=(vec2(vn(q*1.7+uT*.25),vn(q*1.7+9.-uT*.2))-.5)*.75; vec2 c=cell(q); float w=c.y-c.x, th=.05+.05*vn(q*3.);
       vec3 base=mix(vec3(.022,.27,.25),vec3(.03,.40,.36),smoothstep(-.1,1.1,(uShore-p.y)/uRes.y)); base=mix(base,vec3(.016,.205,.195),step(.50,c.x));
       base=mix(base,vec3(.016,.205,.195),(1.-loud)*.75); vec2 sh=vec2(16.,24.); float fa=0.;
-      for(int i=0;i<2;i++){ vec4 f=uFish[i]; vec2 v=p-f.xy; if(dot(v,v)<f.w*f.w*6.+3000.){ base=mix(base,vec3(.012,.15,.145),fish(v-sh,f.w,f.z,float(i)).a*.75); vec4 k=fish(v,f.w,f.z,float(i)); base=mix(base,mix(k.rgb,vec3(.03,.36,.33),.16),k.a); fa=max(fa,k.a); } }
-      { vec2 v=p-uDuck.xy-sh*.9; if(dot(v,v)<uDuck.w*uDuck.w*4.) base=mix(base,vec3(.012,.15,.145),px(duckBody(turn(v,uDuck.z)/uDuck.w),uDuck.w)*.8); v=p-uLane.xy-sh*.8; if(dot(v,v)<uLane.w*uLane.w*16.) base=mix(base,vec3(.012,.15,.145),lane(v,uLane.w,uLane.z).a*.8); }
-      base=mix(base,mix(vec3(.02,.29,.27),vec3(.10,.58,.50),loud),(1.-smoothstep(th,th+.012,w))*(1.-.65*fa)); base=mix(base,vec3(.55,.95,.84),(1.-smoothstep(th*.28,th*.28+.012,w))*step(.55,vn(q*2.+5.))*loud);
-       { /* rings spreading from the duck, then the duck and the lane line */
-        vec2 v=p-uDuck.xy; float s=uDuck.w, rr=length(v); if(rr<s*4.6){ float bd=ell(turn(v,uDuck.z)+vec2(.08*s,0.),vec2(1.12,.80)*s); float ph=fract(uT*.42), k=0.; for(float j=0.;j<3.;j++){ float f=fract(ph+j/3.); float at=6.+f*s*(1.9+uWake); k=max(k,(1.-smoothstep(1.2,2.4,abs(bd-at-2.5*sin(atan(v.y,v.x)*4.+j+uT*.6))-1.6*(1.-f)))*(1.-f)*step(.34,vn(v/26.+j*7.))); } base=mix(base,vec3(.62,.97,.87),k*.9); vec4 c=duck(v,s,uDuck.z); base=mix(base,c.rgb,c.a); }
-        v=p-uLane.xy; s=uLane.w; if(dot(v,v)<s*s*16.){ vec4 g0=lane(v,s,uLane.z); base=mix(base,g0.rgb,g0.a); } }
+      for(int i=0;i<9;i++){ vec4 f=uFish[i]; vec2 v=p-f.xy; float R=f.w*f.w*2.9; if(dot(v-sh,v-sh)<R) base=mix(base,vec3(.012,.15,.145),fish(v-sh,f.w,f.z,float(i)).a*.75); if(dot(v,v)<R){ vec4 k=fish(v,f.w,f.z,float(i)); base=mix(base,mix(k.rgb,vec3(.03,.36,.33),.16),k.a); fa=max(fa,k.a); } }
+      { vec2 v=p-uDuck.xy-sh*.9; if(dot(v,v)<uDuck.w*uDuck.w*4.) base=mix(base,vec3(.012,.15,.145),px(duckBody(turn(v,uDuck.z)/uDuck.w),uDuck.w)*.8); for(int i=0;i<3;i++) base=mix(base,vec3(.012,.15,.145),ropeShade(p-sh*.9,uRope[i])*.8); }
+      base=mix(base,mix(vec3(.02,.29,.27),vec3(.10,.58,.50),loud),(1.-smoothstep(th,th+.012,w))*(1.-.65*fa)); if(w<th*.28+.012) base=mix(base,vec3(.55,.95,.84),(1.-smoothstep(th*.28,th*.28+.012,w))*step(.55,vn(q*2.+5.))*loud);
+       { /* rings spreading from the duck, then the lane ropes and the duck */
+        for(int i=0;i<3;i++){ vec4 g0=rope(p,uRope[i],float(i)); base=mix(base,g0.rgb,g0.a); }
+        vec2 v=p-uDuck.xy; float s=uDuck.w, rr=length(v); if(rr<s*4.6){ float bd=ell(turn(v,uDuck.z)+vec2(.08*s,0.),vec2(1.12,.80)*s); float ph=fract(uT*.42), k=0.; for(float j=0.;j<3.;j++){ float f=fract(ph+j/3.); float at=6.+f*s*(1.9+uWake); k=max(k,(1.-smoothstep(1.2,2.4,abs(bd-at-2.5*sin(atan(v.y,v.x)*4.+j+uT*.6))-1.6*(1.-f)))*(1.-f)*step(.34,vn(v/26.+j*7.))); } base=mix(base,vec3(.62,.97,.87),k*.9); vec4 c=duck(v,s,uDuck.z); base=mix(base,c.rgb,c.a); } }
       base=mix(vec3(.80,1.,.94),base,smoothstep(9.,11.,d+5.*vn(p/9.))); float a=smoothstep(-.5,.5,d); base=mix(vec3(.008,.045,.035),base,a); col=pm(base,smoothstep(-5.,-4.,d)*uWater); } }
   if(uFire.x>.01){ float loud=smoothstep(0.,150.,length(max(abs(p-uCalm.xy)-uCalm.zw,0.))); vec4 f=flames(p,uRes.y*1.02,uRes.y*.30*min(uFire.x,1.)*mix(.35,1.,loud),clamp(uRes.x*.09,60.,130.),9.); col=over(f*loud,col); }
   gl_FragColor=col; }` }));
@@ -237,14 +245,25 @@ me.addEventListener('blackflash', () => { if (target === me.firstElementChild) p
 /* the duck floats on a loose spring; the cursor or a tap shoves it */
 const toy = { x: 0, y: 0, vx: 0, vy: 0, a: 2.5, va: 0, wake: 0 };
 addEventListener('pointerdown', e => { const d = U.uDuck.value, dx = d.x - e.clientX, dy = d.y - e.clientY, l = Math.hypot(dx, dy) || 1; if (U.uWater.value && l < d.w * 2.2) { toy.vx += dx / l * 420; toy.vy += dy / l * 420; toy.va += (Math.random() - .5) * 9; toy.wake = 1.6; } });
+/* v: crosses the pool at this speed. x, y are parts of the page width and of the section height; big: left out on phones */
+const KOI = [{ x: .73, sx: .5, y: .55, rx: .20, ry: .08, w: .23, p: 0, s: 44 }, { x: .30, sx: .4, y: .27, rx: .17, ry: .06, w: .19, p: 2.6, s: 40 }, { v: 44, x: .10, y: .06, s: 46 }, { v: 48, x: .24, y: .14, s: 36 }, { v: 41, x: .02, y: .19, s: 40, big: 1 }, { v: -38, x: .62, y: .30, s: 42 }, { v: -42, x: .80, y: .22, s: 34, big: 1 }, { v: 36, x: .60, y: .10, s: 38, big: 1 }, { v: -46, x: .30, y: .01, s: 44 }];
+const shy = KOI.map(() => ({ x: 0, y: 0, vx: 0, vy: 0, a: null })), dents = [0, 1, 2].map(() => ({ x: 0, a: 0, v: 0 }));
 function swimmers(dt, t, small, calm) {
   const r = swimEl.getBoundingClientRect(), D = small ? 40 : clamp(W * .044, 48, 66), hx = W * (small ? .70 : .66), hy = r.top + r.height * (small ? .27 : .40);
   if (!calm) { const dx = hx + toy.x - mouse.x, dy = hy + toy.y - mouse.y, l = Math.hypot(dx, dy) || 1, push = mouse.on * Math.max(0, 1 - l / (D * 2.6)) * 900;
     toy.vx += (dx / l * push - toy.x * 1.1 - toy.vx * 1.3) * dt; toy.vy += (dy / l * push - toy.y * 1.1 - toy.vy * 1.3) * dt; toy.va += (push * .004 * Math.sign(dx * .3 - dy) - toy.va * 1.1) * dt; toy.x += toy.vx * dt; toy.y += toy.vy * dt; toy.a += (toy.va + .10 * Math.sin(t * .31)) * dt; toy.wake = Math.max(0, Math.max(toy.wake - dt * .8, Math.min(1.4, Math.hypot(toy.vx, toy.vy) / 160))); }
   toy.x = clamp(toy.x, D * 1.4 - hx, W - D * 1.4 - hx); toy.y = clamp(toy.y, -r.height * .22, r.height * .22); U.uWake.value = toy.wake;
   U.uDuck.value.set(hx + toy.x + Math.sin(t * .53) * 12, hy + toy.y + Math.cos(t * .41) * 10, toy.a + Math.sin(t * .9) * .10, D);
-  U.uLane.value.set(W * (small ? .56 : .84) + Math.sin(t * .27) * 10, r.top + r.height * (small ? .79 : .70) + Math.cos(t * .33) * 12, -.5 + Math.sin(t * .19) * .16, small ? 31 : clamp(W * .032, 36, 48));
-  U.uFish.value.forEach((f, i) => { const w = .23 + i * .05, at = u => [W * ((small ? .5 : .73) + (small ? .30 : .20) * Math.cos(u * w + i * 2.6)), r.top + r.height * ((small ? .66 : .58) + (small ? .09 : .17) * Math.sin(u * w * 2 + i * 1.1))], a = at(t), b = at(t + .08); f.set(a[0], a[1], Math.atan2(b[1] - a[1], b[0] - a[0]), (small ? 29 : 44) - i * 7); });
+  /* lane ropes under the text; the cursor pushes them and they bob back */
+  const B = U.uBob.value = Math.min(small ? 36 : clamp(W * .037, 38, 58), r.height * .046);
+  U.uRope.value.forEach((o, i) => { const d = dents[i], y = r.top + r.height * (.675 + i * .118), at = y + B * (.95 * Math.sin(mouse.x * .37 / B + t * .55 + o.y) + .34 * Math.sin(mouse.x * .938 / B - t * .8 + o.y * 1.7)) - mouse.y, near = calm ? 0 : mouse.on * Math.exp(-at * at / 5000);
+    d.v += ((at < 0 ? -34 : 34) * near - d.a) * 46 * dt - d.v * 4.5 * dt; d.a += d.v * dt; if (near > .05) d.x = Math.abs(d.x - mouse.x) > 260 ? mouse.x : mix(d.x, mouse.x, 1 - Math.exp(-dt * 9)); o.set(y, i * .55, d.x, d.a); });
+  /* koi: most cross the pool above the text, a few circle; all of them dart away from the cursor */
+  const M = 130; KOI.forEach((k, i) => { const f = U.uFish.value[i], e = shy[i], sz = small ? k.s * .66 : k.s; if (small && k.big) { f.x = -9999; return; }
+    const at = u => k.v ? [((((u * k.v * (small ? .7 : 1) + k.x * (W + 2 * M)) % (W + 2 * M)) + W + 2 * M) % (W + 2 * M)) - M, r.top + r.height * k.y + Math.sin(u * .5 + i * 2) * 22] : [W * ((small ? k.sx ?? k.x : k.x) + (small ? .28 : k.rx) * Math.cos(u * k.w + k.p)), r.top + r.height * (k.y + k.ry * Math.sin(u * k.w * 2 + k.p * .42))];
+    const a = at(t), b = at(t + .05), gx = a[0] + e.x - mouse.x, gy = a[1] + e.y - mouse.y, l = Math.hypot(gx, gy) || 1, go = calm ? 0 : mouse.on * Math.max(0, 1 - l / 170) * 1500, px = k.v ? k.v * (small ? .7 : 1) : (b[0] - a[0]) / .05;
+    e.vx += (gx / l * go - e.x * 1.6 - e.vx * 2.2) * dt; e.vy += (gy / l * go - e.y * 1.6 - e.vy * 2.2) * dt; e.x += e.vx * dt; e.y += e.vy * dt;
+    const to = Math.atan2((b[1] - a[1]) / .05 + e.vy, px + e.vx); e.a = e.a === null || calm ? to : e.a + (((to - e.a + Math.PI * 3) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI) * Math.min(1, dt * 6); f.set(a[0] + e.x, a[1] + e.y, e.a, sz); });
 }
 
 const v3 = new THREE.Vector3(), project = (y, r = 0) => { v3.set(r, y, 0).project(cam); return [(v3.x * .5 + .5) * W, (.5 - v3.y * .5) * H, v3.z]; };
