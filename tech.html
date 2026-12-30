@@ -1,256 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tech — Nikita Hovyadinov</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/tech.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects by Nikita Hovyadinov</title>
+<meta name="description" content="Software projects by Nikita Hovyadinov, laid out as a trail map. Every peak is a project you can take apart and play with.">
+<meta name="theme-color" content="#0b2a0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/projects.css">
+<noscript><style>#gl,#flags,.profile,.all{display:none}.start{height:auto}.intro{position:static;height:auto;padding-top:9rem}</style></noscript>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
-<body class="tech-theme tech-page">
-    <canvas id="matrix-canvas"></canvas>
-    <div class="grid-bg"></div>
-    <div class="scanline-overlay"></div>
-    <div class="crt-vignette"></div>
+<body>
+<a class="skip" href="#list">Skip to the list of projects</a>
+<canvas id="gl" aria-hidden="true"></canvas>
 
-    <nav class="nav">
-        <a href="index.html" class="nav-logo">NH</a>
-        <div class="nav-links">
-            <a href="index.html" class="nav-link">Home</a>
-            <a href="about.html" class="nav-link">About</a>
-            <a href="photography.html" class="nav-link">Photography</a>
-            <a href="tech.html" class="nav-link active">Tech</a>
-            <a href="contact.html" class="nav-link">Contact</a>
-        </div>
-        <button class="nav-toggle" aria-label="Toggle menu">
-            <span></span><span></span><span></span>
-        </button>
-    </nav>
+<header class="bar">
+  <a class="mark" href="index.html">Nikita Hovyadinov</a>
+  <nav aria-label="Main"><a href="about.html">About</a><a href="#main" aria-current="page">Projects</a><a href="photography.html">Photos</a><a href="index.html#touch">Contact</a></nav>
+</header>
+<div id="flags"></div>
 
-    <main>
-        <section class="page-header">
-            <div class="container">
-                <h1 class="page-title glitch" data-text="Projects">Projects</h1>
-                <p class="page-subtitle">Things I've built, broken, and rebuilt.</p>
-            </div>
-        </section>
+<main id="main">
+  <section class="start" id="start">
+    <div class="intro">
+      <h1>Things I’ve built</h1>
+      <p>Every peak on this map is one of my projects. Follow the trail to see how each one is built, then try it yourself.</p>
+      <p class="links"><a class="btn" href="#game-engine">Start the trail</a><a class="btn alt" href="#list">See the full list</a></p>
+    </div>
+  </section>
+  <div id="peaks"></div>
+  <section class="all" id="all"><div class="stick"><h2>The whole map</h2></div></section>
+  <section class="list" id="list">
+    <h2>All projects</h2>
+    <ul id="rows">
+      <li><a href="#game-engine"><b>Game Engine</b><span>A game engine I wrote from scratch in C++17, with its own physics, animation and sound.</span></a></li>
+      <li><a href="#fridge-fitness"><b>Fridge Fitness</b><span>Keeps track of the food in your fridge from barcodes and receipt photos, works out what will go bad first, and picks recipes that fit your nutrition and your WHOOP recovery.</span></a></li>
+      <li><a href="#second-brain"><b>Second Brain</b><span>A Mac app that remembers what you tell it and what you feed it, finds it again when you ask, and shows how your notes connect.</span></a></li>
+      <li><a href="#polyfollow"><b>PolyFollow</b><span>Follows the most consistently profitable Polymarket traders and spots when three or more take the same side.</span></a></li>
+      <li><a href="#neuralstat"><b>NeuralStat</b><span>Predicts NFL games with models trained on more than 2.3 million data points.</span></a></li>
+      <li><a href="#neema"><b>NEEMA</b><span>Turns my own Windows PCs into a small compute cluster run from a Mac app.</span></a></li>
+      <li><a href="#edgeagent"><b>EdgeAgent</b><span>Writes a ranked daily report on NBA and NFL games.</span></a></li>
+      <li><a href="#physics-damage"><b>Physics Damage Game</b><span>Two physics sandboxes about getting hit.</span></a></li>
+      <li><a href="#ml-pet"><b>ML Pet</b><span>A pet spider that learns while it’s alive.</span></a></li>
+      <li><a href="#wispr-flow"><b>Wispr Flow</b><span>Hold a key, talk, let go.</span></a></li>
+      <li><a href="#slopshield"><b>SlopShield</b><span>A browser extension that blurs pictures in your feeds that are probably AI-generated.</span></a></li>
+      <li><a href="#simulation-lab"><b>Simulation Lab</b><span>Eight simulations that run in the browser: a black hole, flocking birds, fluid, lightning, terrain, pendulums, particles and the Game of Life.</span></a></li>
+      <li><a href="#particle-cube"><b>Particle Cube</b><span>A 3D cube you hold with your hand through the webcam.</span></a></li>
+      <li><a href="#fitness-coach"><b>AI Fitness Coach</b><span>Watches you work out through a webcam, measures your joint angles and tells you how to fix your form.</span></a></li>
+      <li><a href="#legal-agents"><b>Legal Research Agents</b><span>Four AI agents that work through a legal research question together, check each other’s output and write up the citations.</span></a></li>
+      <li><a href="#regime-backtest"><b>Market Regimes</b><span>Tests a strategy that reads the market as risk on, neutral or risk off with a hidden Markov model.</span></a></li>
+      <li><a href="#latency-predictor"><b>Latency Predictor</b><span>Measures how long Polymarket takes to react after a soccer goal, and whether anything was still for sale at the old price by then.</span></a></li>
+      <li><a href="#ascii-video"><b>ASCII Video</b><span>Turns a webcam feed into live text in the terminal.</span></a></li>
+      <li><a href="#beli"><b>Beli MVP</b><span>Reviews for a single dish instead of the whole restaurant, so you know if that $18 burger is worth it.</span></a></li>
+      <li><a href="#roundx"><b>RoundX Social</b><span>Helps friends find a spot, decide together and keep score.</span></a></li>
+      <li><a href="#apply-engine"><b>Apply Engine</b><span>Give it a job description and it tailors my resume to one page, shows which keywords match and drafts the outreach.</span></a></li>
+      <li><a href="#job-finder"><b>Job Finder</b><span>Turns one master profile into a resume, match report and cover letter for a job, and drops any line it can’t trace back to something real.</span></a></li>
+      <li><a href="#sports-scraper"><b>Sports Scraper</b><span>Collects NBA, NFL and soccer stats every night and saves them to a database.</span></a></li>
+      <li><a href="#neetcode"><b>NeetCode</b><span>My solutions to coding interview problems.</span></a></li>
+      <li><a href="#this-website"><b>This Website</b><span>The site you’re on.</span></a></li>
+      <li><a href="#swimgpt"><b>SwimGPT</b><span>Ask about a swim season’s times in plain English and get the answer from the database.</span></a></li>
+      <li><a href="#song-bot"><b>Song Bot</b><span>Name an artist or a song and it gives you a short bio and similar songs to try.</span></a></li>
+      <li><a href="#word-game"><b>Word Game</b><span>A guessing game where an AI gives you hints that get easier the more you miss.</span></a></li>
+    </ul>
+    <p class="links end"><a class="btn" href="index.html#touch">Get in touch</a><a class="btn alt" href="#start">Back to the start</a></p>
+  </section>
+</main>
 
-        <section class="section projects">
-            <div class="container">
-                <div class="projects-grid">
+<nav class="profile" id="profile" aria-label="Projects on the trail"></nav>
 
-<article class="project-card reveal magnetic">
-                        <div class="project-number">01</div>
-                        <h3 class="project-title">PolyFollow</h3>
-                        <p class="project-desc">A real-time prediction-market trading bot that tracks top Polymarket traders, polling their activity concurrently every 8 seconds to detect consensus signals (3+ profitable traders on the same side within a 30-minute window). Each signal is validated through a hybrid LLM pipeline, mapped to its equivalent Kalshi market, and paper-traded with live mark-to-market P&L — surfaced through a Next.js dashboard and full CLI.</p>
-                        <div class="project-tags">
-                            <span>Python</span>
-                            <span>FastAPI</span>
-                            <span>Next.js</span>
-                            <span>Anthropic Claude</span>
-                            <span>Perplexity</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="btn btn-sm magnetic">View Project</a>
-                            <a href="#" class="btn btn-sm btn-outline magnetic">Source</a>
-                        </div>
-                    </article>
-
-<article class="project-card reveal magnetic">
-                        <div class="project-number">02</div>
-                        <h3 class="project-title">NeuralStat</h3>
-                        <p class="project-desc">AI-powered sports analytics platform delivering predictive insights for NFL games and players. Features an XGBoost/Logistic Regression ML engine achieving 80% accuracy on 2.3M+ data points, plus a natural language query system powered by Gemini AI that translates questions into executable SQL.</p>
-                        <div class="project-tags">
-                            <span>Python</span>
-                            <span>Flask</span>
-                            <span>Google Gemini</span>
-                            <span>XGBoost</span>
-                            <span>PostgreSQL</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="btn btn-sm magnetic">View Project</a>
-                            <a href="#" class="btn btn-sm btn-outline magnetic">Source</a>
-                        </div>
-                    </article>
-
-<article class="project-card reveal magnetic">
-                        <div class="project-number">03</div>
-                        <h3 class="project-title">Game Engine</h3>
-                        <p class="project-desc">A game engine built from scratch in C++17 with a fixed-timestep loop, AABB physics, tilemap, animation system, and procedural audio, plus a Rust/Bevy 3D extension implementing a Teardown-style destructible voxel sandbox. Features greedy meshing, raymarched voxel carving, and flood-fill debris disconnection across a ~1,460-chunk destructible town with rigid-body physics and a 48-material palette.</p>
-                        <div class="project-tags">
-                            <span>C++17</span>
-                            <span>SDL2</span>
-                            <span>OpenGL</span>
-                            <span>Rust</span>
-                            <span>Bevy</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="btn btn-sm magnetic">View Project</a>
-                            <a href="#" class="btn btn-sm btn-outline magnetic">Source</a>
-                        </div>
-                    </article>
-
-<article class="project-card reveal magnetic">
-                        <div class="project-number">04</div>
-                        <h3 class="project-title">EdgeAgent</h3>
-                        <p class="project-desc">A daily sports edge-report generator that ingests prediction-market lines, computes baseline projections with ELO/EPA models, and runs a multi-stage LLM pipeline (Haiku → Opus with schema-validated tool use) to rank betting edges. Exposes full reasoning trails for transparency and serves ranked reports through a FastAPI backend and Next.js dashboard.</p>
-                        <div class="project-tags">
-                            <span>Python</span>
-                            <span>FastAPI</span>
-                            <span>Anthropic Claude</span>
-                            <span>Next.js</span>
-                            <span>SQLAlchemy</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="btn btn-sm magnetic">View Project</a>
-                            <a href="#" class="btn btn-sm btn-outline magnetic">Source</a>
-                        </div>
-                    </article>
-
-<article class="project-card reveal magnetic">
-                        <div class="project-number">05</div>
-                        <h3 class="project-title">SecondBrain</h3>
-                        <p class="project-desc">A privacy-first, open-source personal knowledge agent that ingests scattered digital knowledge — PDFs, notes, bookmarks, and documents — builds a unified knowledge graph, and provides an intelligent chat interface for retrieving and connecting forgotten insights. Features hybrid retrieval combining vector search, graph traversal, and local LLM synthesis. Everything runs 100% locally.</p>
-                        <div class="project-tags">
-                            <span>Python</span>
-                            <span>FastAPI</span>
-                            <span>LanceDB</span>
-                            <span>Knowledge Graphs</span>
-                            <span>Local LLMs</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="btn btn-sm magnetic">View Project</a>
-                            <a href="#" class="btn btn-sm btn-outline magnetic">Source</a>
-                        </div>
-                    </article>
-
-<article class="project-card reveal magnetic">
-                        <div class="project-number">06</div>
-                        <h3 class="project-title">Team-Sync Messenger</h3>
-                        <p class="project-desc">A cross-platform Java messaging application built collaboratively using software engineering principles. Features a client-server architecture with a custom network protocol for real-time message delivery and robust data synchronization across multiple concurrent device sessions.</p>
-                        <div class="project-tags">
-                            <span>Java</span>
-                            <span>Networking</span>
-                            <span>Software Engineering</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="btn btn-sm magnetic">View Project</a>
-                            <a href="#" class="btn btn-sm btn-outline magnetic">Source</a>
-                        </div>
-                    </article>
-
-<article class="project-card reveal magnetic">
-                        <div class="project-number">07</div>
-                        <h3 class="project-title">Agentic Legal Research Pipeline</h3>
-                        <p class="project-desc">A fully autonomous 4-agent pipeline built with Google ADK to manage complex, multi-step legal research workflows without manual intervention. Features schema validation with Pydantic, REST API integration, and automated citation generation for comprehensive, factually accurate output.</p>
-                        <div class="project-tags">
-                            <span>Python</span>
-                            <span>Google ADK</span>
-                            <span>Gemini</span>
-                            <span>REST APIs</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="btn btn-sm magnetic">View Project</a>
-                            <a href="#" class="btn btn-sm btn-outline magnetic">Source</a>
-                        </div>
-                    </article>
-
-<article class="project-card reveal magnetic">
-                        <div class="project-number">08</div>
-                        <h3 class="project-title">Fridge Fitness</h3>
-                        <p class="project-desc">A cross-platform food-waste and nutrition app that tracks fridge inventory via manual entry, barcode scanning, and receipt OCR, then predicts shelf life and recommends recipes. Powered by a custom multi-objective ranking engine that balances spoilage urgency, nutrition fit, and recovery state pulled from WHOOP wearable data — shipped across both web and native Android.</p>
-                        <div class="project-tags">
-                            <span>Next.js</span>
-                            <span>TypeScript</span>
-                            <span>Kotlin</span>
-                            <span>Supabase</span>
-                            <span>Google Generative AI</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="btn btn-sm magnetic">View Project</a>
-                            <a href="#" class="btn btn-sm btn-outline magnetic">Source</a>
-                        </div>
-                    </article>
-
-<article class="project-card reveal magnetic">
-                        <div class="project-number">09</div>
-                        <h3 class="project-title">AI Fitness Coach</h3>
-                        <p class="project-desc">A workout application using advanced computer vision to provide real-time form correction. Uses a MediaPipe Pose model to map body landmarks into a skeletal framework, calculating joint angles with over 95% accuracy and providing on-screen corrective feedback for 5+ core exercises.</p>
-                        <div class="project-tags">
-                            <span>Python</span>
-                            <span>Computer Vision</span>
-                            <span>MediaPipe</span>
-                            <span>AI/ML</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="btn btn-sm magnetic">View Project</a>
-                            <a href="#" class="btn btn-sm btn-outline magnetic">Source</a>
-                        </div>
-                    </article>
-
-<article class="project-card reveal magnetic">
-                        <div class="project-number">10</div>
-                        <h3 class="project-title">Physics Damage Game</h3>
-                        <p class="project-desc">A physics-based damage simulation with a hand-written physics engine — no external physics libraries. A raycast hit damages an NPC's internal systems (organs, bones, limbs), which feeds back into an active-ragdoll balance controller: damaged limbs buckle, blood loss saps strength, and death collapses the body into ragdoll. Combines custom collision geometry, damage propagation, and a blood-drip system.</p>
-                        <div class="project-tags">
-                            <span>Python</span>
-                            <span>raylib</span>
-                            <span>Physics Simulation</span>
-                            <span>3D Math</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="btn btn-sm magnetic">View Project</a>
-                            <a href="#" class="btn btn-sm btn-outline magnetic">Source</a>
-                        </div>
-                    </article>
-
-<article class="project-card reveal magnetic">
-                        <div class="project-number">11</div>
-                        <h3 class="project-title">Hand Tracking Particle Cube</h3>
-                        <p class="project-desc">A web-based hand tracking app using MediaPipe that renders a 3D wireframe cube controlled by hand gestures. Pinch to resize, rotate by tilting your hand — with 100 water-like particles inside that respond to gravity, bounce off walls, and compress when the cube shrinks. Built with Next.js and Canvas 2D.</p>
-                        <div class="project-tags">
-                            <span>Next.js</span>
-                            <span>TypeScript</span>
-                            <span>MediaPipe</span>
-                            <span>Computer Vision</span>
-                            <span>Canvas API</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="btn btn-sm magnetic">View Project</a>
-                            <a href="#" class="btn btn-sm btn-outline magnetic">Source</a>
-                        </div>
-                    </article>
-</div>
-        </section>
-
-        <section class="section tech-stack">
-            <div class="container">
-                <h2 class="section-title reveal">Tech Stack</h2>
-                <div class="stack-marquee">
-                    <div class="stack-track">
-                        <span>Python</span><span>C/C++</span><span>Rust</span><span>Java</span><span>TypeScript</span><span>JavaScript</span><span>SQL</span><span>R</span><span>Linux</span><span>Docker</span><span>CI/CD</span><span>Git</span><span>FastAPI</span><span>Flask</span><span>PostgreSQL</span><span>MongoDB</span><span>REST APIs</span><span>XGBoost</span><span>Scikit-learn</span>
-                        <span>Python</span><span>C/C++</span><span>Rust</span><span>Java</span><span>TypeScript</span><span>JavaScript</span><span>SQL</span><span>R</span><span>Linux</span><span>Docker</span><span>CI/CD</span><span>Git</span><span>FastAPI</span><span>Flask</span><span>PostgreSQL</span><span>MongoDB</span><span>REST APIs</span><span>XGBoost</span><span>Scikit-learn</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Nikita Hovyadinov. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <div class="cursor-dot"></div>
-    <div class="cursor-outline"></div>
-
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <script src="js/matrix.js"></script>
-    <script src="js/main.js"></script>
+<dialog class="side" id="side" aria-labelledby="sidename">
+  <div class="stage" id="sidestage"></div>
+  <button class="btn small" id="close" type="button">Back to the map</button>
+  <div class="tabs" id="tabs"><button type="button" data-to="look">Overview</button><button type="button" data-to="parts">How it’s built</button><button type="button" data-to="play">Demo</button></div>
+</dialog>
+<script type="module" src="js/projects/main.js" onerror="document.documentElement.classList.add('nogl')"></script>
 </body>
 </html>
