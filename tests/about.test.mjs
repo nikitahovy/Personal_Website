@@ -23,7 +23,7 @@ test('every #link on the About page has a matching section', () => {
 
 test('the About page scripts have no syntax errors', () => {
   const scripts = local.filter(r => r.endsWith('.js'));
-  assert.equal(scripts.length, 2);
+  assert.equal(scripts.length, 3);
   for (const r of scripts) execFileSync(process.execPath, ['--check', '--input-type=module'], { input: readFileSync(root + r) });
 });
 

@@ -89,7 +89,7 @@ const three = [pots, ...scene.children.filter(o => o !== pots)];
 /* ---------- energy ---------- */
 const U = { uRes: { value: new THREE.Vector2() }, uDpr: { value: 1 }, uT: { value: 0 }, uBox: { value: new THREE.Vector4(-9999, -9999, 1, 1) }, uPow: { value: 0 }, uBig: { value: 1 }, uS: { value: 1 }, uMouse: { value: new THREE.Vector3(-9999, -9999, 0) },
   uPot: { value: new THREE.Vector4() }, uEdge: { value: Array.from({ length: 28 }, () => new THREE.Vector2()) }, uAmax: { value: 0 }, uFall: { value: new THREE.Vector4() }, uFallX: { value: new THREE.Vector4() }, uDepth: { value: 0 }, uBack: { value: 0 }, uBar: { value: 0 },
-  uWater: { value: 0 }, uShore: { value: 0 }, uFlash: { value: new THREE.Vector4(0, 0, 0, 0) }, uFire: { value: new THREE.Vector4() }, uDuck: { value: new THREE.Vector4(-9999, 0, 0, 1) }, uWake: { value: 0 }, uLane: { value: new THREE.Vector4(-9999, 0, 0, 1) }, uFish: { value: [0, 1].map(() => new THREE.Vector4(-9999, 0, 0, 1)) }, uPan: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(-9999, 0, 1, 1)) }, uCut: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uHot: { value: [0, 0, 0, 0] }, uCalm: { value: new THREE.Vector4(-9999, -9999, 1, 1) } };
+  uWater: { value: 0 }, uShore: { value: 0 }, uFire: { value: new THREE.Vector4() }, uDuck: { value: new THREE.Vector4(-9999, 0, 0, 1) }, uWake: { value: 0 }, uLane: { value: new THREE.Vector4(-9999, 0, 0, 1) }, uFish: { value: [0, 1].map(() => new THREE.Vector4(-9999, 0, 0, 1)) }, uPan: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(-9999, 0, 1, 1)) }, uCut: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uHot: { value: [0, 0, 0, 0] }, uCalm: { value: new THREE.Vector4(-9999, -9999, 1, 1) } };
 const quad = new THREE.PlaneGeometry(2, 2);
 const HEAD = `precision highp float; uniform vec2 uRes; uniform float uDpr,uT; ${NOISE} vec4 over(vec4 a,vec4 b){ return a+b*(1.-a.a); } vec4 pm(vec3 c,float a){ return vec4(c*a,a); }`;
 /* fire, shared by the kiln and the experience blocks */
@@ -175,12 +175,11 @@ vec4 lane(vec2 w,float s,float a){ vec2 p=turn(w,a)/s, L=turn(vec2(-.62,-.78),a)
   vec2 b=abs(q)-vec2(.255,.40)+.11; float bd=length(max(b,0.))+min(max(b.x,b.y),0.)-.11; vec4 c=vec4(INKC,1.)*px(min(bd,cable)-lw,s); c.rgb=mix(c.rgb,vec3(.86,.90,.80),px(cable,s));
   float m=mod(i,4.); vec3 k=m<2.?vec3(.90,.20,.13):vec3(1.,.95,.84); vec3 f=mix(k*vec3(.66,.58,.60),k,px(-(q.y*L.y+.10)*sign(L.y)*sign(L.y),s)); f=mix(f,mix(k,vec3(1.),.65),px(max(abs(q.y-L.y*.20)-.045,abs(q.x)-.16),s)); f=mix(f,INKC,px(abs(abs(q.x)-.10)-lw*.22,s)*.45); c.rgb=mix(c.rgb,f,px(bd,s)); return c; }
 `;
-/* water you dive into, and the click flash */
+/* water you dive into */
 const over = new THREE.Scene(), flatCam = new THREE.Camera();
 const wet = new THREE.Mesh(quad, new THREE.ShaderMaterial({ uniforms: U, transparent: true, premultipliedAlpha: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, depthTest: false, depthWrite: false,
   vertexShader: 'void main(){ gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: `${HEAD} ${FIRE}
-uniform float uWater,uShore,uWake; uniform vec4 uFlash,uCalm,uBox,uFire,uDuck,uLane,uFish[2]; ${TOYS}
-float zig(float x,float s){ float i=floor(x); return mix(h21(vec2(i,s)),h21(vec2(i+1.,s)),fract(x)); }
+uniform float uWater,uShore,uWake; uniform vec4 uCalm,uBox,uFire,uDuck,uLane,uFish[2]; ${TOYS}
 ${CELL}
 void main(){ vec2 p=vec2(gl_FragCoord.x,uRes.y*uDpr-gl_FragCoord.y)/uDpr; vec4 col=vec4(0.);
   if(uWater>.001){ float shore=uShore+sin(p.x/170.+uT*.9)*16.+sin(p.x/67.-uT*1.4)*6.+(vn(vec2(p.x/40.,uT))-.5)*14.; float d=shore-p.y;
@@ -194,12 +193,6 @@ void main(){ vec2 p=vec2(gl_FragCoord.x,uRes.y*uDpr-gl_FragCoord.y)/uDpr; vec4 c
         vec2 v=p-uDuck.xy; float s=uDuck.w, rr=length(v); if(rr<s*4.6){ float bd=ell(turn(v,uDuck.z)+vec2(.08*s,0.),vec2(1.12,.80)*s); float ph=fract(uT*.42), k=0.; for(float j=0.;j<3.;j++){ float f=fract(ph+j/3.); float at=6.+f*s*(1.9+uWake); k=max(k,(1.-smoothstep(1.2,2.4,abs(bd-at-2.5*sin(atan(v.y,v.x)*4.+j+uT*.6))-1.6*(1.-f)))*(1.-f)*step(.34,vn(v/26.+j*7.))); } base=mix(base,vec3(.62,.97,.87),k*.9); vec4 c=duck(v,s,uDuck.z); base=mix(base,c.rgb,c.a); }
         v=p-uLane.xy; s=uLane.w; if(dot(v,v)<s*s*16.){ vec4 g0=lane(v,s,uLane.z); base=mix(base,g0.rgb,g0.a); } }
       base=mix(vec3(.80,1.,.94),base,smoothstep(9.,11.,d+5.*vn(p/9.))); float a=smoothstep(-.5,.5,d); base=mix(vec3(.008,.045,.035),base,a); col=pm(base,smoothstep(-5.,-4.,d)*uWater); } }
-  /* black flash: bolts break out from behind the photo and never cross it */
-  if(uFlash.z>.001){ vec2 v=p-uFlash.xy, bq=abs(p-uBox.xy)-uBox.zw; float bd=length(max(bq,0.))+min(max(bq.x,bq.y),0.);
-    if(bd>0.){ float r=length(v), an=atan(v.y,v.x), k=uFlash.z, s=uFlash.w; float reach=60.+(1.-k*k)*230.;
-      float f=an/6.2831*13.+(zig(r/46.,s)-.5)*.62+(zig(r/15.,s+4.)-.5)*.2; float id=mod(floor(f+.5),13.), dist=abs(f-floor(f+.5))*r*.483; float len=reach*(.35+.75*h21(vec2(id,s)));
-      float w=13.*k*(1.-bd/max(len,1.)); float core=smoothstep(w,w-1.4,dist)*step(bd,len), halo=smoothstep(w+6.*k+1.,w+6.*k-.4,dist)*step(bd,len+8.);
-      vec4 fl=over(pm(vec3(.015,.0,.01),core),pm(vec3(1.,.10,.20),halo)); fl=over(fl,vec4(vec3(1.,.06,.14)*.30*k*pow(clamp(1.-bd/260.,0.,1.),4.),0.)); col=over(fl,col); } }
   if(uFire.x>.01){ float loud=smoothstep(0.,150.,length(max(abs(p-uCalm.xy)-uCalm.zw,0.))); vec4 f=flames(p,uRes.y*1.02,uRes.y*.30*min(uFire.x,1.)*mix(.35,1.,loud),clamp(uRes.x*.09,60.,130.),9.); col=over(f*loud,col); }
   gl_FragColor=col; }` }));
 wet.frustumCulled = false; over.add(wet);
@@ -231,14 +224,15 @@ panels.forEach((a, i) => { a.addEventListener('pointerenter', e => { if (e.point
 
 /* ---------- moving parts ---------- */
 let W = 0, H = 0, dpr = 1, q = null, spin = 0, last = 0, power = 0, target = me.firstElementChild, hover = null, dirty = true;
-const mouse = { x: -9999, y: -9999, on: 0 }, flash = { at: -1e9, k: 0, seed: 1 };
+const mouse = { x: -9999, y: -9999, on: 0 };
 let fine = 1, slow = 0;
 function size() { W = document.documentElement.clientWidth; H = canvas.clientHeight; dpr = Math.min(devicePixelRatio || 1, W * H > 1.6e6 ? 1.5 : 2) * fine; renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); U.uRes.value.set(W, canvas.height / dpr); U.uDpr.value = dpr; dirty = true; }
 addEventListener('resize', size); addEventListener('scroll', () => dirty = true, { passive: true }); size();
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = 1; } }, { passive: true });
 document.documentElement.addEventListener('pointerleave', () => mouse.on = 0);
 shots.forEach(s => { s.parentElement.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = s; dirty = true; } }); s.parentElement.addEventListener('pointerleave', () => { if (hover === s) hover = null; dirty = true; }); });
-me.addEventListener('click', () => { if (still.matches) return; flash.at = performance.now(); flash.seed = Math.floor(Math.random() * 900); });
+/* a Black Flash (flash.js) blows the energy off the photo; it grows back by itself */
+me.addEventListener('blackflash', () => { if (target === me.firstElementChild) power = .04; });
 
 /* the duck floats on a loose spring; the cursor or a tap shoves it */
 const toy = { x: 0, y: 0, vx: 0, vy: 0, a: 2.5, va: 0, wake: 0 };
@@ -308,9 +302,8 @@ function frame(now) {
   /* experience blocks */
   const lr = panels[0].parentElement.getBoundingClientRect(); blocks.visible = lr.top < H && lr.bottom > 0;
   if (blocks.visible) panels.forEach((a, i) => { const r = a.getBoundingClientRect(), L = (small ? leanS : lean)[i], m = small ? 16 : 54; U.uPan.value[i].set(r.left, r.top, r.width, r.height); U.uCut.value[i].set(L[0] * m, L[1] * m, L[2] * m, L[3] * m); hot[i] = mix(hot[i], over_ === i ? 1 : 0, calm ? 1 : 1 - Math.exp(-dt * 7)); U.uHot.value[i] = hot[i]; });
-  flash.k = heroOn ? clamp(1 - (now - flash.at) / 650) : 0; U.uFlash.value.set(U.uBox.value.x, U.uBox.value.y, flash.k, flash.seed + Math.floor(flash.k * 6));
 
-  renderer.clear(); energy.visible = U.uPow.value > .01 || U.uFall.value.w > .01 || U.uPot.value.w > .01; wet.visible = U.uWater.value > .001 && U.uShore.value > -40 || flash.k > 0 || kiln.visible; if (energy.visible || seen) renderer.render(scene, cam);
+  renderer.clear(); energy.visible = U.uPow.value > .01 || U.uFall.value.w > .01 || U.uPot.value.w > .01; wet.visible = U.uWater.value > .001 && U.uShore.value > -40 || kiln.visible; if (energy.visible || seen) renderer.render(scene, cam);
   if (wet.visible || blocks.visible) renderer.render(over, flatCam);
 }
 requestAnimationFrame(frame);

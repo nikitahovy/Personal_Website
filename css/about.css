@@ -24,7 +24,9 @@ h2{font-size:clamp(36px,4.6vw,66px)}
 .link:hover{color:var(--energy)}
 
 .hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(40px,9vw,150px);padding:150px var(--gut) 60px}
-.me{position:relative;justify-self:center;width:min(100%,56svh,520px);margin-top:60px}
+#flash{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#flash[hidden]{display:none}
+.me{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;justify-self:center;width:min(100%,56svh,520px);margin-top:60px}
 .me img{display:block;width:100%;height:auto;border-radius:22px}
 
 .wheel{min-height:80vh}
