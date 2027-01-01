@@ -1,311 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Photography — Nikita Hovyadinov</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/creative.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photos by Nikita Hovyadinov</title>
+<meta name="description" content="Thirty-five photos by Nikita Hovyadinov from Purdue, Indiana and Italy, laid out on a desk under a magnifying glass.">
+<meta name="theme-color" content="#0c2b0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/photos.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 </head>
-<body class="creative-theme">
-    <div class="aurora-blobs">
-        <div class="aurora-blob"></div>
-        <div class="aurora-blob"></div>
-        <div class="aurora-blob"></div>
-        <div class="aurora-blob"></div>
-        <div class="aurora-blob"></div>
-    </div>
-    <canvas id="mc-particles"></canvas>
+<body>
+<a class="skip" href="#sheet">Skip to the photos</a>
+<header class="bar">
+  <a class="mark" href="index.html">Nikita Hovyadinov</a>
+  <nav aria-label="Main"><a href="about.html">About</a><a href="tech.html">Projects</a><a href="#main" aria-current="page">Photos</a><a href="index.html#touch">Contact</a></nav>
+</header>
 
-    <nav class="nav">
-        <a href="index.html" class="nav-logo">NH</a>
-        <div class="nav-links">
-            <a href="index.html" class="nav-link">Home</a>
-            <a href="about.html" class="nav-link">About</a>
-            <a href="photography.html" class="nav-link active">Photography</a>
-            <a href="tech.html" class="nav-link">Projects</a>
-            <a href="contact.html" class="nav-link">Contact</a>
-        </div>
-        <button class="nav-toggle" aria-label="Toggle menu">
-            <span></span><span></span><span></span>
-        </button>
-    </nav>
+<main id="main">
+  <section class="all" id="all">
+    <canvas id="table" aria-hidden="true"></canvas>
+    <div class="head"><h1>Photos</h1><p id="under">Move the glass over a photo. Click to open it.</p></div>
+    <ol id="sheet">
+      <li><a id="photo-fog" href="images/photos/fog-l.webp" data-id="fog"><img src="images/photos/fog-s.webp" width="360" height="480" loading="lazy" alt="A bare tree and a campus building fading into thick white fog"><b>Morning Fog</b><span>8:16 AM, Purdue, February 2026</span></a></li>
+      <li><a id="photo-bridge" href="images/photos/bridge-l.webp" data-id="bridge"><img src="images/photos/bridge-s.webp" width="480" height="361" loading="lazy" alt="A red footbridge leading onto a path that loops through bright green trees"><b>Bridge Over Trail</b><span>10:18 AM, Indiana, May 2025</span></a></li>
+      <li><a id="photo-cliff" href="images/photos/cliff-l.webp" data-id="cliff"><img src="images/photos/cliff-s.webp" width="480" height="361" loading="lazy" alt="A tall rock face covered in moss, with sunlit woods beside it"><b>Mossy Cliffs</b><span>10:57 AM, Indiana, May 2024</span></a></li>
+      <li><a id="photo-florence" href="images/photos/florence-l.webp" data-id="florence"><img src="images/photos/florence-s.webp" width="480" height="361" loading="lazy" alt="Big white clouds over the yellow buildings along the river in Florence"><b>Florence</b><span>11:26 AM, Italy, April 2024</span></a></li>
+      <li><a id="photo-crossing" href="images/photos/crossing-l.webp" data-id="crossing"><img src="images/photos/crossing-s.webp" width="480" height="360" loading="lazy" alt="Students crossing a busy campus corner, seen from above"><b>Grand Hall</b><span>2:23 PM, Purdue, September 2025</span></a></li>
+      <li><a id="photo-bench" href="images/photos/bench-l.webp" data-id="bench"><img src="images/photos/bench-s.webp" width="480" height="361" loading="lazy" alt="A wooden bench in the sand looking out over the trees"><b>Dune Overlook</b><span>2:43 PM, Indiana Dunes, June 2024</span></a></li>
+      <li><a id="photo-canopy" href="images/photos/canopy-l.webp" data-id="canopy"><img src="images/photos/canopy-s.webp" width="480" height="361" loading="lazy" alt="The tops of a green forest running to the horizon"><b>Forest Canopy</b><span>2:44 PM, Indiana Dunes, June 2024</span></a></li>
+      <li><a id="photo-elliott" href="images/photos/elliott-l.webp" data-id="elliott"><img src="images/photos/elliott-s.webp" width="480" height="360" loading="lazy" alt="The round red roof of Elliott Hall under a clear winter sky"><b>Elliott Hall</b><span>3:07 PM, Purdue, December 2025</span></a></li>
+      <li><a id="photo-boardwalk" href="images/photos/boardwalk-l.webp" data-id="boardwalk"><img src="images/photos/boardwalk-s.webp" width="480" height="361" loading="lazy" alt="A boardwalk crossing sandy, grassy dunes"><b>Boardwalk Trail</b><span>3:10 PM, Indiana Dunes, June 2024</span></a></li>
+      <li><a id="photo-branches" href="images/photos/branches-l.webp" data-id="branches"><img src="images/photos/branches-s.webp" width="480" height="360" loading="lazy" alt="A large bare tree with snow along its branches in falling snow"><b>Snow in the Branches</b><span>4:27 PM, Purdue, December 2025</span></a></li>
+      <li><a id="photo-clocktower" href="images/photos/clocktower-l.webp" data-id="clocktower"><img src="images/photos/clocktower-s.webp" width="360" height="480" loading="lazy" alt="The Purdue bell tower above a brick path lined with purple flowers"><b>Clock Tower</b><span>5:55 PM, Purdue, August 2025</span></a></li>
+      <li><a id="photo-walk" href="images/photos/walk-l.webp" data-id="walk"><img src="images/photos/walk-s.webp" width="480" height="360" loading="lazy" alt="A wide brick walk with hanging baskets of purple flowers"><b>Campus Walk</b><span>5:55 PM, Purdue, August 2025</span></a></li>
+      <li><a id="photo-house" href="images/photos/house-l.webp" data-id="house"><img src="images/photos/house-s.webp" width="480" height="360" loading="lazy" alt="A large red house with a green roof behind a wide lawn"><b>Summer Field</b><span>6:21 PM, Indiana, July 2025</span></a></li>
+      <li><a id="photo-venice" href="images/photos/venice-l.webp" data-id="venice"><img src="images/photos/venice-s.webp" width="480" height="361" loading="lazy" alt="Gondolas and wooden posts on the water in Venice as the sun goes down"><b>Venice</b><span>7:03 PM, Italy, April 2024</span></a></li>
+      <li><a id="photo-blooms" href="images/photos/blooms-l.webp" data-id="blooms"><img src="images/photos/blooms-s.webp" width="360" height="480" loading="lazy" alt="A basket of pink flowers hanging over a speed limit sign"><b>Main Street Blooms</b><span>7:19 PM, Lafayette, August 2025</span></a></li>
+      <li><a id="photo-golden" href="images/photos/golden-l.webp" data-id="golden"><img src="images/photos/golden-s.webp" width="480" height="360" loading="lazy" alt="Low sun shining between trees and across the grass"><b>Golden Hour</b><span>7:20 PM, Purdue, September 2025</span></a></li>
+      <li><a id="photo-hall" href="images/photos/hall-l.webp" data-id="hall"><img src="images/photos/hall-s.webp" width="480" height="360" loading="lazy" alt="A brick and glass hall with a sharp angled roof"><b>Purdue Hall</b><span>7:35 PM, Purdue, August 2025</span></a></li>
+      <li><a id="photo-sunflower" href="images/photos/sunflower-l.webp" data-id="sunflower"><img src="images/photos/sunflower-s.webp" width="480" height="360" loading="lazy" alt="A yellow flower with a dark center, very close up"><b>Sunflower</b><span>7:40 PM, Purdue, August 2025</span></a></li>
+      <li><a id="photo-rainstreet" href="images/photos/rainstreet-l.webp" data-id="rainstreet"><img src="images/photos/rainstreet-s.webp" width="480" height="360" loading="lazy" alt="Street lights reflected on a wet, curving campus road"><b>Rainy Campus</b><span>7:51 PM, Purdue, March 2026</span></a></li>
+      <li><a id="photo-lamp" href="images/photos/lamp-l.webp" data-id="lamp"><img src="images/photos/lamp-s.webp" width="480" height="360" loading="lazy" alt="Snow falling past a street light beside a glowing glass building"><b>Snow at Night</b><span>7:51 PM, Purdue, December 2025</span></a></li>
+      <li><a id="photo-arch" href="images/photos/arch-l.webp" data-id="arch"><img src="images/photos/arch-s.webp" width="480" height="360" loading="lazy" alt="A lit archway over a wet brick path at night"><b>Arch of Lights</b><span>7:55 PM, Carmel, November 2025</span></a></li>
+      <li><a id="photo-snow" href="images/photos/snow-l.webp" data-id="snow"><img src="images/photos/snow-s.webp" width="360" height="480" loading="lazy" alt="Heavy snow streaking past a single street light"><b>Snowfall</b><span>8:00 PM, Purdue, January 2026</span></a></li>
+      <li><a id="photo-leaves" href="images/photos/leaves-l.webp" data-id="leaves"><img src="images/photos/leaves-s.webp" width="360" height="480" loading="lazy" alt="The bell tower seen through green maple leaves"><b>Steeple Through Leaves</b><span>8:02 PM, Purdue, August 2025</span></a></li>
+      <li><a id="photo-bikes" href="images/photos/bikes-l.webp" data-id="bikes"><img src="images/photos/bikes-s.webp" width="480" height="360" loading="lazy" alt="A row of parked bikes in front of sunlit brick buildings"><b>Campus Bikes</b><span>8:10 PM, Purdue, August 2025</span></a></li>
+      <li><a id="photo-lights" href="images/photos/lights-l.webp" data-id="lights"><img src="images/photos/lights-s.webp" width="480" height="360" loading="lazy" alt="String lights over market stalls, reflected in wet bricks"><b>Christmas Market</b><span>8:11 PM, Carmel, November 2025</span></a></li>
+      <li><a id="photo-fence" href="images/photos/fence-l.webp" data-id="fence"><img src="images/photos/fence-s.webp" width="480" height="360" loading="lazy" alt="The sun setting over a field, seen through a chain-link fence"><b>Through the Fence</b><span>8:43 PM, Indiana, July 2025</span></a></li>
+      <li><a id="photo-third" href="images/photos/third-l.webp" data-id="third"><img src="images/photos/third-s.webp" width="480" height="360" loading="lazy" alt="A pink cloud behind a campus building at dusk"><b>3rd &amp; West</b><span>8:53 PM, Purdue, August 2025</span></a></li>
+      <li><a id="photo-burning" href="images/photos/burning-l.webp" data-id="burning"><img src="images/photos/burning-s.webp" width="480" height="360" loading="lazy" alt="A deep orange sky behind a tall field light and dark trees"><b>Burning Sky</b><span>9:19 PM, Indiana, July 2025</span></a></li>
+      <li><a id="photo-field" href="images/photos/field-l.webp" data-id="field"><img src="images/photos/field-s.webp" width="480" height="360" loading="lazy" alt="Pink and orange clouds over a sports field after sunset"><b>Field Lights</b><span>9:21 PM, Indiana, July 2025</span></a></li>
+      <li><a id="photo-purple" href="images/photos/purple-l.webp" data-id="purple"><img src="images/photos/purple-s.webp" width="480" height="360" loading="lazy" alt="A purple sky over white barns and a church steeple"><b>Purple Sunset</b><span>9:25 PM, Indiana, July 2025</span></a></li>
+      <li><a id="photo-tennis" href="images/photos/tennis-l.webp" data-id="tennis"><img src="images/photos/tennis-s.webp" width="480" height="360" loading="lazy" alt="Lit blue tennis courts under a dark purple sky"><b>Tennis Courts at Dusk</b><span>9:29 PM, Indiana, July 2025</span></a></li>
+      <li><a id="photo-porch" href="images/photos/porch-l.webp" data-id="porch"><img src="images/photos/porch-s.webp" width="480" height="360" loading="lazy" alt="The underside of an angled roof glowing copper at night"><b>Purdue Hall at Night</b><span>9:44 PM, Purdue, March 2026</span></a></li>
+      <li><a id="photo-rain" href="images/photos/rain-l.webp" data-id="rain"><img src="images/photos/rain-s.webp" width="480" height="360" loading="lazy" alt="Raindrops on a window with blue and yellow street lights behind it"><b>Rainy Night</b><span>9:54 PM, Purdue, August 2025</span></a></li>
+      <li><a id="photo-tower" href="images/photos/tower-l.webp" data-id="tower"><img src="images/photos/tower-s.webp" width="360" height="480" loading="lazy" alt="The lit bell tower seen from below through bare branches"><b>Bell Tower at Night</b><span>11:41 PM, Purdue, February 2026</span></a></li>
+      <li><a id="photo-headlights" href="images/photos/headlights-l.webp" data-id="headlights"><img src="images/photos/headlights-s.webp" width="480" height="360" loading="lazy" alt="A car rushing past an empty, wet street under one street light"><b>Passing Car</b><span>1:44 AM, Purdue, November 2025</span></a></li>
+    </ol>
+    <p class="more"><span>Bonus</span><a href="#one-day">One day</a><a href="#darkroom">Darkroom</a></p>
+    <div class="grip" id="grip" aria-hidden="true"><i></i><i></i></div>
+  </section>
 
-    <main>
-        <section class="page-header creative-header">
-            <div class="container">
-                <h1 class="mc-title">Photography</h1>
-            </div>
-        </section>
+  <div class="extras">
+    <section class="daylight" id="daylight" aria-label="One day">
+      <div class="stick" id="daystage">
+        <canvas id="day" aria-hidden="true"></canvas>
+        <div id="tags" aria-hidden="true"></div>
+        <div class="cap" id="cap" aria-hidden="true"><div class="clock" id="clock"></div><p><b id="name"></b><span id="where"></span></p></div>
+      </div>
+      <div class="intro" id="intro">
+        <h2>One day</h2>
+        <p>Two years of pictures, put in order by the time on the clock. Scroll to begin at 8:16 in the morning.</p>
+        <p class="links"><button class="btn" type="button" id="morning">Start the day</button><a class="btn alt" href="#main">Back to photos</a></p>
+      </div>
+    </section>
+    <section class="darkroom" id="dark" aria-label="The darkroom">
+      <div class="stick" id="roomstage">
+        <canvas id="room" aria-hidden="true"></canvas>
+        <div class="note" id="note"><h2>The darkroom</h2><p>Six raw photos that were never developed. Rub a print to bring it up faster.</p></div>
+        <div class="cap red" id="rcap" aria-hidden="true"><p><b></b><span></span></p></div>
+      </div>
+    </section>
+    <p class="fin"><a class="btn" href="#main">Back to photos</a></p>
+  </div>
+</main>
 
-        <section class="section mc-gallery-section">
-            <div class="container">
-                <div class="mc-gallery">
-                    <!-- Photos 1 -->
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos%201/PXL_20240402_092603225.jpg" alt="Florence, Italy">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Florence</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos%201/PXL_20240405_170353735.jpg" alt="Venice, Italy">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Venice</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos%201/PXL_20240521_145739590.jpg" alt="Mossy Cliffs">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Mossy Cliffs</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos%201/PXL_20240622_194306677.jpg" alt="Dune Overlook">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Dune Overlook</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos%201/PXL_20240622_194402439.jpg" alt="Forest Canopy">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Forest Canopy</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos%201/PXL_20240622_201053434.jpg" alt="Boardwalk Trail">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Boardwalk Trail</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos%201/PXL_20250518_141848244.jpg" alt="Bridge Over Trail">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Bridge Over Trail</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos%201/20250909_192038(0).jpg" alt="Golden Hour">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Golden Hour</div>
-                    </div>
-                    <!-- Photos-3-001 -->
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos-3-001/20250719_182150.jpg" alt="Summer Field">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Summer Field</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos-3-001/20250720_212536.jpg" alt="Purple Sunset">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Purple Sunset</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos-3-001/20250720_212948.jpg" alt="Tennis Courts at Dusk">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Tennis Courts at Dusk</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos-3-001/20250723_211943.jpg" alt="Burning Sky">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Burning Sky</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos-3-001/20250727_204314.jpg" alt="Through the Fence">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Through the Fence</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos-3-001/20250727_212109.jpg" alt="Field Lights">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Field Lights</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos-3-001/20250804_200217.jpg" alt="Steeple Through Leaves">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Steeple Through Leaves</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos-3-001/20250804_201006.jpg" alt="Campus Bikes">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Campus Bikes</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos-3-001/20250805_193558.jpg" alt="Purdue Hall">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Purdue Hall</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos-3-001/20250805_194013~2.jpg" alt="Sunflower">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Sunflower</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos-3-001/20250808_191949.jpg" alt="Main Street Blooms">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Main Street Blooms</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos-3-001/20250812_215424.jpg" alt="Rainy Night">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Rainy Night</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos-3-001/20250823_205347.jpg" alt="3rd & West">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">3rd &amp; West</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos-3-001/20250831_175501.jpg" alt="Clock Tower">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Clock Tower</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos-3-001/20250831_175508.jpg" alt="Campus Walk">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Campus Walk</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos-3-001/20250915_142326.jpg" alt="Grand Hall">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Grand Hall</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos-3-001/20251223_150737.jpg" alt="Elliott Hall">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Elliott Hall</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos-3-001/20260124_200015.jpg" alt="Snowfall">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Snowfall</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos-3-001/20260216_081631.jpg" alt="Morning Fog">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Morning Fog</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos-3-001/20260227_234125.jpg" alt="Bell Tower at Night">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Bell Tower at Night</div>
-                    </div>
-                    <div class="mc-item-frame">
-                        <div class="mc-frame-border">
-                            <div class="mc-frame-inner">
-                                <img src="images/Photos-3-001/20260304_195151.jpg" alt="Rainy Campus">
-                            </div>
-                        </div>
-                        <div class="mc-tooltip">Rainy Campus</div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<div class="rail" id="rail"><canvas aria-hidden="true"></canvas><i aria-hidden="true"></i><output aria-hidden="true"></output><input type="range" min="0" max="1000" value="0" step="1" aria-label="Time of day"></div>
 
-        <section class="mc-hotbar-section">
-            <div class="mc-hotbar">
-                <div class="mc-hotbar-slot mc-hotbar-selected"><span>1</span></div>
-                <div class="mc-hotbar-slot"><span>2</span></div>
-                <div class="mc-hotbar-slot"><span>3</span></div>
-                <div class="mc-hotbar-slot"><span>4</span></div>
-                <div class="mc-hotbar-slot"><span>5</span></div>
-                <div class="mc-hotbar-slot"><span>6</span></div>
-                <div class="mc-hotbar-slot"><span>7</span></div>
-                <div class="mc-hotbar-slot"><span>8</span></div>
-                <div class="mc-hotbar-slot"><span>9</span></div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer creative-footer">
-        <div class="container">
-            <p>&copy; 2026 Nikita Hovyadinov. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/minecraft.js"></script>
+<dialog class="view" id="view" aria-labelledby="vname">
+  <img id="vpic" alt="">
+  <div class="vbar"><p><b id="vname"></b><span id="vwhere"></span></p><div><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button><button type="button" id="shut">Close</button></div></div>
+</dialog>
+<script type="module" src="js/photos/main.js"></script>
 </body>
 </html>
